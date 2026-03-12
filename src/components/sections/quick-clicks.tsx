@@ -7,7 +7,7 @@ const QuickClicks = () => {
     {
       label: "Envíanos un correo",
       text: "Email",
-      href: "mailto:onrepeat.col@gmail.com", // Assuming a placeholder email
+      href: "mailto:onrepeattco@gmail.com", // Assuming a placeholder email
       icon: <Mail className="w-6 h-6 text-black" />
     },
     {

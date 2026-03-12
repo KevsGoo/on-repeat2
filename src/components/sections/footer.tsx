@@ -25,7 +25,7 @@ const Footer = () => {
     { name: 'Instagram', href: 'https://www.instagram.com/onrepeat.col/', icon: <Instagram className="w-4 h-4" /> },
     { name: 'Twitter', href: 'https://twitter.com/onrepeatcol', icon: <Twitter className="w-4 h-4" /> },
     { name: 'Spotify', href: 'https://open.spotify.com/user/31h3wf3qxpang7mencnlcpr7j6jy?si=e641fb32f6be461d', icon: <SpotifyIcon className="w-4 h-4" /> },
-    { name: 'Email', href: 'mailto:onrepeat.col@gmail.com', icon: <Mail className="w-4 h-4" /> },
+    { name: 'Email', href: 'mailto:onrepeattco@gmail.com', icon: <Mail className="w-4 h-4" /> },
   ];
 
   return (
@@ -76,7 +76,6 @@ const Footer = () => {
               ))}
             </div>
             <div className="flex gap-4">
-              <a href="/legal" className="hover:text-white transition-colors">Legal</a>
               <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy policy</a>
             </div>
           </div>
