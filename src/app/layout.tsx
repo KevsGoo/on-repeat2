@@ -1,3 +1,4 @@
+import NotificationPrompt from '@/components/notificationPrompt';
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -19,6 +20,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "On Repeat | Musical Content Creator",
   description: "Official website of On Repeat - Musical Content Creator on TikTok",
+    verification: { google: 'UzKdxw3eidCHKoDbyDdohxJFwvssd3leMAcfxudTJJQ' },
+  manifest: '/manifest.json',
+  themeColor: '#000000',
+  appleWebApp: { capable: true, statusBarStyle: 'black', title: 'On Repeat' },
 };
 
 export default function RootLayout({
@@ -55,6 +60,7 @@ export default function RootLayout({
             src="https://www.tiktok.com/embed.js"
             strategy="lazyOnload"
           />
+          <NotificationPrompt />
         </body>
     </html>
   );
