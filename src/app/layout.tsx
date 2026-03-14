@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "On Repeat | Musical Content Creator",
+  title: "On Repeat | Hecho en Colombia",
   description: "Official website of On Repeat - Musical Content Creator on TikTok",
 };
 
