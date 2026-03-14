@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 
-// 1. Inicializamos Firebase solo si no está activo
 if (!getApps().length) {
   initializeApp({
     credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT!)),
@@ -11,61 +10,78 @@ if (!getApps().length) {
 
 const db = getFirestore();
 
+async function getCoords(lugar: string, ciudad: string): Promise<{ lat: number; lng: number }> {
+  try {
+    const query = encodeURIComponent(`${lugar} ${ciudad} Colombia`);
+    const res = await fetch(
+      `https://api.mapbox.com/geocoding/v5/mapbox.places/${query}.json?access_token=${process.env.NEXT_PUBLIC_MAPBOX_TOKEN}&country=CO&limit=1`
+    );
+    const data = await res.json();
+    if (data.features?.length > 0) {
+      const [lng, lat] = data.features[0].center;
+      return { lat, lng };
+    }
+  } catch {}
+  return { lat: 4.7110, lng: -74.0721 };
+}
+
 export async function POST() {
   try {
-    const apiKey = process.env.TICKETMASTER_API_KEY;
-    
-    // Cambiamos a búsqueda por keyword para asegurar que traiga eventos de Colombia
-    const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${apiKey}&keyword=Colombia&classificationName=music&size=50&sort=date,asc`;
-    
-    const res = await fetch(url);
-    const data = await res.json();
-    
-    let rawEvents = data._embedded?.events;
+    const apiKey = process.env.SERPAPI_KEY;
+    const queries = [
+      'ticketmaster+conciertos+colombia',
+      'ticketmaster+bogota+conciertos',
+      'ticketmaster+medellin+conciertos',
+    ];
+    const todosEventos: any[] = [];
 
-    // Si no hay nada, intentamos un segundo filtro por Bogotá
-    if (!rawEvents) {
-      const fallbackRes = await fetch(`https://app.ticketmaster.com/discovery/v2/events.json?apikey=${apiKey}&classificationName=music&city=Bogota&size=20`);
-      const fallbackData = await fallbackRes.json();
-      rawEvents = fallbackData._embedded?.events;
+    for (const query of queries) {
+      const res = await fetch(
+        `https://serpapi.com/search.json?engine=google_events&q=${query}&location=Colombia&hl=es&gl=co&api_key=${apiKey}`
+      );
+      const data = await res.json();
+      if (data.events_results) todosEventos.push(...data.events_results);
     }
 
-    if (!rawEvents) {
-      return NextResponse.json({ success: true, message: 'No hay eventos disponibles', count: 0 });
+    if (todosEventos.length === 0) {
+      return NextResponse.json({ success: false, message: '❌ No se encontraron eventos de Ticketmaster' });
     }
 
-    const eventos = rawEvents.map((event: any) => ({
-      nombre: event.name,
-      artista: event._embedded?.attractions?.[0]?.name || event.name,
-      lugar: event._embedded?.venues?.[0]?.name || 'Por confirmar',
-      ciudad: event._embedded?.venues?.[0]?.city?.name || 'Colombia',
-      fecha: event.dates.start.localDate,
-      hora: event.dates.start.localTime ? event.dates.start.localTime.slice(0, 5) : 'Por confirmar',
-      genero: event.classifications?.[0]?.genre?.name || 'Música',
-      lat: parseFloat(event._embedded?.venues?.[0]?.location?.latitude || '4.7110'),
-      lng: parseFloat(event._embedded?.venues?.[0]?.location?.longitude || '-74.0721'),
-      url: event.url,
-      imagen: event.images?.[0]?.url || '',
-      source: 'ticketmaster',
-      id_externo: event.id,
-    }));
-
-    // 2. Guardamos en el Firestore de On Repeat
     const batch = db.batch();
-    for (const evento of eventos) {
-      const ref = db.collection('eventos').doc(`tm_${evento.id_externo}`);
-      batch.set(ref, evento, { merge: true });
+    let count = 0;
+
+    for (const evento of todosEventos.slice(0, 30)) {
+      const lugar = evento.venue?.name || '';
+      const ciudad = evento.venue?.location || 'Bogotá';
+      const coords = await getCoords(lugar, ciudad);
+
+      const ref = db.collection('eventos').doc(`tm_${evento.title?.replace(/\s/g, '_').slice(0, 30)}_${count}`);
+      batch.set(ref, {
+        nombre: evento.title || 'Sin nombre',
+        artista: evento.title || 'Sin nombre',
+        lugar: lugar || 'Por confirmar',
+        ciudad,
+        fecha: evento.date?.start_date || 'Por confirmar',
+        hora: evento.date?.when?.split(',').pop()?.trim() || 'Por confirmar',
+        genero: 'Urbano',
+        lat: coords.lat,
+        lng: coords.lng,
+        imagen: evento.thumbnail || '',
+        url: evento.link || '',
+        source: 'ticketmaster',
+      }, { merge: true });
+      count++;
     }
+
     await batch.commit();
 
-    return NextResponse.json({ 
-      success: true, 
-      message: `✅ ${eventos.length} eventos sincronizados`,
-      count: eventos.length 
+    return NextResponse.json({
+      success: true,
+      message: `✅ ${count} eventos de Ticketmaster con coordenadas`,
+      count,
     });
 
   } catch (error) {
-    // Si sale un error de permisos o de conexión, lo veremos aquí
     return NextResponse.json({ success: false, error: String(error) }, { status: 500 });
   }
 }

@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
-import chromium from '@sparticuz/chromium';
-import puppeteer from 'puppeteer-core';
 
 if (!getApps().length) {
   initializeApp({
@@ -12,62 +10,74 @@ if (!getApps().length) {
 
 const db = getFirestore();
 
-export async function POST() {
-  let browser = null;
+async function getCoords(lugar: string, ciudad: string): Promise<{ lat: number; lng: number }> {
   try {
-    browser = await puppeteer.launch({
-      args: chromium.args,
-      executablePath: await chromium.executablePath(),
-      headless: true,
-    });
+    const query = encodeURIComponent(`${lugar} ${ciudad} Colombia`);
+    const res = await fetch(
+      `https://api.mapbox.com/geocoding/v5/mapbox.places/${query}.json?access_token=${process.env.NEXT_PUBLIC_MAPBOX_TOKEN}&country=CO&limit=1`
+    );
+    const data = await res.json();
+    if (data.features?.length > 0) {
+      const [lng, lat] = data.features[0].center;
+      return { lat, lng };
+    }
+  } catch {}
+  return { lat: 4.7110, lng: -74.0721 };
+}
 
-    const page = await browser.newPage();
-    await page.setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36');
-    await page.goto('https://www.tuboleta.com/eventos', { waitUntil: 'networkidle2', timeout: 30000 });
-    await new Promise(r => setTimeout(r, 3000));
+export async function POST() {
+  try {
+    const apiKey = process.env.SERPAPI_KEY;
+    const queries = ['conciertos+bogota', 'conciertos+medellin', 'eventos+musicales+colombia'];
+    const todosEventos: any[] = [];
 
-    const eventos = await page.evaluate(() => {
-      const items: any[] = [];
-      const cards = document.querySelectorAll('[class*="event"], [class*="Event"], [class*="card"], [class*="Card"]');
-      cards.forEach((card) => {
-        const nombre = card.querySelector('h1, h2, h3, h4, [class*="title"], [class*="name"]')?.textContent?.trim();
-        const fecha = card.querySelector('[class*="date"], [class*="fecha"], time')?.textContent?.trim();
-        const lugar = card.querySelector('[class*="venue"], [class*="lugar"], [class*="location"]')?.textContent?.trim();
-        if (nombre && nombre.length > 3) {
-          items.push({ nombre, fecha: fecha || 'Por confirmar', lugar: lugar || 'Colombia' });
-        }
-      });
-      return items;
-    });
+    for (const query of queries) {
+      const res = await fetch(
+        `https://serpapi.com/search.json?engine=google_events&q=${query}&location=Colombia&hl=es&gl=co&api_key=${apiKey}`
+      );
+      const data = await res.json();
+      if (data.events_results) todosEventos.push(...data.events_results);
+    }
 
-    if (eventos.length === 0) {
-      return NextResponse.json({ success: false, message: '❌ No se encontraron eventos en Tu Boleta' });
+    if (todosEventos.length === 0) {
+      return NextResponse.json({ success: false, message: '❌ No se encontraron eventos' });
     }
 
     const batch = db.batch();
-    for (let i = 0; i < Math.min(eventos.length, 30); i++) {
-      const evento = eventos[i];
-      const ref = db.collection('eventos').doc(`tb_${i}_${Date.now()}`);
+    let count = 0;
+
+    for (const evento of todosEventos.slice(0, 30)) {
+      const lugar = evento.venue?.name || '';
+      const ciudad = evento.venue?.location || 'Bogotá';
+      const coords = await getCoords(lugar, ciudad);
+
+      const ref = db.collection('eventos').doc(`ge_${evento.title?.replace(/\s/g, '_').slice(0, 30)}_${count}`);
       batch.set(ref, {
-        ...evento,
-        artista: evento.nombre,
-        hora: 'Por confirmar',
+        nombre: evento.title || 'Sin nombre',
+        artista: evento.title || 'Sin nombre',
+        lugar: lugar || 'Por confirmar',
+        ciudad,
+        fecha: evento.date?.start_date || 'Por confirmar',
+        hora: evento.date?.when?.split(',').pop()?.trim() || 'Por confirmar',
         genero: 'Urbano',
-        lat: 4.7110,
-        lng: -74.0721,
-        source: 'tuboleta',
+        lat: coords.lat,
+        lng: coords.lng,
+        imagen: evento.thumbnail || '',
+        url: evento.link || '',
+        source: 'google_events',
       }, { merge: true });
+      count++;
     }
+
     await batch.commit();
 
     return NextResponse.json({
       success: true,
-      message: `✅ ${Math.min(eventos.length, 30)} eventos sincronizados de Tu Boleta`,
+      message: `✅ ${count} eventos sincronizados con coordenadas`,
+      count,
     });
 
   } catch (error) {
     return NextResponse.json({ success: false, error: String(error) }, { status: 500 });
-  } finally {
-    if (browser) await browser.close();
   }
 }
