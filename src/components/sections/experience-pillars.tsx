@@ -12,11 +12,11 @@ const ExperiencePillars = () => {
     },
     {
       title: "~14,700 Views por Video",
-      description: "Cada pieza de contenido que publicamos promedia 14,700 views. No hay fórmula secreta: música buena, criterio real y un formato que engancha desde el primer segundo.\n\nMezclamos conciertos en vivo, reviews honestos, playlists y tendencias en tiempo real para que cada video valga la pena. El resultado es una cuenta donde cualquier video que abras te va a llevar a conocer a cada artista con una recomendación nueva, una canción que no conocías o una opinión. Consistencia de contenido que se refleja directo en los números."
+      description: "Cada pieza de contenido que publicamos promedia 14,700 views. No hay fórmula secreta: música buena, criterio real y un formato que engancha desde el primer segundo.\n\nMezclamos conciertos en vivo, reviews, playlists y tendencias en tiempo real para que cada video valga la pena. El resultado es una cuenta donde cualquier video que abras te va a llevar a conocer a cada artista con una recomendación nueva, una canción que no conocías o una opinión. Consistencia de contenido que se refleja directo en los números."
     },
     {
       title: "~95 Videos. Un Solo Objetivo.",
-      description: "Hablar de música como nadie más lo hace. Conciertos en vivo, reviews honestos, playlists que importan, tendencias antes que todos. Somos la cuenta que los fans de la música ya tienen guardada en su TikTok.\n\nEn menos de 6 meses cubrimos géneros, épocas y artistas de todo el espectro musical, porque la música no tiene un solo sonido y nuestra cuenta tampoco. Cada video es una invitación a escuchar diferente, a descubrir lo que no sabías que necesitabas y a ser parte de una comunidad que toma la música en serio sin perder el hype."
+      description: "Hablar de música como nadie más lo hace. Conciertos en vivo, reviews, playlists que importan, tendencias antes que todos. Somos la cuenta que los fans de la música ya tienen guardada en su TikTok.\n\nEn menos de 6 meses cubrimos géneros, épocas y artistas de todo el espectro musical, porque la música no tiene un solo sonido y nuestra cuenta tampoco. Cada video es una invitación a escuchar diferente, a descubrir lo que no sabías que necesitabas y a ser parte de una comunidad que toma la música en serio sin perder el hype."
     }
   ];
 
