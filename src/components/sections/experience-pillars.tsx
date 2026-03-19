@@ -16,7 +16,7 @@ const ExperiencePillars = () => {
     },
     {
       title: "~95 Videos. Un Solo Objetivo.",
-      description: "Hablar de música como nadie más lo hace. Conciertos en vivo, reviews, playlists que importan, tendencias antes que todos. Somos la cuenta que los fans de la música ya tienen guardada en su TikTok.\n\nEn menos de 6 meses cubrimos géneros, épocas y artistas de todo el espectro musical, porque la música no tiene un solo sonido y nuestra cuenta tampoco. Cada video es una invitación a escuchar diferente, a descubrir lo que no sabías que necesitabas y a ser parte de una comunidad que toma la música en serio sin perder el hype."
+      description: "Hablar de música como nadie más lo hace. Conciertos en vivo, reviews, playlists que importan, tendencias antes que todos. Somos la cuenta que los fans de la música ya tienen guardada en su TikTok.\n\nEn menos de 6 meses cubrimos géneros, épocas y artistas de todo el espectro musical, porque la música no tiene un solo sonido y nuestra cuenta tampoco. Cada video es una invitación a escuchar diferente, descubrir lo que no sabías que necesitabas y ser parte de una comunidad que toma la música en serio sin perder el hype."
     }
   ];
 
