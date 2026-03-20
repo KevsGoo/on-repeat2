@@ -112,7 +112,7 @@ export default function MapaEventos() {
 
       {/* Lista de eventos */}
       <div className="px-6 py-6">
-        <h2 className="text-xl font-bold mb-4">Próximos eventos ({eventos.length})</h2>
+        <h2 className="text-xl font-bold mb-4">Proximos eventos ({eventos.length})</h2>
         {eventos.length === 0 ? (
           <p className="text-gray-500 text-sm">No hay eventos en esta categoría</p>
         ) : (
