@@ -49,12 +49,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-    return (
-    <html lang="es">
       <head>
         <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
         <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png" />
-    </head>
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
