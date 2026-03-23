@@ -20,9 +20,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "On Repeat | Hecho en Colombia",
-  description: "Official website of On Repeat - Musical Content Creator on TikTok",
+  description: "La referencia musical de Colombia. Conciertos en vivo, reviews y tendencias urbanas desde Bogotá. +1.4M de views en TikTok.",
   manifest: '/manifest.json',
-  themeColor: '#000000',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black',
@@ -34,6 +33,13 @@ export const metadata: Metadata = {
       { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
   },
+  verification: {
+    google: 'UzKdxw3eidCHKoDbyDdohxJFwvssd3leMAcfxudTJJQ',
+  },
+};
+
+export const viewport = {
+  themeColor: '#000000',
 };
 
 export default function RootLayout({
