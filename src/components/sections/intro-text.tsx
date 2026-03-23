@@ -1,22 +1,49 @@
-import React from 'react';
+'use client';
+import React, { useEffect, useRef } from 'react';
 
 const IntroText: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!sectionRef.current || !videoRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const scrollProgress = -rect.top / (rect.height - window.innerHeight);
+      const translateY = scrollProgress * 80;
+      videoRef.current.style.transform = `translateY(${translateY}px)`;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       className="relative overflow-hidden py-24 md:py-40"
       aria-labelledby="intro-headline"
     >
-      {/* ── Background ─────────────────────────────────────────────────── */}
+      {/* Video parallax background */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-black" />
+        <video
+          ref={videoRef}
+          className="absolute inset-0 w-full h-full object-cover scale-125 transition-none"
+          autoPlay
+          muted
+          loop
+          playsInline
+          style={{ willChange: 'transform' }}
+        >
+          <source src="/videos/concert-fans.MP4" type="video/mp4" />
+        </video>
       </div>
 
-      {/* Dark overlay for readability */}
-      <div className="absolute inset-0 z-[1] bg-black/50" />
+      {/* Dark overlay */}
+      <div className="absolute inset-0 z-[1] bg-black/60" />
 
-      {/* ── Content ────────────────────────────────────────────────────── */}
+      {/* Content */}
       <div className="container mx-auto px-6 relative z-10">
-        {/* Headline Row */}
         <div className="flex justify-center">
           <div className="w-full max-w-4xl text-center">
             <h2
@@ -27,8 +54,6 @@ const IntroText: React.FC = () => {
             </h2>
           </div>
         </div>
-
-        {/* Paragraph Row */}
         <div className="flex justify-center">
           <div className="w-full max-w-[640px] text-center">
             <p className="text-white/70 text-[16px] md:text-[18px] font-normal leading-[1.6]">
