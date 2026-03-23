@@ -8,27 +8,7 @@ const DoMoreIntro = () => {
     >
       {/* ── Background ─────────────────────────────────────────────────── */}
       <div className="absolute inset-0 z-0">
-        {/*
-          VIDEO BACKGROUND — cuando tengas el video, ponlo en /public/videos/concert-bogota.mp4
-          y descomenta el bloque de abajo:
-        */}
-        {/*
-        <video
-          className="absolute inset-0 w-full h-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-        >
-          <source src="/videos/concert-bogota.mp4" type="video/mp4" />
-        </video>
-        */}
-
-        {/* Gradient placeholder (se reemplaza con el video) */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#00080d] via-[#0a0010] to-[#0d0015]" />
-        {/* Glow spots */}
-        <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-[#82b1ff]/8 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-[#af77f5]/8 rounded-full blur-[100px] -translate-y-1/2 -translate-x-1/3" />
+        <div className="absolute inset-0 bg-black" />
       </div>
 
       {/* Dark overlay for readability */}
