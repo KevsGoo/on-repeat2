@@ -76,7 +76,8 @@ const Footer = () => {
               ))}
             </div>
             <div className="flex gap-4">
-              <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy policy</a>
+              <a href="/privacy-policy" className="hover:text-white transition-colors">Política de Privacidad</a>
+              <a href="/terms" className="hover:text-white transition-colors">Términos y Condiciones</a>
             </div>
           </div>
 
