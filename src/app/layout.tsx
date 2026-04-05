@@ -34,7 +34,10 @@ export const metadata: Metadata = {
     ],
   },
   verification: {
-    google: 'UzKdxw3eidCHKoDbyDdohxJFwvssd3leMAcfxudTJJQ',
+  google: 'icTYrF-G8STpgAyDEpZxvkXHSMqqM9NG66-M51Orqk4',
+  },
+    alternates: {
+    canonical: 'https://www.onrepeat.com.co',
   },
 };
 
