@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     ],
   },
   verification: {
-  google: 'icTYrF-G8STpgAyDEpZxvkXHSMqqM9NG66-M51Orqk4',
+    google: 'icTYrF-G8STpgAyDEpZxvkXHSMqqM9NG66-M51Orqk4',
   },
-    alternates: {
+  alternates: {
     canonical: 'https://www.onrepeat.com.co',
   },
 };
@@ -52,6 +52,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "On Repeat",
+              "url": "https://www.onrepeat.com.co"
+            })
+          }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
@@ -61,15 +74,15 @@ export default function RootLayout({
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-DKSG2WSB9C"
           strategy="afterInteractive"
-          />
+        />
         <Script id="google-analytics" strategy="afterInteractive">
-  {`
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-DKSG2WSB9C');
-  `}
-</Script>
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-DKSG2WSB9C');
+          `}
+        </Script>
         <Script
           id="orchids-browser-logs"
           src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts/orchids-browser-logs.js"
