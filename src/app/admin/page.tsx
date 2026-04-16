@@ -10,6 +10,7 @@ import { SocialLinksAdmin } from '@/components/admin/social-links-admin'
 import { SettingsAdmin } from '@/components/admin/settings-admin'
 import { SetupAdmin } from '@/components/admin/setup-admin'
 import { NotificationsAdmin } from '@/components/admin/notifications-admin'
+import { MagazineAdmin } from '@/components/admin/magazines-admin'
 
 const ADMIN_PASSWORD = 'MusicRepeat7@'
 
@@ -72,7 +73,7 @@ export default function AdminPage() {
         </div>
 
         <Tabs defaultValue="setup" className="w-full">
-          <TabsList className="mb-8 grid w-full grid-cols-7 bg-zinc-950">
+          <TabsList className="mb-8 grid w-full grid-cols-8 bg-zinc-950">
             <TabsTrigger value="setup">Setup</TabsTrigger>
             <TabsTrigger value="menu">Menú</TabsTrigger>
             <TabsTrigger value="videos">Videos</TabsTrigger>
@@ -80,6 +81,7 @@ export default function AdminPage() {
             <TabsTrigger value="social">Social</TabsTrigger>
             <TabsTrigger value="settings">Config</TabsTrigger>
             <TabsTrigger value="notifications">Notif</TabsTrigger>
+            <TabsTrigger value="magazine">Magazine</TabsTrigger>
           </TabsList>
 
           <TabsContent value="setup"><SetupAdmin /></TabsContent>
@@ -89,6 +91,7 @@ export default function AdminPage() {
           <TabsContent value="social"><SocialLinksAdmin /></TabsContent>
           <TabsContent value="settings"><SettingsAdmin /></TabsContent>
           <TabsContent value="notifications"><NotificationsAdmin /></TabsContent>
+          <TabsContent value="magazine"><MagazineAdmin /></TabsContent>
         </Tabs>
       </div>
     </div>
