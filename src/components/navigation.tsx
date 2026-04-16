@@ -68,9 +68,15 @@ export function Navigation({ onContactClick }: NavigationProps) {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6 }}
-        className={`fixed left-0 right-0 top-0 z-40 transition-all duration-300 ${
-          isScrolled ? 'bg-black/95 backdrop-blur-sm' : 'bg-transparent'
+        className={`fixed left-0 right-0 top-0 z-40 transition-all duration-500 ${
+          isScrolled ? 'border-b border-white/[0.1]' : 'bg-transparent'
         }`}
+        style={isScrolled ? {
+          background: "rgba(255,255,255,0.05)",
+          backdropFilter: "blur(24px) saturate(180%)",
+          WebkitBackdropFilter: "blur(24px) saturate(180%)",
+          boxShadow: "0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08)",
+        } : {}}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
           <Link href="/" className="flex items-center">

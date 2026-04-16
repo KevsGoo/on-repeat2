@@ -8,6 +8,8 @@ import { VideosAdmin } from '@/components/admin/videos-admin'
 import { CoverAdmin } from '@/components/admin/cover-admin'
 import { SocialLinksAdmin } from '@/components/admin/social-links-admin'
 import { SettingsAdmin } from '@/components/admin/settings-admin'
+import { SetupAdmin } from '@/components/admin/setup-admin'
+import { NotificationsAdmin } from '@/components/admin/notifications-admin'
 
 export default function AdminPage() {
   return (
@@ -24,8 +26,11 @@ export default function AdminPage() {
           </p>
         </div>
 
-        <Tabs defaultValue="menu" className="w-full">
-          <TabsList className="mb-8 grid w-full grid-cols-5 bg-zinc-950">
+        <Tabs defaultValue="setup" className="w-full">
+          <TabsList className="mb-8 grid w-full grid-cols-7 bg-zinc-950">
+            <TabsTrigger value="setup" className="font-archivo uppercase tracking-widest">
+              Setup
+            </TabsTrigger>
             <TabsTrigger value="menu" className="font-archivo uppercase tracking-widest">
               Menú
             </TabsTrigger>
@@ -41,7 +46,14 @@ export default function AdminPage() {
             <TabsTrigger value="settings" className="font-archivo uppercase tracking-widest">
               Config
             </TabsTrigger>
+            <TabsTrigger value="notifications" className="font-archivo uppercase tracking-widest">
+              Notif
+            </TabsTrigger>
           </TabsList>
+
+          <TabsContent value="setup">
+            <SetupAdmin />
+          </TabsContent>
 
           <TabsContent value="menu">
             <MenuItemsAdmin />
@@ -61,6 +73,10 @@ export default function AdminPage() {
 
           <TabsContent value="settings">
             <SettingsAdmin />
+          </TabsContent>
+
+          <TabsContent value="notifications">
+            <NotificationsAdmin />
           </TabsContent>
         </Tabs>
       </div>
