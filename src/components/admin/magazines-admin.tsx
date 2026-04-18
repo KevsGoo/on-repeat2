@@ -31,14 +31,11 @@ export function MagazineAdmin() {
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [pages, setPages] = useState<Record<string, MagazinePage[]>>({})
 
-  // Form nueva revista
   const [title, setTitle] = useState('')
   const [artista, setArtista] = useState('')
   const [descripcion, setDescripcion] = useState('')
   const [portadaUrl, setPortadaUrl] = useState('')
   const [slug, setSlug] = useState('')
-
-  // Form nueva página
   const [newPageUrl, setNewPageUrl] = useState('')
 
   useEffect(() => {
@@ -87,6 +84,25 @@ export function MagazineAdmin() {
       toast.error('Error al crear revista')
     } else {
       toast.success('Revista creada')
+
+      // Notificación automática
+      try {
+        const res = await fetch('/api/send-notification', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: '📖 Nueva revista disponible',
+            body: `${artista} — ${title} ya está disponible en On Repeat`,
+          }),
+        })
+        const data = await res.json()
+        if (data.success) {
+          toast.success(`Notificación enviada: ${data.message}`)
+        }
+      } catch {
+        console.log('Error enviando notificación automática')
+      }
+
       setTitle(''); setArtista(''); setDescripcion('')
       setPortadaUrl(''); setSlug('')
       fetchMagazines()
@@ -135,7 +151,6 @@ export function MagazineAdmin() {
 
   return (
     <div className="space-y-6">
-      {/* Formulario nueva revista */}
       <Card className="border-white/10 bg-zinc-950 p-6">
         <h3 className="mb-4 font-bebas text-2xl tracking-wider text-white">
           Nueva Revista
@@ -181,7 +196,6 @@ export function MagazineAdmin() {
         </div>
       </Card>
 
-      {/* Lista de revistas */}
       <div className="space-y-4">
         {magazines.map((magazine) => (
           <Card key={magazine.id} className="border-white/10 bg-zinc-950 p-4">
@@ -217,14 +231,11 @@ export function MagazineAdmin() {
               </div>
             </div>
 
-            {/* Páginas expandidas */}
             {expandedId === magazine.id && (
               <div className="mt-4 border-t border-white/10 pt-4 space-y-4">
                 <h5 className="font-archivo text-sm uppercase tracking-widest text-white/60">
                   Páginas ({pages[magazine.id]?.length || 0})
                 </h5>
-
-                {/* Agregar página */}
                 <div className="flex gap-2">
                   <Input
                     placeholder="URL de la imagen de la página"
@@ -239,8 +250,6 @@ export function MagazineAdmin() {
                     <Plus className="h-4 w-4" />
                   </Button>
                 </div>
-
-                {/* Lista de páginas */}
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                   {(pages[magazine.id] || []).map((page) => (
                     <div key={page.id} className="relative group">
