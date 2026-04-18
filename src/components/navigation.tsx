@@ -81,7 +81,7 @@ export function Navigation({ onContactClick }: NavigationProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
           <Link href="/" className="flex items-center">
             <img 
-              src="https://vpnkulspeflxrjsmicqd.supabase.co/storage/v1/object/public/logos/70f46c48-ec5a-478c-ba4b-090d0ee99a24-removebg-preview.png" 
+              src="https://vpnkulspeflxrjsmicqd.supabase.co/storage/v1/object/public/logos/70f46c48-ec5a-478c-ba4b-090d0ee99a24-removebg-preview%20(1).png" 
               alt="On Repeat"
               className="h-10 w-auto"
               style={{ mixBlendMode: 'screen' }}
