@@ -65,7 +65,7 @@ const HeroSection = () => {
                 transition={{ duration: 0.8 }}
               >
                 <img 
-                  src="https://vpnkulspeflxrjsmicqd.supabase.co/storage/v1/object/public/logos/70f46c48-ec5a-478c-ba4b-090d0ee99a24-removebg-preview%20(1).png" 
+                  src="https://vpnkulspeflxrjsmicqd.supabase.co/storage/v1/object/public/logos/icon-512%20(2).png" 
                   alt="On Repeat"
                   className="h-24 md:h-32 w-auto mb-8 mx-auto"
                   style={{ mixBlendMode: 'screen' }}
