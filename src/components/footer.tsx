@@ -31,7 +31,7 @@ export function Footer({ onContactClick }: FooterProps) {
         <div className="flex flex-col md:flex-row justify-between items-center gap-12">
           <div className="flex flex-col items-center md:items-start">
             <img 
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/loggg-1765998027821.png?width=8000&height=8000&resize=contain" 
+              src="https://vpnkulspeflxrjsmicqd.supabase.co/storage/v1/object/public/logos/70f46c48-ec5a-478c-ba4b-090d0ee99a24-removebg-preview.png" 
               alt="On Repeat"
               className="h-12 w-auto mb-6"
               style={{ mixBlendMode: 'screen' }}

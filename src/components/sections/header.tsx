@@ -49,7 +49,7 @@ const Header = () => {
           <div className="flex-shrink-0">
             <a href="/" className="block">
               <Image
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/loggg-1765998027821.png?width=8000&height=8000&resize=contain"
+                src="https://vpnkulspeflxrjsmicqd.supabase.co/storage/v1/object/public/logos/70f46c48-ec5a-478c-ba4b-090d0ee99a24-removebg-preview.png"
                 alt="On Repeat Logo"
                 width={120}
                 height={40}

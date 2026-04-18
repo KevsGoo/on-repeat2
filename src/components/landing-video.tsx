@@ -45,7 +45,7 @@ export function LandingVideo({ onContactClick }: LandingVideoProps) {
               className="mb-8 text-center"
             >
               <img 
-                src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/loggg-1765998027821.png?width=8000&height=8000&resize=contain" 
+                src="https://vpnkulspeflxrjsmicqd.supabase.co/storage/v1/object/public/logos/70f46c48-ec5a-478c-ba4b-090d0ee99a24-removebg-preview.png" 
                 alt="On Repeat"
                 className="h-32 md:h-48 w-auto mb-2 mx-auto"
                 style={{ mixBlendMode: 'screen' }}
