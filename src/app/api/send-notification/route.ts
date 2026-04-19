@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { GoogleAuth } from 'google-auth-library';
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -20,8 +21,6 @@ export async function POST(request: NextRequest) {
     }
 
     const accessToken = await getAccessToken();
-    console.log('Access token obtenido:', accessToken ? 'OK' : 'FALLÓ');
-
     let successCount = 0;
     let failCount = 0;
     const invalidTokens: string[] = [];
@@ -60,8 +59,6 @@ export async function POST(request: NextRequest) {
           successCount++;
         } else {
           failCount++;
-          console.error('FCM error para token:', token.slice(0, 20), responseData);
-          // Si el token es inválido o no registrado, lo marcamos para eliminar
           if (
             responseData?.error?.status === 'INVALID_ARGUMENT' ||
             responseData?.error?.status === 'NOT_FOUND' ||
@@ -76,59 +73,34 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Limpiar tokens inválidos de Supabase
     if (invalidTokens.length > 0) {
       await supabase
         .from('notification_tokens')
         .delete()
         .in('token', invalidTokens);
-      console.log(`Eliminados ${invalidTokens.length} tokens inválidos`);
     }
 
     return NextResponse.json({
       success: true,
       message: `✅ Enviado a ${successCount} de ${tokens.length} suscriptores`,
       failCount,
-      invalidTokensRemoved: invalidTokens.length,
     });
 
   } catch (error) {
-    console.error('Error general:', error);
+    console.error('Error general:', String(error));
     return NextResponse.json({ success: false, error: String(error) }, { status: 500 });
   }
 }
 
-async function getAccessToken() {
-  try {
-    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT!);
-    const now = Math.floor(Date.now() / 1000);
+async function getAccessToken(): Promise<string> {
+  const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT!);
 
-    const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
-    const payload = Buffer.from(JSON.stringify({
-      iss: serviceAccount.client_email,
-      scope: 'https://www.googleapis.com/auth/firebase.messaging',
-      aud: 'https://oauth2.googleapis.com/token',
-      exp: now + 3600,
-      iat: now,
-    })).toString('base64url');
+  const auth = new GoogleAuth({
+    credentials: serviceAccount,
+    scopes: ['https://www.googleapis.com/auth/firebase.messaging'],
+  });
 
-    const { createSign } = await import('crypto');
-    const sign = createSign('RSA-SHA256');
-    sign.update(`${header}.${payload}`);
-    const signature = sign.sign(serviceAccount.private_key, 'base64url');
-    const jwt = `${header}.${payload}.${signature}`;
-
-    const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=${jwt}`,
-    });
-
-    const tokenData = await tokenResponse.json();
-    console.log('Token response:', JSON.stringify(tokenData));
-    return tokenData.access_token;
-  } catch (err) {
-    console.error('Error obteniendo access token:', err);
-    throw err;
-  }
+  const client = await auth.getClient();
+  const tokenResponse = await client.getAccessToken();
+  return tokenResponse.token!;
 }
