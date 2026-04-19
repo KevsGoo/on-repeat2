@@ -1,30 +1,40 @@
 import { initializeApp, getApps } from 'firebase/app';
-import { getMessaging, getToken } from 'firebase/messaging';
+import { getMessaging, getToken, onMessage } from 'firebase/messaging';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD8w-6Nnq3ervO3oOqVyZ2AxFCpUQCrNN4",
-  authDomain: "on-repeat-71de1.firebaseapp.com",
-  projectId: "on-repeat-71de1",
-  storageBucket: "on-repeat-71de1.firebasestorage.app",
-  messagingSenderId: "68094163487",
-  appId: "1:68094163487:web:d59278899fe9aa019c732a",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
-export const messaging = typeof window !== 'undefined' ? getMessaging(app) : null;
+export const getFirebaseMessaging = () => {
+  if (typeof window === 'undefined') return null;
+  return getMessaging(app);
+};
 
-export const requestNotificationPermission = async () => {
+export const requestNotificationPermission = async (): Promise<string | null> => {
   try {
     const permission = await Notification.requestPermission();
-    if (permission === 'granted') {
-      const token = await getToken(messaging!, {
-        vapidKey: 'BIqHMlOLh_YbDUXvdaX4pRqpnr8ifzKSUu18wCTqmIC0OeQdzjiPxcDquS2AoXPwfMsVSxR6sbFh97hnHHPf5Qc'
-      });
-      return token;
-    }
-    return null;
-  } catch {
+    if (permission !== 'granted') return null;
+
+    const messaging = getFirebaseMessaging();
+    if (!messaging) return null;
+
+    const token = await getToken(messaging, {
+      vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
+    });
+
+    return token;
+  } catch (err) {
+    console.error('Error getting FCM token:', err);
     return null;
   }
 };
+
+export { onMessage, getMessaging };
+export default app;

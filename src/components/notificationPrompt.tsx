@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { requestNotificationPermission } from '@/lib/firebase';
 
 export default function NotificationPrompt() {
   const [show, setShow] = useState(false);
@@ -10,9 +11,7 @@ export default function NotificationPrompt() {
     const timer = setTimeout(() => {
       if (
         typeof Notification !== 'undefined' &&
-        Notification.permission === 'default' &&
-        'serviceWorker' in navigator &&
-        'PushManager' in window
+        Notification.permission === 'default'
       ) {
         setShow(true);
       }
@@ -23,28 +22,20 @@ export default function NotificationPrompt() {
   const handleAccept = async () => {
     setLoading(true);
     try {
-      const permission = await Notification.requestPermission();
-      if (permission !== 'granted') {
+      const token = await requestNotificationPermission();
+      if (token) {
+        await fetch('/api/save-token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token }),
+        });
+        setAccepted(true);
+        setTimeout(() => setShow(false), 2000);
+      } else {
         setShow(false);
-        return;
       }
-
-      const registration = await navigator.serviceWorker.ready;
-      const subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
-      });
-
-      await fetch('/api/save-token', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(subscription),
-      });
-
-      setAccepted(true);
-      setTimeout(() => setShow(false), 2000);
     } catch (err) {
-      console.error('Error activando notificaciones:', err);
+      console.error('Error:', err);
       setShow(false);
     }
     setLoading(false);

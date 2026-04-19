@@ -8,13 +8,10 @@ const supabase = createClient(
 
 export async function POST(request: NextRequest) {
   try {
-    const subscription = await request.json();
-    const token = JSON.stringify(subscription);
-
+    const { token } = await request.json();
     await supabase
       .from('notification_tokens')
       .upsert({ token }, { onConflict: 'token' });
-
     return NextResponse.json({ success: true });
   } catch (error) {
     return NextResponse.json({ success: false, error: String(error) }, { status: 500 });

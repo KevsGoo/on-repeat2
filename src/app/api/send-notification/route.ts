@@ -1,12 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import webpush from 'web-push';
-
-webpush.setVapidDetails(
-  process.env.VAPID_EMAIL!,
-  process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
-  process.env.VAPID_PRIVATE_KEY!
-);
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -17,49 +10,110 @@ export async function POST(request: NextRequest) {
   try {
     const { title, body } = await request.json();
 
-    const { data: subscriptions, error } = await supabase
+    const { data: tokens, error } = await supabase
       .from('notification_tokens')
-      .select('*');
+      .select('token');
 
     if (error) throw error;
-    if (!subscriptions || subscriptions.length === 0) {
+    if (!tokens || tokens.length === 0) {
       return NextResponse.json({ success: false, error: 'No hay suscriptores' });
     }
 
+    const accessToken = await getAccessToken();
     let successCount = 0;
     let failCount = 0;
-    const invalidIds: string[] = [];
+    const invalidTokens: string[] = [];
 
-    for (const sub of subscriptions) {
+    for (const { token } of tokens) {
       try {
-        const pushSubscription = JSON.parse(sub.token);
-        await webpush.sendNotification(
-          pushSubscription,
-          JSON.stringify({ title, body, icon: '/icon-192.png' })
+        const response = await fetch(
+          `https://fcm.googleapis.com/v1/projects/on-repeat-notifications/messages:send`,
+          {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${accessToken}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              message: {
+                token,
+                notification: { title, body },
+                webpush: {
+                  notification: {
+                    title,
+                    body,
+                    icon: '/icon-192.png',
+                    badge: '/icon-192.png',
+                  },
+                },
+              },
+            }),
+          }
         );
-        successCount++;
-      } catch (err: any) {
-        failCount++;
-        if (err.statusCode === 410 || err.statusCode === 404) {
-          invalidIds.push(sub.id);
+
+        const responseData = await response.json();
+        console.log('FCM response:', JSON.stringify(responseData));
+
+        if (response.ok) {
+          successCount++;
+        } else {
+          failCount++;
+          if (
+            responseData?.error?.status === 'INVALID_ARGUMENT' ||
+            responseData?.error?.status === 'NOT_FOUND' ||
+            responseData?.error?.details?.[0]?.errorCode === 'UNREGISTERED'
+          ) {
+            invalidTokens.push(token);
+          }
         }
+      } catch {
+        failCount++;
       }
     }
 
-    if (invalidIds.length > 0) {
+    if (invalidTokens.length > 0) {
       await supabase
         .from('notification_tokens')
         .delete()
-        .in('id', invalidIds);
+        .in('token', invalidTokens);
     }
 
     return NextResponse.json({
       success: true,
-      message: `✅ Enviado a ${successCount} de ${subscriptions.length} suscriptores`,
+      message: `✅ Enviado a ${successCount} de ${tokens.length} suscriptores`,
       failCount,
     });
 
   } catch (error) {
     return NextResponse.json({ success: false, error: String(error) }, { status: 500 });
   }
+}
+
+async function getAccessToken() {
+  const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT!);
+  const now = Math.floor(Date.now() / 1000);
+
+  const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
+  const payload = Buffer.from(JSON.stringify({
+    iss: serviceAccount.client_email,
+    scope: 'https://www.googleapis.com/auth/firebase.messaging',
+    aud: 'https://oauth2.googleapis.com/token',
+    exp: now + 3600,
+    iat: now,
+  })).toString('base64url');
+
+  const { createSign } = await import('crypto');
+  const sign = createSign('RSA-SHA256');
+  sign.update(`${header}.${payload}`);
+  const signature = sign.sign(serviceAccount.private_key, 'base64url');
+  const jwt = `${header}.${payload}.${signature}`;
+
+  const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=${jwt}`,
+  });
+
+  const tokenData = await tokenResponse.json();
+  return tokenData.access_token;
 }
