@@ -7,8 +7,8 @@ import MusicHighlightsCarousel from "@/components/sections/intern-highlights-car
 import DoMoreIntro from "@/components/sections/do-more-intro";
 import ExperiencePillars from "@/components/sections/experience-pillars";
 import FAQAccordion from "@/components/sections/faq-accordion";
-import QuickClicks from "@/components/sections/quick-clicks";
-import FooterCTA from "@/components/sections/footer-cta";
+import ConnectCollaborateSection from "@/components/sections/connect-collaborate-section";
+import HomeMagazinesSection from "@/components/sections/home-magazines-section";
 import Footer from "@/components/sections/footer";
 import { SocialMediaSection } from "@/components/sections/social-media";
 
@@ -21,10 +21,10 @@ export default function Home() {
         <div className="relative z-10">
           <IntroText />
           <MusicHighlightsCarousel />
+          <HomeMagazinesSection />
           <DoMoreIntro />
           <ExperiencePillars />
-          <QuickClicks />
-          <FooterCTA />
+          <ConnectCollaborateSection />
           <SocialMediaSection />
           <Footer />
         </div>

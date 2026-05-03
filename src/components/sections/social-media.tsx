@@ -22,26 +22,6 @@ const socialLinks = [
     id: 'juliaanasep',
     platform: 'Instagram - juliaanasep',
     url: 'https://www.instagram.com/juliaanasep/',
-  },
-  {
-    id: 'onrepeat-ig',
-    platform: 'Instagram - onrepeat.col',
-    url: 'https://www.instagram.com/onrepeat.col/',
-  },
-  {
-    id: 'onrepeat-tt',
-    platform: 'TikTok - onrepeat.col',
-    url: 'https://www.tiktok.com/@onrepeat.col',
-  },
-  {
-    id: 'onrepeat-tw',
-    platform: 'Twitter - onrepeat.col',
-    url: 'https://twitter.com/onrepeatcol',
-  },
-  {
-    id: 'onrepeat-sp',
-    platform: 'Spotify - On Repeat',
-    url: 'https://open.spotify.com/user/31h3wf3qxpang7mencnlcpr7j6jy?si=e641fb32f6be461d',
   }
 ]
 
@@ -57,14 +37,11 @@ export function SocialMediaSection() {
           className="mb-16 text-center"
         >
           <h2 className="mb-4 font-display text-[48px] md:text-[64px] font-black tracking-wider text-white">
-            Síguenos en Nuestras Redes Sociales
+            Creado por:
           </h2>
-          <p className="font-body text-base md:text-lg uppercase tracking-[0.3em] text-white/60">
-            On Repeat Social Media
-          </p>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-wrap justify-center gap-6">
           {socialLinks.map((link, index) => (
             <motion.a
               key={link.id}

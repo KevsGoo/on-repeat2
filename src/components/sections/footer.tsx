@@ -32,27 +32,6 @@ const Footer = () => {
     <footer className="bg-black text-white pt-20">
       <div className="container max-w-[1440px] mx-auto px-6">
         
-          {/* Navigation Grid */}
-          <div className="flex justify-center mb-16 px-4 md:px-0">
-            {/* Estar actualizado */}
-            <div className="bg-[#121212] p-8 rounded-[24px] min-h-[350px] flex flex-col w-full max-w-xs">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-[#A7A7A7] mb-12">Estar actualizado</h3>
-            <ul className="space-y-4">
-              <li>
-                <a href="/" className="text-[#A7A7A7] hover:text-white transition-colors text-sm font-medium">
-                  Inicio
-                </a>
-              </li>
-              {socialLinks.map((item) => (
-                <li key={item.name}>
-                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-[#A7A7A7] hover:text-white transition-colors text-sm font-medium">
-                    {item.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
 
         {/* Bottom Bar */}
         <div className="border-t border-[#282828] py-8 flex flex-col md:flex-row justify-between items-center text-[12px] font-medium text-[#A7A7A7] gap-6 px-4 md:px-0">
