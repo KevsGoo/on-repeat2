@@ -60,9 +60,9 @@ const HeroSection = () => {
           <div className="container relative z-10 px-6 sm:px-8 md:px-12">
             <div className="flex flex-col items-center text-center">
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 1.2, ease: "backOut" }}
               >
                 <img 
                   src="https://vpnkulspeflxrjsmicqd.supabase.co/storage/v1/object/public/logos/icon-512%20(2).png" 
