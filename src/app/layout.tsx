@@ -9,6 +9,7 @@ import NotificationPrompt from "@/components/notificationPrompt";
 import SplashScreen from "@/components/SplashScreen";
 import ScrollProgress from "@/components/ScrollProgress";
 import PageTransition from "@/components/PageTransition";
+import PWAUpdater from "@/components/PWAUpdater";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -105,6 +106,7 @@ export default function RootLayout({
         <PageTransition>
           {children}
         </PageTransition>
+        <PWAUpdater />
         <NotificationPrompt />
         <VisualEditsMessenger />
         <Script
