@@ -32,7 +32,7 @@ function TikTokThumb({ id, description, index }: { id: string; description: stri
       className="flex-shrink-0 w-[60vw] md:w-[38vw] lg:w-[28vw] xl:w-[22vw] snap-center group cursor-pointer"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      viewport={{ once: false }}
       transition={{ delay: index * 0.1, duration: 0.6 }}
     >
       <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[24px] transition-transform duration-300 ease-out group-hover:scale-[1.02]">
@@ -67,7 +67,7 @@ const MusicHighlightsCarousel = () => {
       className="bg-black py-[120px] md:py-[160px] overflow-hidden"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
+      viewport={{ once: false }}
       transition={{ duration: 0.8 }}
     >
       <div className="container mx-auto px-6">
@@ -75,7 +75,7 @@ const MusicHighlightsCarousel = () => {
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.8 }}
         >
           <h2 className="text-white text-[48px] md:text-[64px] font-black tracking-tighter uppercase mb-4">

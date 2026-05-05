@@ -26,7 +26,7 @@ const ExperiencePillars = () => {
       className="bg-black py-[120px] md:py-[160px]"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
+      viewport={{ once: false }}
       transition={{ duration: 0.8 }}
     >
       <div className="container max-w-[1440px] mx-auto px-6">
@@ -35,7 +35,7 @@ const ExperiencePillars = () => {
           className="flex flex-col items-center text-center mb-[64px]"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.8 }}
         >
           <h2 className="text-[32px] md:text-[48px] lg:text-[64px] font-bold leading-[1.2] text-white tracking-tight mb-6">

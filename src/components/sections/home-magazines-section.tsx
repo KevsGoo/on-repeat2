@@ -101,7 +101,7 @@ export default function HomeMagazinesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="mb-12 text-center"
-          viewport={{ once: true }}
+          viewport={{ once: false }}
         >
           <h2 className="text-white text-[48px] md:text-[64px] font-bebas tracking-wider mb-4">
             Nuestras Revistas

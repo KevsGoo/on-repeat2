@@ -25,7 +25,7 @@ const DoMoreIntro = () => {
           className="mb-0"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <div className="flex flex-col items-center">
