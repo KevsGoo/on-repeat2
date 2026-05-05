@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 
 const highlightVideos = [
   { id: "7586421545917041938", description: "Mora cierra su tour 'Lo Mismo De La Otra Vez' en el Choliseo de Puerto Rico" },
@@ -12,7 +13,7 @@ const highlightVideos = [
   { id: "7560088058868043020", description: "Eladio Carrión en Bogotá — DONKBRN World Tour, una de las mejores experiencias" },
 ];
 
-function TikTokThumb({ id, description }: { id: string; description: string }) {
+function TikTokThumb({ id, description, index }: { id: string; description: string; index: number }) {
   const [thumb, setThumb] = useState('');
   const videoUrl = `https://www.tiktok.com/@onrepeat.col/video/${id}`;
 
@@ -24,11 +25,15 @@ function TikTokThumb({ id, description }: { id: string; description: string }) {
   }, [id, videoUrl]);
 
   return (
-    <a
+    <motion.a
       href={videoUrl}
       target="_blank"
       rel="noopener noreferrer"
       className="flex-shrink-0 w-[60vw] md:w-[38vw] lg:w-[28vw] xl:w-[22vw] snap-center group cursor-pointer"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.6 }}
     >
       <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[24px] transition-transform duration-300 ease-out group-hover:scale-[1.02]">
         {thumb ? (
@@ -52,23 +57,35 @@ function TikTokThumb({ id, description }: { id: string; description: string }) {
       <p className="mt-4 text-[#A7A7A7] text-sm font-medium tracking-tight leading-snug">
         {description}
       </p>
-    </a>
+    </motion.a>
   );
 }
 
 const MusicHighlightsCarousel = () => {
   return (
-    <section className="bg-black py-[120px] md:py-[160px] overflow-hidden">
-      <div className="container mx-auto px-6 text-center mb-12">
-        <h2 className="text-white text-[48px] md:text-[64px] font-black tracking-tighter uppercase mb-4">
-            DESTACADOS RECIENTES
-        </h2>
-        <p className="text-[#A7A7A7] text-lg uppercase tracking-widest">Lo que vivimos, lo que sentimos</p>
-      </div>
+    <motion.section
+      className="bg-black py-[120px] md:py-[160px] overflow-hidden"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+    >
       <div className="container mx-auto px-6">
+        <motion.div
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          <h2 className="text-white text-[48px] md:text-[64px] font-black tracking-tighter uppercase mb-4">
+            DESTACADOS RECIENTES
+          </h2>
+          <p className="text-[#A7A7A7] text-lg uppercase tracking-widest">Lo que vivimos, lo que sentimos</p>
+        </motion.div>
         <div className="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory">
-          {highlightVideos.map((v) => (
-            <TikTokThumb key={v.id} id={v.id} description={v.description} />
+          {highlightVideos.map((v, idx) => (
+            <TikTokThumb key={v.id} id={v.id} description={v.description} index={idx} />
           ))}
         </div>
       </div>
@@ -77,7 +94,7 @@ const MusicHighlightsCarousel = () => {
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
-    </section>
+    </motion.section>
   );
 };
 

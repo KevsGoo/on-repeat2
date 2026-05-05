@@ -7,6 +7,8 @@ import Script from "next/script";
 import { Toaster } from "@/components/ui/sonner";
 import NotificationPrompt from "@/components/notificationPrompt";
 import SplashScreen from "@/components/SplashScreen";
+import ScrollProgress from "@/components/ScrollProgress";
+import PageTransition from "@/components/PageTransition";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -68,6 +70,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <ScrollProgress />
         <SplashScreen />
         <Toaster />
         {/* Google Analytics */}
@@ -87,7 +90,6 @@ export default function RootLayout({
           id="orchids-browser-logs"
           src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts/orchids-browser-logs.js"
           strategy="afterInteractive"
-          data-orchids-project-id="df40b5cd-4d6b-4696-bacf-c67e8113738e"
         />
         <ErrorReporter />
         <Script
@@ -100,7 +102,9 @@ export default function RootLayout({
           data-debug="true"
           data-custom-data='{"appName": "YourApp", "version": "1.0.0", "greeting": "hi"}'
         />
-        {children}
+        <PageTransition>
+          {children}
+        </PageTransition>
         <NotificationPrompt />
         <VisualEditsMessenger />
         <Script
@@ -111,4 +115,3 @@ export default function RootLayout({
     </html>
   );
 }
-

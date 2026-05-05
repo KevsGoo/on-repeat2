@@ -17,15 +17,29 @@ export default function Home() {
     <main className="min-h-screen bg-black">
       <Header />
       <HeroSection />
-      
+
         <div className="relative z-10">
-          <IntroText />
-          <MusicHighlightsCarousel />
-          <HomeMagazinesSection />
-          <DoMoreIntro />
-          <ExperiencePillars />
-          <ConnectCollaborateSection />
-          <SocialMediaSection />
+          <section id="home">
+            <IntroText />
+          </section>
+          <section id="highlights">
+            <MusicHighlightsCarousel />
+          </section>
+          <section id="magazines">
+            <HomeMagazinesSection />
+          </section>
+          <section id="about">
+            <DoMoreIntro />
+          </section>
+          <section id="experience">
+            <ExperiencePillars />
+          </section>
+          <section id="collaborate">
+            <ConnectCollaborateSection />
+          </section>
+          <section id="social-media">
+            <SocialMediaSection />
+          </section>
           <Footer />
         </div>
     </main>

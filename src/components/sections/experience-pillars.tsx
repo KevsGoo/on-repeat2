@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 const ExperiencePillars = () => {
   const pillars = [
@@ -21,10 +22,22 @@ const ExperiencePillars = () => {
   ];
 
   return (
-    <section className="bg-black py-[120px] md:py-[160px]">
+    <motion.section
+      className="bg-black py-[120px] md:py-[160px]"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+    >
       <div className="container max-w-[1440px] mx-auto px-6">
         {/* Header Content */}
-        <div className="flex flex-col items-center text-center mb-[64px]">
+        <motion.div
+          className="flex flex-col items-center text-center mb-[64px]"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
           <h2 className="text-[32px] md:text-[48px] lg:text-[64px] font-bold leading-[1.2] text-white tracking-tight mb-6">
             Más de 1.4M de razones para quedarte
           </h2>
@@ -33,14 +46,33 @@ const ExperiencePillars = () => {
               En menos de 6 meses convertimos el amor por la música en una comunidad real. Reviews, playlists, noticias y tendencias — todo en un solo lugar, sin filtros y con todo el hype.
             </p>
           </div>
-        </div>
+        </motion.div>
 
         {/* Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.15
+              }
+            }
+          }}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+        >
           {pillars.map((pillar, index) => (
-            <div
+            <motion.div
               key={index}
               className="bg-white rounded-[24px] p-10 flex flex-col h-full hover:scale-[1.02] transition-transform duration-300 ease-in-out cursor-default shadow-sm"
+              variants={{
+                hidden: { opacity: 0, y: 30 },
+                visible: { opacity: 1, y: 0 }
+              }}
+              transition={{ duration: 0.6 }}
             >
               <h3 className="text-[#000000] text-[24px] md:text-[28px] lg:text-[32px] font-bold leading-[1.2] mb-auto pb-12">
                 {pillar.title}
@@ -48,11 +80,11 @@ const ExperiencePillars = () => {
               <p className="text-[#000000] text-[16px] leading-[1.6] font-[450] mt-auto whitespace-pre-line">
                 {pillar.description}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

@@ -20,10 +20,14 @@ const IntroText: React.FC = () => {
   }, []);
 
   return (
-    <section
+    <motion.section
       ref={sectionRef}
       className="relative overflow-hidden py-24 md:py-40"
       aria-labelledby="intro-headline"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 1 }}
     >
       {/* Video parallax background */}
       <div className="absolute inset-0 z-0">
@@ -40,12 +44,23 @@ const IntroText: React.FC = () => {
         </video>
       </div>
 
-      {/* Dark overlay */}
-      <div className="absolute inset-0 z-[1] bg-black/60" />
+      {/* Dark overlay with gradient */}
+      <div
+        className="absolute inset-0 z-[1]"
+        style={{
+          background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%)'
+        }}
+      />
 
       {/* Content */}
       <div className="container mx-auto px-6 relative z-10">
-        <div className="flex justify-center">
+        <motion.div
+          className="flex justify-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
           <div className="w-full max-w-4xl text-center">
             <h2
               id="intro-headline"
@@ -54,16 +69,22 @@ const IntroText: React.FC = () => {
               <span>Somos más que fans</span>
             </h2>
           </div>
-        </div>
-        <div className="flex justify-center">
+        </motion.div>
+        <motion.div
+          className="flex justify-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        >
           <div className="w-full max-w-[640px] text-center">
             <p className="text-white/70 text-[16px] md:text-[18px] font-normal leading-[1.6]">
               Sí, somos fans. Fans de verdad, de los que conocen cada canción, cada letra, cada momento que marcó. Pero On Repeat va más allá de eso. Creemos en el arte detrás de cada track, en el proceso creativo de cada artista, en la cultura que construye la música urbana día a día. No solo consumimos contenido lo vivimos, lo sentimos y lo celebramos. Porque apoyar la música es apoyar a quienes la hacen posible, y eso es algo que llevamos en el ADN.
             </p>
           </div>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

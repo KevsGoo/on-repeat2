@@ -27,9 +27,15 @@ const FooterCTA: React.FC = () => {
 
               {/* Right Content Group: Info Box + CTA in one wide card */}
               <div className="w-full lg:max-w-[700px] flex flex-col gap-6 lg:mb-[40px]">
-                <div 
+                <div
                   className="p-[32px] md:p-[40px] rounded-[24px] flex flex-col md:flex-row items-center gap-8"
-                  style={{ backgroundColor: '#82B1FF' }}
+                  style={{
+                    background: 'rgba(130, 177, 255, 0.15)',
+                    backdropFilter: 'blur(16px) saturate(180%)',
+                    WebkitBackdropFilter: 'blur(16px) saturate(180%)',
+                    border: '1px solid rgba(130, 177, 255, 0.2)',
+                    boxShadow: '0 8px 32px rgba(130, 177, 255, 0.1), inset 0 1px 0 rgba(255,255,255,0.1)'
+                  }}
                 >
                   <p className="text-black text-[16px] md:text-[18px] font-[500] leading-[1.5] tracking-tight flex-1">
                     En On Repeat estamos siempre abiertos a nuevas colaboraciones. Si eres una empresa, promotora, sello, artista o marca que quiere conectar con la escena urbana de verdad, hablemos. Queremos seguir construyendo contenido de calidad junto a quienes mueven la industria, estar en los mejores eventos y ser parte de los momentos que la gente no olvida. Si tu visión se alinea con la nuestra, hay algo grande que podemos crear juntos.
