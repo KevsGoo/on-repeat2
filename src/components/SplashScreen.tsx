@@ -136,7 +136,7 @@ export default function SplashScreen() {
 
     // Add yellow star icons
     if (yellowStarsRef.current) {
-      for (let i = 0; i < 30; i++) {
+      for (let i = 0; i < 43; i++) {
         const star = document.createElement('div');
         const size = Math.random() * 12 + 8; // 8-20px
         const left = Math.random() * 100;
