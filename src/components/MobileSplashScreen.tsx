@@ -1,15 +1,47 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 export default function MobileSplashScreen() {
   const [visible, setVisible] = useState(true);
+  const starsContainerRef = useRef<HTMLDivElement>(null);
 
-  // Hide after 1.6s
   useEffect(() => {
+    // Hide after 1.6s
     const timer = setTimeout(() => setVisible(false), 1600);
-    return () => clearTimeout(timer);
+
+    // Generate 17 yellow star icons
+    if (starsContainerRef.current) {
+      for (let i = 0; i < 17; i++) {
+        const star = document.createElement('div');
+        const size = Math.random() * 10 + 6; // 6-16px
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        const opacity = (Math.random() * 0.6 + 0.4).toFixed(2);
+        const animDuration = (Math.random() * 2 + 1.5).toFixed(1);
+        star.style.cssText = `
+          position: absolute;
+          width: ${size}px;
+          height: ${size}px;
+          left: ${left}%;
+          top: ${top}%;
+          opacity: ${opacity};
+          background-image: url('/star-yellow.svg');
+          background-size: contain;
+          background-repeat: no-repeat;
+          filter: drop-shadow(0 0 ${size / 2}px rgba(255,215,0,0.6));
+          animation: twinkle ${animDuration}s ease-in-out infinite;
+          animation-delay: ${Math.random() * 2}s;
+        `;
+        starsContainerRef.current.appendChild(star);
+      }
+    }
+
+    return () => {
+      clearTimeout(timer);
+      if (starsContainerRef.current) starsContainerRef.current.innerHTML = '';
+    };
   }, []);
 
   if (!visible) return null;
@@ -27,85 +59,16 @@ export default function MobileSplashScreen() {
         overflow: 'hidden',
       }}
     >
-      {/* CSS-only animated background stars - 5 colorful elements */}
+      {/* Yellow stars container */}
       <div
+        ref={starsContainerRef}
         style={{
           position: 'absolute',
           inset: 0,
           overflow: 'hidden',
+          pointerEvents: 'none',
         }}
-      >
-        <Image
-          src="/star-yellow.svg"
-          alt="star"
-          width={12}
-          height={12}
-          style={{
-            position: 'absolute',
-            left: '15%',
-            top: '25%',
-            opacity: 0.7,
-            animation: 'twinkle 2s infinite',
-            filter: 'drop-shadow(0 0 12px rgba(255,215,0,0.6))',
-          }}
-        />
-        <Image
-          src="/star-yellow.svg"
-          alt="star"
-          width={10}
-          height={10}
-          style={{
-            position: 'absolute',
-            left: '85%',
-            top: '35%',
-            opacity: 0.7,
-            animation: 'twinkle 2.5s infinite 0.5s',
-            filter: 'drop-shadow(0 0 10px rgba(255,215,0,0.5))',
-          }}
-        />
-        <Image
-          src="/star-yellow.svg"
-          alt="star"
-          width={8}
-          height={8}
-          style={{
-            position: 'absolute',
-            left: '65%',
-            top: '65%',
-            opacity: 0.7,
-            animation: 'twinkle 1.8s infinite 1s',
-            filter: 'drop-shadow(0 0 8px rgba(255,215,0,0.5))',
-          }}
-        />
-        <Image
-          src="/star-yellow.svg"
-          alt="star"
-          width={9}
-          height={9}
-          style={{
-            position: 'absolute',
-            left: '35%',
-            top: '80%',
-            opacity: 0.6,
-            animation: 'twinkle 2.2s infinite 0.3s',
-            filter: 'drop-shadow(0 0 11px rgba(255,215,0,0.6))',
-          }}
-        />
-        <Image
-          src="/star-yellow.svg"
-          alt="star"
-          width={11}
-          height={11}
-          style={{
-            position: 'absolute',
-            left: '50%',
-            top: '15%',
-            opacity: 0.7,
-            animation: 'twinkle 2.8s infinite 0.8s',
-            filter: 'drop-shadow(0 0 13px rgba(255,215,0,0.6))',
-          }}
-        />
-      </div>
+      />
 
       {/* Logo container */}
       <div
