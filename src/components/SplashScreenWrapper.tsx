@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import SplashScreen from './SplashScreen';
+import MobileSplashScreen from './MobileSplashScreen';
 
 export default function SplashScreenWrapper() {
   const [isMobile, setIsMobile] = useState(false);
@@ -25,5 +26,6 @@ export default function SplashScreenWrapper() {
     };
   }, []);
 
-  return <SplashScreen isMobile={isMobile} />;
+  // Render the appropriate splash based on device type
+  return isMobile ? <MobileSplashScreen /> : <SplashScreen />;
 }

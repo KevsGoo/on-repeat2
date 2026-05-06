@@ -6,7 +6,7 @@ import ErrorReporter from "@/components/ErrorReporter";
 import Script from "next/script";
 import { Toaster } from "@/components/ui/sonner";
 import NotificationPrompt from "@/components/notificationPrompt";
-import SplashScreen from "@/components/SplashScreen";
+import SplashScreenWrapper from "@/components/SplashScreenWrapper";
 import ScrollProgress from "@/components/ScrollProgress";
 import PageTransition from "@/components/PageTransition";
 import PWAUpdater from "@/components/PWAUpdater";
@@ -72,7 +72,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ScrollProgress />
-        <SplashScreen />
+        <SplashScreenWrapper />
         <Toaster />
         {/* Google Analytics */}
         <Script

@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
 
-export default function SplashScreen({ isMobile = false }: { isMobile?: boolean }) {
+export default function SplashScreen() {
   const [phase, setPhase] = useState(0);
   const [visible, setVisible] = useState(true);
   const [rotateY, setRotateY] = useState(0);
@@ -11,63 +11,43 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
   const particlesRef = useRef<HTMLDivElement>(null);
   const logosRef = useRef<HTMLDivElement>(null);
   const starsRef = useRef<HTMLDivElement>(null);
-  const animFrameRef = useRef<number | null>(null);
 
   useEffect(() => {
-    // Skip heavy animations on mobile
-    if (!isMobile) {
-      // 3D rotation via rAF instead of setInterval for better perf
-      let lastTime = 0;
-      const animate = (time: number) => {
-        if (time - lastTime >= 30) {
-          setRotateY(prev => (prev + 1) % 360);
-          lastTime = time;
-        }
-        animFrameRef.current = requestAnimationFrame(animate);
-      };
-      animFrameRef.current = requestAnimationFrame(animate);
+    // 3D rotation
+    const rotInterval = setInterval(() => {
+      setRotateY(prev => (prev + 1) % 360);
+    }, 30);
 
-      // Glitch effect
-      const glitchInterval = setInterval(() => {
-        setGlitch(true);
-        setTimeout(() => setGlitch(false), 100);
-      }, 2000);
+    // Glitch effect
+    const glitchInterval = setInterval(() => {
+      setGlitch(true);
+      setTimeout(() => setGlitch(false), 100);
+    }, 2000);
 
-      return () => {
-        if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-        clearInterval(glitchInterval);
-      };
-    }
-  }, [isMobile]);
-
-  useEffect(() => {
     const t1 = setTimeout(() => setPhase(1), 600);
     const t2 = setTimeout(() => setPhase(2), 1200);
-    const t3 = setTimeout(() => setVisible(false), isMobile ? 1600 : 2000);
+    const t3 = setTimeout(() => setVisible(false), 2000);
 
-    // Mobile: very few elements. Desktop: full experience
-    const particleCount = isMobile ? 25 : 150;
-    const logoStarCount = isMobile ? 10 : 80;
-    const starCount = isMobile ? 8 : 50;
-
-    // Create galaxy particles
+    // Create galaxy particles (150+ dense in center)
     if (particlesRef.current) {
-      for (let i = 0; i < particleCount; i++) {
+      for (let i = 0; i < 150; i++) {
         const p = document.createElement('div');
         const size = Math.random() * 3 + 0.5;
-        const isCenter = Math.random() > (isMobile ? 0.3 : 0.5);
+        const isCenter = Math.random() > 0.5;
+        // Gaussian-like distribution: more dense in center
         const left = isCenter
           ? 50 + (Math.random() - 0.5) * 40
           : Math.random() * 100;
         const top = isCenter
           ? 50 + (Math.random() - 0.5) * 40
           : Math.random() * 100;
+        // Star colors: white, blue, yellow, red, purple
         const colors = [
-          'rgba(255,255,255,',
-          'rgba(130,177,255,',
-          'rgba(255,255,200,',
-          'rgba(255,200,200,',
-          'rgba(200,130,255,',
+          'rgba(255,255,255,',  // white
+          'rgba(130,177,255,',  // blue
+          'rgba(255,255,200,',  // yellow
+          'rgba(255,200,200,',  // red-ish
+          'rgba(200,130,255,',  // purple
         ];
         const colorBase = colors[Math.floor(Math.random() * colors.length)];
         const opacity = (Math.random() * 0.8 + 0.2).toFixed(2);
@@ -88,12 +68,12 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
       }
     }
 
-    // Create logo stars
+    // Create logo stars (80+ scattered like a galaxy)
     if (logosRef.current) {
-      for (let i = 0; i < logoStarCount; i++) {
+      for (let i = 0; i < 80; i++) {
         const logoStar = document.createElement('div');
-        const size = Math.random() * (isMobile ? 12 : 18) + (isMobile ? 4 : 6);
-        const isCenter = Math.random() > (isMobile ? 0.3 : 0.4);
+        const size = Math.random() * 18 + 6;
+        const isCenter = Math.random() > 0.4;
         const left = isCenter
           ? 50 + (Math.random() - 0.5) * 50
           : Math.random() * 100;
@@ -112,7 +92,7 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
           animation: logoFloat${i % 4} ${animDuration}s ease-in-out infinite;
           animation-delay: ${Math.random() * 3}s;
           pointer-events: none;
-          filter: drop-shadow(0 0 ${Math.random() * (isMobile ? 4 : 8) + 2}px rgba(130,177,255,0.8));
+          filter: drop-shadow(0 0 ${Math.random() * 8 + 2}px rgba(130,177,255,0.8));
         `;
         const img = document.createElement('img');
         img.src = '/icon-512.png';
@@ -127,9 +107,9 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
       }
     }
 
-    // Create larger "star" dots
+    // Create larger "star" dots (50)
     if (starsRef.current) {
-      for (let i = 0; i < starCount; i++) {
+      for (let i = 0; i < 50; i++) {
         const star = document.createElement('div');
         const size = Math.random() * 4 + 1;
         const left = Math.random() * 100;
@@ -157,39 +137,31 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
+      clearInterval(rotInterval);
+      clearInterval(glitchInterval);
       if (particlesRef.current) particlesRef.current.innerHTML = '';
       if (logosRef.current) logosRef.current.innerHTML = '';
       if (starsRef.current) starsRef.current.innerHTML = '';
     };
-  }, [isMobile]);
+  }, []);
 
   if (!visible) return null;
 
-  // Mobile: no 3D perspective, simpler transforms
-  const mobileStyle: React.CSSProperties = isMobile ? {
-    position: 'fixed',
-    inset: 0,
-    zIndex: 9999,
-    backgroundColor: '#000000',
-    overflow: 'hidden',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  } : {
-    position: 'fixed',
-    inset: 0,
-    zIndex: 9999,
-    backgroundColor: '#000000',
-    backgroundImage: 'none',
-    overflow: 'hidden',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    perspective: '1200px',
-  };
-
   return (
-    <div style={mobileStyle}>
+    <div
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 9999,
+        backgroundColor: '#000000',
+        backgroundImage: 'none',
+        overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        perspective: '1200px',
+      }}
+    >
       {/* Galaxy Particles Container */}
       <div
         ref={particlesRef}
@@ -223,22 +195,20 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
         }}
       />
 
-      {/* Dark background */}
+      {/* Dark background - solid black */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           backgroundColor: '#000000',
-          ...(isMobile ? {} : {
-            transform: `rotateY(${rotateY}deg) rotateX(10deg)`,
-            transition: 'transform 0.1s linear',
-          }),
+          transform: `rotateY(${rotateY}deg) rotateX(10deg)`,
+          transition: 'transform 0.1s linear',
           opacity: phase >= 2 ? 0 : 1,
           zIndex: 0,
         }}
       />
 
-      {/* 3D Logo Container - simplified on mobile */}
+      {/* 3D Logo Container */}
       <div
         style={{
           position: 'relative',
@@ -247,16 +217,15 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
           flexDirection: 'column',
           alignItems: 'center',
           gap: '18px',
-          transform: isMobile
-            ? `scale(${phase >= 2 ? 1.2 : phase >= 1 ? 1 : 0.3})`
-            : `
-              scale(${phase >= 2 ? 1.2 : phase >= 1 ? 1 : 0.3})
-              rotateY(${phase >= 2 ? 0 : rotateY * 0.5}deg)
-              translateZ(${phase >= 2 ? 100 : 0}px)
-            `,
+          transform: `
+            scale(${phase >= 2 ? 1.2 : phase >= 1 ? 1 : 0.3})
+            rotateY(${phase >= 2 ? 0 : rotateY * 0.5}deg)
+            translateZ(${phase >= 2 ? 100 : 0}px)
+          `,
           opacity: phase >= 2 ? 0 : 1,
           transition: 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)',
-          ...(isMobile ? {} : { transformStyle: 'preserve-3d' }),
+          transformStyle: 'preserve-3d',
+          filter: glitch ? 'none' : 'none',
         }}
       >
         {/* Logo with Glow */}
@@ -269,25 +238,24 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
               ? '0 0 80px rgba(130,177,255,0.6), 0 0 160px rgba(130,177,255,0.3), 0 0 240px rgba(130,177,255,0.1)'
               : '0 0 0px rgba(130,177,255,0)',
             transition: 'box-shadow 0.8s ease-out',
+            animation: glitch ? 'glitch 0.3s ease-in-out' : 'none',
           }}
         >
           <Image
             src="/icon-512.png"
             alt="On Repeat"
-            width={isMobile ? 120 : 148}
-            height={isMobile ? 120 : 148}
+            width={148}
+            height={148}
             priority
             style={{
               borderRadius: '30px',
               display: 'block',
-              ...(isMobile ? {} : {
-                transform: `rotateY(${rotateY * 0.3}deg)`,
-                transition: 'transform 0.1s linear',
-              }),
+              transform: `rotateY(${rotateY * 0.3}deg)`,
+              transition: 'transform 0.1s linear',
             }}
           />
-          {/* Glitch layers - disabled on mobile */}
-          {!isMobile && glitch && (
+          {/* Glitch layers */}
+          {glitch && (
             <>
               <div style={{
                 position: 'absolute',
@@ -305,74 +273,69 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
               }} />
             </>
           )}
-          {/* Rotating glow ring - disabled on mobile */}
-          {!isMobile && (
-            <div
-              style={{
-                position: 'absolute',
-                inset: '-30px',
-                borderRadius: '50%',
-                border: '3px solid rgba(130,177,255,0.6)',
-                transform: `rotateZ(${rotateY * 2}deg)`,
-                transition: 'transform 0.1s linear',
-                animation: 'pulse-ring 2s ease-in-out infinite',
-              }}
-            />
-          )}
+          {/* Rotating glow ring */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: '-30px',
+              borderRadius: '50%',
+              border: '3px solid rgba(130,177,255,0.6)',
+              transform: `rotateZ(${rotateY * 2}deg)`,
+              transition: 'transform 0.1s linear',
+              animation: 'pulse-ring 2s ease-in-out infinite',
+            }}
+          />
         </div>
 
-        {/* Text */}
+        {/* Text with 3D + Glitch */}
         <p
           style={{
             color: '#ffffff',
             fontFamily: 'Inter, sans-serif',
-            fontSize: isMobile ? '18px' : '22px',
+            fontSize: '22px',
             fontWeight: 800,
             letterSpacing: '0.12em',
             margin: 0,
             textShadow: '0 0 30px rgba(130,177,255,0.8), 0 0 60px rgba(130,177,255,0.4)',
-            ...(isMobile ? {} : {
-              transform: `translateZ(30px)`,
-              transition: 'opacity 0.3s ease-out 0.2s',
-            }),
+            transform: `translateZ(30px)`,
+            transition: 'opacity 0.3s ease-out 0.2s',
+            animation: glitch ? 'glitch-text 0.3s ease-in-out' : 'none',
           }}
         >
           ON REPEAT
         </p>
       </div>
 
-      {/* Expanding Cube Effect - disabled on mobile */}
-      {!isMobile && (
-        <div
-          style={{
-            position: 'absolute',
-            left: '50%',
-            top: '50%',
-            transform: `
-              translateX(-50%)
-              translateY(-50%)
-              translateZ(${phase >= 2 ? -800 : 0}px)
-              rotateX(60deg)
-              rotateY(${rotateY}deg)
-              scale(${phase >= 2 ? 4 : 1})
-            `,
-            width: phase >= 2 ? '400vw' : phase >= 1 ? '120px' : '0px',
-            height: phase >= 2 ? '400vh' : phase >= 1 ? '120px' : '0px',
-            backgroundColor: '#ffffff',
-            borderRadius: phase >= 2 ? '0' : '9999px',
-            transition: `
-              width 0.5s cubic-bezier(0.7, 0, 0.84, 0),
-              height 0.6s cubic-bezier(0.7, 0, 0.84, 0) 0.05s,
-              border-radius 0.08s ease,
-              transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)
-            `,
-            zIndex: 3,
-            transformStyle: 'preserve-3d',
-          }}
-        />
-      )}
+      {/* 3D Expanding Cube Effect */}
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '50%',
+          transform: `
+            translateX(-50%)
+            translateY(-50%)
+            translateZ(${phase >= 2 ? -800 : 0}px)
+            rotateX(60deg)
+            rotateY(${rotateY}deg)
+            scale(${phase >= 2 ? 4 : 1})
+          `,
+          width: phase >= 2 ? '400vw' : phase >= 1 ? '120px' : '0px',
+          height: phase >= 2 ? '400vh' : phase >= 1 ? '120px' : '0px',
+          backgroundColor: '#ffffff',
+          borderRadius: phase >= 2 ? '0' : '9999px',
+          transition: `
+            width 0.5s cubic-bezier(0.7, 0, 0.84, 0),
+            height 0.6s cubic-bezier(0.7, 0, 0.84, 0) 0.05s,
+            border-radius 0.08s ease,
+            transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)
+          `,
+          zIndex: 3,
+          transformStyle: 'preserve-3d',
+        }}
+      />
 
-      {/* CSS Animations - fewer keyframes on mobile */}
+      {/* CSS Animations */}
       <style>{`
         @keyframes twinkle0 {
           0%, 100% { opacity: 0.3; transform: scale(1); }
@@ -394,7 +357,6 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
           0%, 100% { opacity: 0.3; transform: scale(1.1); }
           50% { opacity: 1; transform: scale(1.7); }
         }
-        ${!isMobile ? `
         @keyframes twinkle5 {
           0%, 100% { transform: scale(1); opacity: 0.2; }
           50% { transform: scale(2); opacity: 1; }
@@ -415,7 +377,6 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
           0%, 100% { transform: scale(1.1); opacity: 0.3; }
           50% { transform: scale(1.9); opacity: 1; }
         }
-        ` : ''}
         @keyframes logoFloat0 {
           0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
           50% { transform: translateY(-150px) rotate(180deg); opacity: 0.8; }
@@ -432,7 +393,6 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
           0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
           50% { transform: translateY(-130px) rotate(-90deg); opacity: 0.6; }
         }
-        ${!isMobile ? `
         @keyframes pulse-ring {
           0%, 100% { opacity: 0.4; transform: rotateZ(0deg) scale(1); }
           50% { opacity: 0.8; transform: rotateZ(180deg) scale(1.1); }
@@ -452,7 +412,6 @@ export default function SplashScreen({ isMobile = false }: { isMobile?: boolean 
           75% { transform: translateZ(30px) translateX(2px); opacity: 1; }
           100% { transform: translateZ(30px) translateX(0); opacity: 1; }
         }
-        ` : ''}
       `}</style>
     </div>
   );
