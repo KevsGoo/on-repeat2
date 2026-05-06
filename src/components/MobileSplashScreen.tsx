@@ -35,73 +35,74 @@ export default function MobileSplashScreen() {
           overflow: 'hidden',
         }}
       >
-        <div
+        <Image
+          src="/star-yellow.svg"
+          alt="star"
+          width={12}
+          height={12}
           style={{
             position: 'absolute',
-            width: '12px',
-            height: '12px',
-            background: '#ffffff',
-            borderRadius: '50%',
             left: '15%',
             top: '25%',
             opacity: 0.7,
             animation: 'twinkle 2s infinite',
-            boxShadow: '0 0 12px rgba(130,177,255,0.6)',
+            filter: 'drop-shadow(0 0 12px rgba(255,215,0,0.6))',
           }}
         />
-        <div
+        <Image
+          src="/star-yellow.svg"
+          alt="star"
+          width={10}
+          height={10}
           style={{
             position: 'absolute',
-            width: '10px',
-            height: '10px',
-            background: '#e0c3fc',
-            borderRadius: '50%',
             left: '85%',
             top: '35%',
             opacity: 0.7,
             animation: 'twinkle 2.5s infinite 0.5s',
-            boxShadow: '0 0 10px rgba(130,177,255,0.5)',
+            filter: 'drop-shadow(0 0 10px rgba(255,215,0,0.5))',
           }}
         />
-        <div
+        <Image
+          src="/star-yellow.svg"
+          alt="star"
+          width={8}
+          height={8}
           style={{
             position: 'absolute',
-            width: '8px',
-            height: '8px',
-            background: '#add8e6',
-            borderRadius: '50%',
             left: '65%',
             top: '65%',
             opacity: 0.7,
             animation: 'twinkle 1.8s infinite 1s',
+            filter: 'drop-shadow(0 0 8px rgba(255,215,0,0.5))',
           }}
         />
-        <div
+        <Image
+          src="/star-yellow.svg"
+          alt="star"
+          width={9}
+          height={9}
           style={{
             position: 'absolute',
-            width: '9px',
-            height: '9px',
-            background: '#ffd700',
-            borderRadius: '50%',
             left: '35%',
             top: '80%',
             opacity: 0.6,
             animation: 'twinkle 2.2s infinite 0.3s',
-            boxShadow: '0 0 11px rgba(255,215,0,0.6)',
+            filter: 'drop-shadow(0 0 11px rgba(255,215,0,0.6))',
           }}
         />
-        <div
+        <Image
+          src="/star-yellow.svg"
+          alt="star"
+          width={11}
+          height={11}
           style={{
             position: 'absolute',
-            width: '11px',
-            height: '11px',
-            background: '#ff69b4',
-            borderRadius: '50%',
             left: '50%',
             top: '15%',
             opacity: 0.7,
             animation: 'twinkle 2.8s infinite 0.8s',
-            boxShadow: '0 0 13px rgba(255,105,180,0.6)',
+            filter: 'drop-shadow(0 0 13px rgba(255,215,0,0.6))',
           }}
         />
       </div>
