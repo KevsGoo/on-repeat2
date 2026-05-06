@@ -11,6 +11,7 @@ export default function SplashScreen() {
   const particlesRef = useRef<HTMLDivElement>(null);
   const logosRef = useRef<HTMLDivElement>(null);
   const starsRef = useRef<HTMLDivElement>(null);
+  const yellowStarsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // 3D rotation
@@ -133,6 +134,33 @@ export default function SplashScreen() {
       }
     }
 
+    // Add yellow star icons
+    if (yellowStarsRef.current) {
+      for (let i = 0; i < 30; i++) {
+        const star = document.createElement('div');
+        const size = Math.random() * 12 + 8; // 8-20px
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        const opacity = (Math.random() * 0.6 + 0.4).toFixed(2);
+        const anim = (Math.random() * 3 + 2).toFixed(1);
+        star.style.cssText = `
+          position: absolute;
+          width: ${size}px;
+          height: ${size}px;
+          left: ${left}%;
+          top: ${top}%;
+          opacity: ${opacity};
+          background-image: url('/star-yellow.svg');
+          background-size: contain;
+          background-repeat: no-repeat;
+          filter: drop-shadow(0 0 ${size / 2}px rgba(255,215,0,0.7));
+          animation: twinkleStar ${anim}s ease-in-out infinite;
+          animation-delay: ${Math.random() * 2}s;
+        `;
+        yellowStarsRef.current.appendChild(star);
+      }
+    }
+
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -142,6 +170,7 @@ export default function SplashScreen() {
       if (particlesRef.current) particlesRef.current.innerHTML = '';
       if (logosRef.current) logosRef.current.innerHTML = '';
       if (starsRef.current) starsRef.current.innerHTML = '';
+      if (yellowStarsRef.current) yellowStarsRef.current.innerHTML = '';
     };
   }, []);
 
@@ -194,6 +223,16 @@ export default function SplashScreen() {
           pointerEvents: 'none',
         }}
       />
+        {/* Yellow star icons */}
+        <div
+          ref={yellowStarsRef}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 1,
+            pointerEvents: 'none',
+          }}
+        />
 
       {/* Dark background - solid black */}
       <div
@@ -376,6 +415,10 @@ export default function SplashScreen() {
         @keyframes twinkle9 {
           0%, 100% { transform: scale(1.1); opacity: 0.3; }
           50% { transform: scale(1.9); opacity: 1; }
+        }
+        @keyframes twinkleStar {
+          0%, 100% { opacity: 0.4; transform: scale(1); }
+          50% { opacity: 1; transform: scale(1.5); }
         }
         @keyframes logoFloat0 {
           0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
