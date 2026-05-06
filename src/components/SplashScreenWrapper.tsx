@@ -10,7 +10,11 @@ export default function SplashScreenWrapper() {
     if (typeof window === 'undefined') return;
 
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
+      const ua = navigator.userAgent;
+      const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      const isSmallScreen = window.innerWidth < 768;
+      const isMobileUA = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+      setIsMobile(isSmallScreen || isMobileUA || (isTouchDevice && isSmallScreen));
     };
 
     checkMobile();
@@ -21,6 +25,5 @@ export default function SplashScreenWrapper() {
     };
   }, []);
 
-  if (isMobile) return null;
-  return <SplashScreen />;
+  return <SplashScreen isMobile={isMobile} />;
 }
