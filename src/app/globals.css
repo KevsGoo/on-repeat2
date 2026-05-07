@@ -5,54 +5,48 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-background: #000000;
-  --color-foreground: #ffffff;
+  --color-background: #0F1419;
+  --color-foreground: #FFFFFF;
 
-  --color-card: #121212;
-  --color-card-foreground: #ffffff;
+  --color-card: #1A1F29;
+  --color-card-foreground: #FFFFFF;
 
-  --color-popover: #121212;
-  --color-popover-foreground: #ffffff;
+  --color-popover: #1A1F29;
+  --color-popover-foreground: #FFFFFF;
 
-  --color-primary: #ffffff;
-  --color-primary-foreground: #000000;
+  --color-primary: #FF3366;
+  --color-primary-foreground: #FFFFFF;
 
-  --color-secondary: #181818;
-  --color-secondary-foreground: #ffffff;
+  --color-secondary: #2A3142;
+  --color-secondary-foreground: #FFFFFF;
 
-  --color-muted: #181818;
-  --color-muted-foreground: #a7a7a7;
+  --color-muted: #1F2530;
+  --color-muted-foreground: #A0A9B8;
 
-  --color-accent: #af77f5;
-  --color-accent-foreground: #000000;
+  --color-accent: #00D4AA;
+  --color-accent-foreground: #0F1419;
 
-  --color-destructive: #ef4444;
-  --color-destructive-foreground: #fafafa;
+  --color-destructive: #FF6B6B;
+  --color-destructive-foreground: #FFFFFF;
 
-  --color-border: #282828;
-  --color-input: #282828;
-  --color-ring: #ffffff;
+  --color-border: #2A3142;
+  --color-input: #2A3142;
+  --color-ring: #FF3366;
 
-  --color-chart-1: #af77f5;
-  --color-chart-2: #82b1ff;
-  --color-chart-3: #1ed760;
-  --color-chart-4: #f1c40f;
-  --color-chart-5: #e74c3c;
+  --color-chart-1: #FF3366;
+  --color-chart-2: #00D4AA;
+  --color-chart-3: #FFD93D;
+  --color-chart-4: #6B5B95;
+  --color-chart-5: #88D8B0;
 
-  --color-sidebar: #121212;
-  --color-sidebar-foreground: #a7a7a7;
-  --color-sidebar-primary: #ffffff;
-  --color-sidebar-primary-foreground: #000000;
-  --color-sidebar-accent: #282828;
-  --color-sidebar-accent-foreground: #ffffff;
-  --color-sidebar-border: #282828;
-  --color-sidebar-ring: #ffffff;
-
-  --color-spotify-violet: #af77f5;
-  --color-spotify-blue: #82b1ff;
-  --color-spotify-green: #1ed760;
-  --color-spotify-gray: #181818;
-  --color-spotify-black: #000000;
+  --color-sidebar: #1A1F29;
+  --color-sidebar-foreground: #A0A9B8;
+  --color-sidebar-primary: #FF3366;
+  --color-sidebar-primary-foreground: #FFFFFF;
+  --color-sidebar-accent: #2A3142;
+  --color-sidebar-accent-foreground: #FFFFFF;
+  --color-sidebar-border: #2A3142;
+  --color-sidebar-ring: #FF3366;
 
   --font-display: "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
@@ -104,34 +98,34 @@
   }
 
   :root {
-    --background: #000000;
-    --foreground: #ffffff;
-    --card: #121212;
-    --card-foreground: #ffffff;
-    --popover: #121212;
-    --popover-foreground: #ffffff;
-    --primary: #ffffff;
-    --primary-foreground: #000000;
-    --secondary: #181818;
-    --secondary-foreground: #ffffff;
-    --muted: #181818;
-    --muted-foreground: #a7a7a7;
-    --accent: #af77f5;
-    --accent-foreground: #000000;
-    --destructive: #ef4444;
-    --destructive-foreground: #fafafa;
-    --border: #282828;
-    --input: #282828;
-    --ring: #ffffff;
+    --background: #0F1419;
+    --foreground: #FFFFFF;
+    --card: #1A1F29;
+    --card-foreground: #FFFFFF;
+    --popover: #1A1F29;
+    --popover-foreground: #FFFFFF;
+    --primary: #FF3366;
+    --primary-foreground: #FFFFFF;
+    --secondary: #2A3142;
+    --secondary-foreground: #FFFFFF;
+    --muted: #1F2530;
+    --muted-foreground: #A0A9B8;
+    --accent: #00D4AA;
+    --accent-foreground: #0F1419;
+    --destructive: #FF6B6B;
+    --destructive-foreground: #FFFFFF;
+    --border: #2A3142;
+    --input: #2A3142;
+    --ring: #FF3366;
     --radius: 1.5rem;
-    --sidebar-background: #121212;
-    --sidebar-foreground: #a7a7a7;
-    --sidebar-primary: #ffffff;
-    --sidebar-primary-foreground: #000000;
-    --sidebar-accent: #282828;
-    --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: #282828;
-    --sidebar-ring: #ffffff;
+    --sidebar-background: #1A1F29;
+    --sidebar-foreground: #A0A9B8;
+    --sidebar-primary: #FF3366;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #2A3142;
+    --sidebar-accent-foreground: #FFFFFF;
+    --sidebar-border: #2A3142;
+    --sidebar-ring: #FF3366;
   }
 
   * {
