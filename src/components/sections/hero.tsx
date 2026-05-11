@@ -71,7 +71,7 @@ const HeroSection = () => {
                   style={{ mixBlendMode: 'screen' }}
                 />
                   <h1 className="text-hero text-white mb-6 max-w-[900px] tracking-tighter uppercase">
-                    DONDE LA MÚSICA VIV
+                    DONDE LA MÚSICA VIVE
                   </h1>
                   <p className="font-body text-lg text-white/80 mb-10 tracking-widest uppercase">
                     EXPERIMENTA LA MÚSICA DE UNA NUEVA MANERA
