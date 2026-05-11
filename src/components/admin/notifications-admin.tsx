@@ -30,8 +30,8 @@ export function NotificationsAdmin() {
     setLoading(true)
     const { data } = await supabase
       .from('notification_tokens')
-      .select('*')
-      .order('created_at', { ascending: false })
+      .select('id,title,artista,portada_url,slug,position')
+      .order('position', { ascending: true })
     if (data) setTokens(data)
     setLoading(false)
   }

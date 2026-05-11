@@ -45,8 +45,8 @@ export function MagazineAdmin() {
   const fetchMagazines = async () => {
     const { data } = await supabase
       .from('magazines')
-      .select('*')
-      .order('created_at', { ascending: false })
+      .select('id,title,artista,portada_url,slug,position')
+      .order('position', { ascending: true })
     if (data) setMagazines(data)
   }
 
