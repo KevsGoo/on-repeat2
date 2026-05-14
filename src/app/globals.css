@@ -5,48 +5,58 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-background: #0F1419;
-  --color-foreground: #FFFFFF;
+  /* Restrained OKLCH palette */
+  /* Base neutral tinted toward brand hue (h≈260°, c≈0.01) */
+  --color-background: oklch(15% 0.01 260);
+  --color-foreground: oklch(95% 0.01 260);
 
-  --color-card: #1A1F29;
-  --color-card-foreground: #FFFFFF;
+  /* Cards and popovers use a slightly deeper neutral */
+  --color-card: oklch(20% 0.015 260);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: var(--color-card);
+  --color-popover-foreground: var(--color-foreground);
 
-  --color-popover: #1A1F29;
-  --color-popover-foreground: #FFFFFF;
+  /* Accent – restrained single hue (purple‑blue) used sparingly */
+  --color-primary: oklch(55% 0.12 260);
+  --color-primary-foreground: oklch(95% 0.02 260);
 
-  --color-primary: #FF3366;
-  --color-primary-foreground: #FFFFFF;
+  /* Secondary – low‑chroma neutral */
+  --color-secondary: oklch(30% 0.02 260);
+  --color-secondary-foreground: var(--color-foreground);
 
-  --color-secondary: #2A3142;
-  --color-secondary-foreground: #FFFFFF;
+  /* Muted – for borders / subtle UI */
+  --color-muted: oklch(25% 0.015 260);
+  --color-muted-foreground: oklch(70% 0.01 260);
 
-  --color-muted: #1F2530;
-  --color-muted-foreground: #A0A9B8;
+  /* Accent for interactive states (still within restrained limit) */
+  --color-accent: oklch(60% 0.09 260);
+  --color-accent-foreground: var(--color-background);
 
-  --color-accent: #00D4AA;
-  --color-accent-foreground: #0F1419;
+  /* Destructive – keep red but lower chroma */
+  --color-destructive: oklch(55% 0.14 20);
+  --color-destructive-foreground: oklch(95% 0.02 20);
 
-  --color-destructive: #FF6B6B;
-  --color-destructive-foreground: #FFFFFF;
+  /* Borders and inputs use very low‑chroma neutrals */
+  --color-border: oklch(22% 0.01 260);
+  --color-input: var(--color-border);
+  --color-ring: var(--color-primary);
 
-  --color-border: #2A3142;
-  --color-input: #2A3142;
-  --color-ring: #FF3366;
+  /* Chart colors – keep a limited palette */
+  --color-chart-1: var(--color-primary);
+  --color-chart-2: var(--color-accent);
+  --color-chart-3: oklch(65% 0.1 80);
+  --color-chart-4: oklch(55% 0.12 280);
+  --color-chart-5: oklch(70% 0.08 150);
 
-  --color-chart-1: #FF3366;
-  --color-chart-2: #00D4AA;
-  --color-chart-3: #FFD93D;
-  --color-chart-4: #6B5B95;
-  --color-chart-5: #88D8B0;
-
-  --color-sidebar: #1A1F29;
-  --color-sidebar-foreground: #A0A9B8;
-  --color-sidebar-primary: #FF3366;
-  --color-sidebar-primary-foreground: #FFFFFF;
-  --color-sidebar-accent: #2A3142;
-  --color-sidebar-accent-foreground: #FFFFFF;
-  --color-sidebar-border: #2A3142;
-  --color-sidebar-ring: #FF3366;
+  /* Sidebar uses same neutrals */
+  --color-sidebar: var(--color-card);
+  --color-sidebar-foreground: oklch(70% 0.01 260);
+  --color-sidebar-primary: var(--color-primary);
+  --color-sidebar-primary-foreground: var(--color-primary-foreground);
+  --color-sidebar-accent: var(--color-accent);
+  --color-sidebar-accent-foreground: var(--color-background);
+  --color-sidebar-border: var(--color-border);
+  --color-sidebar-ring: var(--color-primary);
 
   --font-display: "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
