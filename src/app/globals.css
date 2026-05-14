@@ -55,6 +55,8 @@
   --radius-md: 1rem;
   --radius-sm: 0.5rem;
   --radius-xl: 6.25rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -192,6 +194,16 @@
 }
 
 @layer utilities {
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .transition-colors, .transition-transform, .transition-width, .transition-background-color {
+    transition: none !important;
+  }
+  .animate-*, .animation-none {
+    animation: none !important;
+  }
+}
+
   .bg-spotify-gradient {
     background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
   }
