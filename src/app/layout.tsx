@@ -42,6 +42,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.onrepeat.com.co',
   },
+    openGraph: {  
+    siteName: 'On Repeat',  
+    title: 'On Repeat | Hecho en Colombia',  
+    description: 'La referencia musical de Colombia. Conciertos en vivo, reviews y tendencias urbanas desde Bogotá. +1.4M de views en TikTok.',  
+    url: 'https://www.onrepeat.com.co',  
+    type: 'website',  
+  },  
 };
 
 export const viewport = {
