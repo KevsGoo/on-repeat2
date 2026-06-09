@@ -91,7 +91,7 @@ export function MagazineAdmin() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            title: '📖 Nueva revista disponible',
+            title: 'Nueva revista disponible',
             body: `${artista} — ${title} ya está disponible en On Repeat`,
           }),
         })
