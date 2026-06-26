@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { ADMIN_COOKIE, adminSessionToken } from '@/lib/admin-auth'
 
 export async function POST(req: NextRequest) {
   const { password } = await req.json()
@@ -12,7 +13,15 @@ export async function POST(req: NextRequest) {
   }
 
   if (typeof password === 'string' && password === expected) {
-    return NextResponse.json({ ok: true })
+    const res = NextResponse.json({ ok: true })
+    res.cookies.set(ADMIN_COOKIE, adminSessionToken(expected), {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 60 * 60 * 8,
+    })
+    return res
   }
 
   return NextResponse.json({ ok: false }, { status: 401 })

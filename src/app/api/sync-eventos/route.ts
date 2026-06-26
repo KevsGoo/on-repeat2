@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
+import { isAdminAuthed } from '@/lib/admin-auth';
 
 if (!getApps().length) {
   initializeApp({
@@ -26,6 +27,9 @@ async function getCoords(lugar: string, ciudad: string): Promise<{ lat: number; 
 }
 
 export async function POST() {
+    if (!(await isAdminAuthed())) {
+    return NextResponse.json({ success: false, error: 'No autorizado' }, { status: 401 });
+  }
   try {
     const apiKey = process.env.SERPAPI_KEY;
     const queries = [

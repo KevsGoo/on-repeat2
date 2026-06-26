@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { isAdminAuthed } from '@/lib/admin-auth'
 
 const PROJECT_REF = 'vpnkulspeflxrjsmicqd'
 
@@ -89,6 +90,9 @@ CREATE POLICY IF NOT EXISTS "Service role full access notification_tokens" ON no
 `
 
 export async function POST() {
+    if (!(await isAdminAuthed())) {
+    return NextResponse.json({ success: false, message: 'No autorizado' }, { status: 401 })
+  }
   const accessToken = process.env.SUPABASE_ACCESS_TOKEN
 
   if (!accessToken) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import * as admin from 'firebase-admin';
+import { isAdminAuthed } from '@/lib/admin-auth';
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -15,6 +16,9 @@ if (!admin.apps.length) {
 }
 
 export async function POST(request: NextRequest) {
+    if (!(await isAdminAuthed())) {
+    return NextResponse.json({ success: false, error: 'No autorizado' }, { status: 401 });
+  }
   try {
     const { title, body } = await request.json();
 
