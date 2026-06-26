@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import { collection, addDoc, deleteDoc, doc, onSnapshot } from 'firebase/firestore';
 import { db } from '@/lib/firestore';
 
-const ADMIN_PASSWORD = 'MusicRepeat7@';
 
 interface Evento {
   id: string;
@@ -46,12 +45,21 @@ export default function EventosAdmin() {
     return () => unsub();
   }, [auth]);
 
-  const handleLogin = () => {
-    if (pass === ADMIN_PASSWORD) {
-      setAuth(true);
-      setError('');
-    } else {
-      setError('❌ Contraseña incorrecta');
+    const handleLogin = async () => {
+    try {
+      const res = await fetch('/api/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pass }),
+      });
+      if (res.ok) {
+        setAuth(true);
+        setError('');
+      } else {
+        setError('❌ Contraseña incorrecta');
+      }
+    } catch {
+      setError('❌ Error de conexión');
     }
   };
 

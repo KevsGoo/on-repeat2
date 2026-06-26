@@ -28,10 +28,10 @@ export function NotificationsAdmin() {
 
   const fetchTokens = async () => {
     setLoading(true)
-    const { data } = await supabase
+      const { data } = await supabase
       .from('notification_tokens')
-      .select('id,title,artista,portada_url,slug,position')
-      .order('position', { ascending: true })
+      .select('id,token,created_at')
+      .order('created_at', { ascending: false })
     if (data) setTokens(data)
     setLoading(false)
   }

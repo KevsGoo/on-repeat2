@@ -12,19 +12,27 @@ import { SetupAdmin } from '@/components/admin/setup-admin'
 import { NotificationsAdmin } from '@/components/admin/notifications-admin'
 import { MagazineAdmin } from '@/components/admin/magazines-admin'
 
-const ADMIN_PASSWORD = 'MusicRepeat7@'
 
 export default function AdminPage() {
   const [auth, setAuth] = useState(false)
   const [pass, setPass] = useState('')
   const [error, setError] = useState('')
 
-  const handleLogin = () => {
-    if (pass === ADMIN_PASSWORD) {
-      setAuth(true)
-      setError('')
-    } else {
-      setError('❌ Contraseña incorrecta')
+      const handleLogin = async () => {
+      try {
+      const res = await fetch('/api/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pass }),
+      })
+      if (res.ok) {
+        setAuth(true)
+        setError('')
+      } else {
+        setError('❌ Contraseña incorrecta')
+      }
+    } catch {
+      setError('❌ Error de conexión')
     }
   }
 

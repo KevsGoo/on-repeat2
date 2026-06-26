@@ -6,12 +6,12 @@ const supabaseServer = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 )
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   const { data: magazine } = await supabaseServer
     .from('magazines')
     .select('*')
-    .eq('slug', params.slug)
-    .single()
+    .eq('slug', slug)
 
   if (!magazine) return { title: 'On Repeat | Hecho en Colombia' }
 

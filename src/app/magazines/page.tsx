@@ -12,10 +12,11 @@ interface Magazine {
   id: string
   title: string
   artista: string
-  descripcion: string | null
+  descripcion?: string | null
   portada_url: string
   slug: string
-  created_at: string
+  position?: number
+  created_at?: string
 }
 
 function MagazineCard({ magazine, index }: { magazine: Magazine; index: number }) {

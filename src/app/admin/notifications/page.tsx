@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 
-const ADMIN_PASSWORD = 'MusicRepeat7@';
 
 export default function NotificationsPanel() {
   const [auth, setAuth] = useState(false);
@@ -12,12 +11,21 @@ export default function NotificationsPanel() {
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = () => {
-    if (pass === ADMIN_PASSWORD) {
-      setAuth(true);
-      setError('');
-    } else {
-      setError('❌ Contraseña incorrecta');
+    const handleLogin = async () => {
+    try {
+      const res = await fetch('/api/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pass }),
+      });
+      if (res.ok) {
+        setAuth(true);
+        setError('');
+      } else {
+        setError('❌ Contraseña incorrecta');
+      }
+    } catch {
+      setError('❌ Error de conexión');
     }
   };
 
