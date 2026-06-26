@@ -5,18 +5,18 @@ const ExperiencePillars = () => {
   const pillars = [
     {
       title: "1.4M de Views y Contando",
-      description: "Desde el primer video en septiembre arrancamos sin parar. En menos de 180 días y con ~95 videos construimos una audiencia real que consume, comenta y comparte. Esto no fue suerte, fue consistencia.\n\nEso es un promedio de 7,800 views por día durante 6 meses seguidos, sin pausas, sin virales comprados, sin trucos. Solo contenido que la gente quería ver. Arrancamos desde cero seguidores y hoy tenemos una comunidad que crece sola porque el contenido habla por sí mismo."
+      description: "Desde el primer video en septiembre arrancamos sin parar. En menos de 180 días y con 95 videos construimos una audiencia real que consume, comenta y comparte. Esto no fue suerte, fue consistencia.\n\nEso es un promedio de 7,800 views por día durante 6 meses seguidos, sin pausas, sin virales comprados, sin trucos. Solo contenido que la gente quería ver. Arrancamos desde cero seguidores y hoy tenemos una comunidad que crece sola porque el contenido habla por sí mismo."
     },
     {
       title: "14.3% de Engagement Rate",
       description: "El promedio en TikTok es 2-5%. Nosotros triplicamos eso. Más de 200K likes y una comunidad que no solo ve, sino que reacciona, opina y está presente.\n\nDetrás de ese número hay +612 comentarios de personas debatiendo, recomendando y descubriendo música nueva, y +8,255 visitas al perfil de gente que llegó a un video y quiso saber más. Un engagement así no se compra, se gana publicando contenido que genuinamente le importa a la gente."
     },
     {
-      title: "~14,700 Views por Video",
-      description: "Cada pieza de contenido que publicamos promedia 14,700 views. No hay fórmula secreta: música buena, criterio real y un formato que engancha desde el primer segundo.\n\nMezclamos conciertos en vivo, reviews, playlists y tendencias en tiempo real para que cada video valga la pena. El resultado es una cuenta donde cualquier video que abras te va a llevar a conocer a cada artista con una recomendación nueva, una canción que no conocías o una opinión. Consistencia de contenido que se refleja directo en los números."
+      title: "14,700 Views por Video",
+      description: "Cada pieza de contenido que publicamos promedia 14,700 views. No hay fórmula secreta, música buena, criterio real y un formato que engancha desde el primer segundo.\n\nMezclamos conciertos en vivo, reviews, playlists y tendencias en tiempo real para que cada video valga la pena. El resultado es una cuenta donde cualquier video que abras te va a llevar a conocer a cada artista con una recomendación nueva, una canción que no conocías o una opinión. Consistencia de contenido que se refleja directo en los números."
     },
     {
-      title: "~95 Videos. Un Solo Objetivo.",
+      title: "95 Videos. Un Solo Objetivo.",
       description: "Hablar de música como nadie más lo hace. Conciertos en vivo, reviews, playlists que importan, tendencias antes que todos. Somos la cuenta que los fans de la música ya tienen guardada en su TikTok.\n\nEn menos de 6 meses cubrimos géneros, épocas y artistas de todo el espectro musical, porque la música no tiene un solo sonido y nuestra cuenta tampoco. Cada video es una invitación a escuchar diferente, descubrir lo que no sabías que necesitabas y ser parte de una comunidad que toma la música en serio sin perder el hype."
     }
   ];
@@ -43,7 +43,7 @@ const ExperiencePillars = () => {
           </h2>
           <div className="max-w-[800px]">
             <p className="text-[#A7A7A7] text-[16px] md:text-[18px] leading-[1.6] font-[450]">
-              En menos de 6 meses convertimos el amor por la música en una comunidad real. Reviews, playlists, noticias y tendencias — todo en un solo lugar, sin filtros y con todo el hype.
+              En menos de 6 meses convertimos el amor por la música en una comunidad real. Reviews, playlists, noticias y tendencias todo en un solo lugar, sin filtros y con todo el hype.
             </p>
           </div>
         </motion.div>
