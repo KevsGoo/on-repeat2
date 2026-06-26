@@ -11,12 +11,7 @@ export default function SpotifyPlaylistSection() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 1 }}
-      className="py-24 md:py-[120px]"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 1 }}
-    >
+       >
       <div className="container max-w-[1440px] px-6 mx-auto">
         <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
 
