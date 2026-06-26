@@ -12,6 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     .from('magazines')
     .select('*')
     .eq('slug', slug)
+    .single()
 
   if (!magazine) return { title: 'On Repeat | Hecho en Colombia' }
 
@@ -40,7 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-export default function MagazineDetailPage({ params }: { params: { slug: string } }) {
+export default async function MagazineDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -54,7 +56,7 @@ export default function MagazineDetailPage({ params }: { params: { slug: string 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <MagazineDetailClient slug={params.slug} />
+      <MagazineDetailClient slug={slug} />
     </>
   )
 }
