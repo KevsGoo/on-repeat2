@@ -116,7 +116,7 @@ const syncTuboleta = async () => {
       <main className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="w-full max-w-sm space-y-6 p-8 bg-zinc-900 rounded-2xl border border-zinc-700">
           <div className="text-center">
-            <h1 className="text-2xl font-bold mb-1">🔒 Admin</h1>
+            <h1 className="text-2xl font-bold mb-1">Admin</h1>
             <p className="text-gray-400 text-sm">Panel de eventos</p>
           </div>
           <input
