@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import * as admin from 'firebase-admin';
-import { isAdminAuthed } from '@/lib/admin-auth';
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -16,26 +15,31 @@ if (!admin.apps.length) {
 }
 
 export async function POST(request: NextRequest) {
-    if (!(await isAdminAuthed())) {
-    return NextResponse.json({ success: false, error: 'No autorizado' }, { status: 401 });
-  }
   try {
-    const { title, body } = await request.json();
+    const { title, body, tokens: specificTokens } = await request.json();
 
-    const { data: tokens, error } = await supabase
+    const { data: allTokens, error } = await supabase
       .from('notification_tokens')
       .select('token');
 
     if (error) throw error;
-    if (!tokens || tokens.length === 0) {
+    if (!allTokens || allTokens.length === 0) {
       return NextResponse.json({ success: false, error: 'No hay suscriptores' });
+    }
+
+    const tokenList = specificTokens
+      ? allTokens.filter(t => specificTokens.includes(t.token))
+      : allTokens;
+
+    if (tokenList.length === 0) {
+      return NextResponse.json({ success: false, error: 'No hay dispositivos seleccionados' });
     }
 
     let successCount = 0;
     let failCount = 0;
     const invalidTokens: string[] = [];
 
-    for (const { token } of tokens) {
+    for (const { token } of tokenList) {
       try {
         await admin.messaging().send({
           token,
@@ -52,7 +56,6 @@ export async function POST(request: NextRequest) {
         successCount++;
       } catch (err: any) {
         failCount++;
-        console.log('FCM error:', err.message);
         if (
           err.code === 'messaging/invalid-registration-token' ||
           err.code === 'messaging/registration-token-not-registered'
@@ -71,12 +74,11 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: `✅ Enviado a ${successCount} de ${tokens.length} suscriptores`,
+      message: `✅ Enviado a ${successCount} de ${tokenList.length} dispositivos`,
       failCount,
     });
 
   } catch (error) {
-    console.log('Error general:', String(error));
     return NextResponse.json({ success: false, error: String(error) }, { status: 500 });
   }
 }
