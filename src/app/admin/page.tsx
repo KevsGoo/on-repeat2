@@ -12,6 +12,7 @@ import { SetupAdmin } from '@/components/admin/setup-admin'
 import { NotificationsAdmin } from '@/components/admin/notifications-admin'
 import { MagazineAdmin } from '@/components/admin/magazines-admin'
 import { supabase } from '@/lib/supabase'
+import { NewsletterAdmin } from '@/components/admin/newsletter-admin'
 
 export default function AdminPage() {
   const [auth, setAuth] = useState(false)
@@ -98,6 +99,7 @@ export default function AdminPage() {
             <TabsTrigger value="settings">Config</TabsTrigger>
             <TabsTrigger value="notifications">Notif</TabsTrigger>
             <TabsTrigger value="magazine">Magazine</TabsTrigger>
+            <TabsTrigger value="newsletter">Newsletter</TabsTrigger>
           </TabsList>
           <TabsContent value="setup"><SetupAdmin /></TabsContent>
           <TabsContent value="menu"><MenuItemsAdmin /></TabsContent>
@@ -107,6 +109,7 @@ export default function AdminPage() {
           <TabsContent value="settings"><SettingsAdmin /></TabsContent>
           <TabsContent value="notifications"><NotificationsAdmin /></TabsContent>
           <TabsContent value="magazine"><MagazineAdmin /></TabsContent>
+          <TabsContent value="newsletter"><NewsletterAdmin /></TabsContent>
         </Tabs>
       </div>
     </div>
