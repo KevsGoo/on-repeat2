@@ -48,12 +48,12 @@ export default function NotificationPrompt() {
       <div className="bg-zinc-900 border border-zinc-700 rounded-2xl p-6 shadow-2xl">
         {accepted ? (
           <p className="text-center text-green-400 font-semibold">
-            ✅ ¡Notificaciones activadas!
+            ¡Notificaciones activadas!
           </p>
         ) : (
           <>
             <div className="flex items-center gap-3 mb-3">
-              <span className="text-2xl">🎵</span>
+              <span className="text-2xl"></span>
               <h3 className="text-white font-bold text-lg">On Repeat</h3>
             </div>
             <p className="text-gray-400 text-sm mb-5">
@@ -71,7 +71,7 @@ export default function NotificationPrompt() {
                 disabled={loading}
                 className="flex-1 py-3 rounded-xl bg-white text-black font-bold text-sm hover:bg-gray-200 transition disabled:opacity-50"
               >
-                {loading ? 'Activando...' : '🔔 Activar'}
+                {loading ? 'Activando...' : 'Activar'}
               </button>
             </div>
           </>
