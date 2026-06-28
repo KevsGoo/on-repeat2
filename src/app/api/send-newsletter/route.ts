@@ -18,7 +18,15 @@ const BATCH_SIZE = 90 // Resend permite hasta 100 destinatarios por request en b
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const { type, title, description, imageUrl, ctaUrl } = body
+    const {
+      type,
+      title,
+      description,
+      imageUrl,
+      ctaUrl,
+      imagePositionX,
+      imagePositionY,
+    } = body
 
     if (!type || !title || !description || !imageUrl || !ctaUrl) {
       return NextResponse.json(
@@ -50,7 +58,7 @@ export async function POST(req: NextRequest) {
     }
 
     const subject =
-      type === "magazine" ? `📖 Nueva revista: ${title}` : `🎵 Nueva en la playlist: ${title}`
+      type === "magazine" ? `ON REPEAT - Nueva revista: ${title}` : `🎵 Nueva en la playlist: ${title}`
 
     // Mandar en lotes para no exceder límites de la API de Resend
     let totalSent = 0
@@ -69,6 +77,8 @@ export async function POST(req: NextRequest) {
           description,
           imageUrl,
           ctaUrl,
+          imagePositionX,
+          imagePositionY,
           unsubscribeUrl: `https://onrepeat.com.co/unsubscribe?email=${encodeURIComponent(
             sub.email
           )}`,

@@ -23,6 +23,8 @@ interface NewsletterEmailProps {
   imageUrl: string
   ctaUrl: string
   unsubscribeUrl: string
+  imagePositionX?: number
+  imagePositionY?: number
 }
 
 export default function NewsletterEmail({
@@ -32,6 +34,8 @@ export default function NewsletterEmail({
   imageUrl,
   ctaUrl,
   unsubscribeUrl,
+  imagePositionX = 50,
+  imagePositionY = 50,
 }: NewsletterEmailProps) {
   const eyebrow = type === "magazine" ? "Nueva Revista" : "Nueva Playlist"
   const ctaLabel = type === "magazine" ? "Ver revista" : "Escuchar en Spotify"
@@ -51,7 +55,12 @@ export default function NewsletterEmail({
           </Section>
 
           <Section style={imageSection} bgcolor="#0a0a0a">
-            <Img src={imageUrl} alt={title} width="600" style={heroImage} />
+            <Img
+              src={imageUrl}
+              alt={title}
+              width="600"
+              style={{ ...heroImage, objectPosition: `${imagePositionX}% ${imagePositionY}%` }}
+            />
           </Section>
 
           <Section style={contentSection} bgcolor="#0a0a0a">
@@ -70,7 +79,7 @@ export default function NewsletterEmail({
 
           <Section style={footer} bgcolor="#0a0a0a">
             <Text style={footerText}>
-              Recibes este correo porque te suscribiste en onrepeat.com.co
+              Recibes este correo porque te suscribiste en www.onrepeat.com.co
             </Text>
             <Link href={unsubscribeUrl} style={footerLink}>
               Darme de baja
