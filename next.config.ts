@@ -1,7 +1,4 @@
 import type { NextConfig } from "next";
-import path from "node:path";
-
-const loaderPath = require.resolve('orchids-visual-edits/loader.js');
 
 const securityHeaders = [
   {
@@ -43,15 +40,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  outputFileTracingRoot: path.resolve(__dirname, '../../'),
-  turbopack: {
-    rules: {
-      "*.{jsx,tsx}": {
-        loaders: [loaderPath]
-      }
-    }
-  },
-  allowedDevOrigins: ['*.orchids.page'],
   async headers() {
     return [
       {
@@ -63,4 +51,3 @@ const nextConfig: NextConfig = {
 } as NextConfig;
 
 export default nextConfig;
-// Orchids restart: 1772735805560
