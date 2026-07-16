@@ -5,32 +5,18 @@ import { motion } from 'framer-motion'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import { ContactForm } from '@/components/contact-form'
+import { supabase } from '@/lib/supabase'
 
-const TIKTOK_VIDEOS = [
-  "7586421545917041938",
-  "7599722224655912199",
-  "7599768470141685010",
-  "7613189102548094226",
-  "7570137429621869842",
-  "7567056838924061970",
-  "7560088058868043020",
-  "7556054951345114380",
-  "7561971794312301832",
-  "7555731572029230392",
-  "7554968744209026315",
-  "7553077989550869771",
-  "7560538739651464460",
-  "7562373741242551560",
-  "7547877587419254021",
-  "7553819767107226891",
-  "7553438731110337803",
-  "7556772604820983096",
-  "7560930297320131851"
-]
+interface TikTokVideo {
+  id: string
+  tiktok_url: string
+  video_id: string
+  position: number
+  is_visible: boolean
+}
 
-function VideoCard({ videoId, index }: { videoId: string; index: number }) {
+function VideoCard({ videoUrl, index }: { videoUrl: string; index: number }) {
   const [thumbnail, setThumbnail] = useState<string>('')
-  const videoUrl = `https://www.tiktok.com/@onrepeat.co/video/${videoId}`
 
   useEffect(() => {
     fetch(`https://www.tiktok.com/oembed?url=${videoUrl}`)
@@ -41,7 +27,7 @@ function VideoCard({ videoId, index }: { videoId: string; index: number }) {
         }
       })
       .catch(err => console.error('Error fetching TikTok thumbnail:', err))
-  }, [videoId, videoUrl])
+  }, [videoUrl])
 
   const handleClick = () => {
     window.open(videoUrl, '_blank')
@@ -87,10 +73,27 @@ function VideoCard({ videoId, index }: { videoId: string; index: number }) {
 export default function VideosPage() {
   const [mounted, setMounted] = useState(false)
   const [isContactOpen, setIsContactOpen] = useState(false)
+  const [videos, setVideos] = useState<TikTokVideo[]>([])
 
   useEffect(() => {
     setMounted(true)
+    fetchVideos()
   }, [])
+
+  const fetchVideos = async () => {
+    const { data, error } = await supabase
+    .from('tiktok_videos')
+    .select('*')
+    .eq('is_visible', true)
+    .order('created_at', { ascending: true })
+
+    if (error) {
+      console.error('Error fetching videos:', error)
+      return
+    }
+
+    if (data) setVideos(data)
+  }
 
   if (!mounted) {
     return (
@@ -124,8 +127,8 @@ export default function VideosPage() {
         </motion.div>
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-          {TIKTOK_VIDEOS.map((videoId, index) => (
-            <VideoCard key={videoId} videoId={videoId} index={index} />
+          {videos.map((video, index) => (
+            <VideoCard key={video.id} videoUrl={video.tiktok_url} index={index} />
           ))}
         </div>
 

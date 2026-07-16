@@ -30,9 +30,9 @@ export function VideosAdmin() {
 
   const fetchVideos = async () => {
     const { data } = await supabase
-      .from('tiktok_videos')
-      .select('*')
-      .order('position')
+    .from('tiktok_videos')
+    .select('*')
+    .order('created_at', { ascending: true })
     
     if (data) setVideos(data)
   }
