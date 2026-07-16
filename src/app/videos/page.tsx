@@ -90,7 +90,7 @@ export default function VideosPage() {
     if (error) {
       console.error('Error fetching videos:', error)
       return
-    }
+    }.
 
     if (data) setVideos(data)
   }
