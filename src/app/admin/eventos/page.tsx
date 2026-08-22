@@ -56,16 +56,16 @@ export default function EventosAdmin() {
         setAuth(true);
         setError('');
       } else {
-        setError('❌ Contraseña incorrecta');
+        setError(' Contraseña incorrecta');
       }
     } catch {
-      setError('❌ Error de conexión');
+      setError(' Error de conexión');
     }
   };
 
   const handleSubmit = async () => {
     if (!form.nombre || !form.artista || !form.lugar || !form.fecha || !form.lat || !form.lng) {
-      setStatus('❌ Completa todos los campos');
+      setStatus(' Completa todos los campos');
       return;
     }
     setLoading(true);
@@ -75,10 +75,10 @@ export default function EventosAdmin() {
         lat: parseFloat(form.lat),
         lng: parseFloat(form.lng),
       });
-      setStatus('✅ Evento agregado exitosamente');
+      setStatus(' Evento agregado exitosamente');
       setForm({ nombre: '', artista: '', lugar: '', fecha: '', hora: '', genero: 'Urbano', lat: '', lng: '' });
     } catch {
-      setStatus('❌ Error agregando evento');
+      setStatus(' Error agregando evento');
     }
     setLoading(false);
   };
@@ -94,7 +94,7 @@ export default function EventosAdmin() {
     const data = await res.json();
     setSyncStatus(data.message);
   } catch {
-    setSyncStatus('❌ Error sincronizando');
+    setSyncStatus(' Error sincronizando');
   }
   setSyncing(false);
 };
@@ -106,7 +106,7 @@ const syncTuboleta = async () => {
     const data = await res.json();
     setSyncStatus(data.message);
   } catch {
-    setSyncStatus('❌ Error sincronizando');
+    setSyncStatus(' Error sincronizando');
   }
   setSyncing(false);
 };
@@ -156,7 +156,7 @@ const syncTuboleta = async () => {
   {syncing ? '⏳ Sincronizando...' : '🎟️ Sync Tu Boleta'}
 </button>
   {syncStatus && (
-    <p className={`text-sm ${syncStatus.includes('✅') ? 'text-green-400' : syncStatus.includes('❌') ? 'text-red-400' : 'text-gray-400'}`}>
+    <p className={`text-sm ${syncStatus.includes('') ? 'text-green-400' : syncStatus.includes('') ? 'text-red-400' : 'text-gray-400'}`}>
       {syncStatus}
     </p>
   )}
@@ -216,7 +216,7 @@ const syncTuboleta = async () => {
             {loading ? 'Guardando...' : '🗺️ Agregar al mapa'}
           </button>
           {status && (
-            <p className={`text-center py-2 rounded-lg text-sm ${status.includes('✅') ? 'bg-green-900 text-green-300' : 'bg-red-900 text-red-300'}`}>
+            <p className={`text-center py-2 rounded-lg text-sm ${status.includes('') ? 'bg-green-900 text-green-300' : 'bg-red-900 text-red-300'}`}>
               {status}
             </p>
           )}

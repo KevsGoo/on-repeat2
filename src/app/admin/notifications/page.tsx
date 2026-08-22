@@ -22,16 +22,16 @@ export default function NotificationsPanel() {
         setAuth(true);
         setError('');
       } else {
-        setError('❌ Contraseña incorrecta');
+        setError(' Contraseña incorrecta');
       }
     } catch {
-      setError('❌ Error de conexión');
+      setError(' Error de conexión');
     }
   };
 
   const sendNotification = async () => {
     if (!title || !body) {
-      setStatus('❌ Escribe un título y un mensaje');
+      setStatus(' Escribe un título y un mensaje');
       return;
     }
     setLoading(true);
@@ -48,10 +48,10 @@ export default function NotificationsPanel() {
         setTitle('');
         setBody('');
       } else {
-        setStatus(`❌ ${data.error}`);
+        setStatus(` ${data.error}`);
       }
     } catch {
-      setStatus('❌ Error de conexión');
+      setStatus(' Error de conexión');
     }
     setLoading(false);
   };
@@ -114,10 +114,10 @@ export default function NotificationsPanel() {
           disabled={loading}
           className="w-full bg-white text-black font-bold py-4 rounded-lg hover:bg-gray-200 transition disabled:opacity-50"
         >
-          {loading ? 'Enviando...' : '🚀 Enviar a todos'}
+          {loading ? 'Enviando...' : ' Enviar a todos'}
         </button>
         {status && (
-          <p className={`text-center py-3 rounded-lg ${status.includes('✅') ? 'bg-green-900 text-green-300' : status.includes('❌') ? 'bg-red-900 text-red-300' : 'bg-zinc-800 text-gray-300'}`}>
+          <p className={`text-center py-3 rounded-lg ${status.includes('') ? 'bg-green-900 text-green-300' : status.includes('') ? 'bg-red-900 text-red-300' : 'bg-zinc-800 text-gray-300'}`}>
             {status}
           </p>
         )}

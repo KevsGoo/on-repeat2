@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: `✅ Enviado a ${successCount} de ${tokenList.length} dispositivos`,
+      message: ` Enviado a ${successCount} de ${tokenList.length} dispositivos`,
       failCount,
     });
 

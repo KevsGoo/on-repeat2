@@ -44,7 +44,7 @@ export async function POST() {
     }
 
     if (todosEventos.length === 0) {
-      return NextResponse.json({ success: false, message: '❌ No se encontraron eventos' });
+      return NextResponse.json({ success: false, message: ' No se encontraron eventos' });
     }
 
     const batch = db.batch();
@@ -77,7 +77,7 @@ export async function POST() {
 
     return NextResponse.json({
       success: true,
-      message: `✅ ${count} eventos sincronizados con coordenadas`,
+      message: ` ${count} eventos sincronizados con coordenadas`,
       count,
     });
 

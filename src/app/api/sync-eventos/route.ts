@@ -48,7 +48,7 @@ export async function POST() {
     }
 
     if (todosEventos.length === 0) {
-      return NextResponse.json({ success: false, message: '❌ No se encontraron eventos de Ticketmaster' });
+      return NextResponse.json({ success: false, message: ' No se encontraron eventos de Ticketmaster' });
     }
 
     const batch = db.batch();
@@ -81,7 +81,7 @@ export async function POST() {
 
     return NextResponse.json({
       success: true,
-      message: `✅ ${count} eventos de Ticketmaster con coordenadas`,
+      message: ` ${count} eventos de Ticketmaster con coordenadas`,
       count,
     });
 
