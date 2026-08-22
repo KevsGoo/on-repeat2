@@ -19,7 +19,8 @@ function VideoCard({ videoUrl, index }: { videoUrl: string; index: number }) {
   const [thumbnail, setThumbnail] = useState<string>('')
 
   useEffect(() => {
-    fetch(`https://www.tiktok.com/oembed?url=${videoUrl}`)
+
+fetch(`/api/tiktok-oembed?url=${encodeURIComponent(videoUrl)}`)
       .then(res => res.json())
       .then(data => {
         if (data.thumbnail_url) {

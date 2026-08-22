@@ -20,7 +20,7 @@ function TikTokThumb({ id, description, index }: { id: string; description: stri
   const videoUrl = `https://www.tiktok.com/@onrepeat.col/video/${id}`;
 
   useEffect(() => {
-    fetch(`https://www.tiktok.com/oembed?url=${videoUrl}`)
+    fetch(`/api/tiktok-oembed?url=${encodeURIComponent(videoUrl)}`)
       .then(r => r.json())
       .then(d => { if (d.thumbnail_url) setThumb(d.thumbnail_url); })
       .catch(() => {});
