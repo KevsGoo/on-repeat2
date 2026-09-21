@@ -80,7 +80,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ScrollProgress />
-        <SplashScreenWrapper />
+        {/* <SplashScreenWrapper /> */}
         <Toaster />
         {/* Google Analytics */}
         <Script
