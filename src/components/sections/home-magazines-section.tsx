@@ -84,8 +84,8 @@ export default function HomeMagazinesSection() {
       setIsLoading(true);
       const { data } = await supabase
         .from('magazines')
-        .select('id,title,artista,portada_url,slug,position')
-        .order('position', { ascending: true })
+        .select('id,title,artista,portada_url,slug,created_at')
+        .order('created_at', { ascending: false })
 
       if (data) setMagazines(data as Magazine[]);
       setTimeout(() => setIsLoading(false), 800); // Simulate loading for better UX
