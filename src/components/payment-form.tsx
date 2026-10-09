@@ -59,7 +59,7 @@ export function PaymentForm({ amount, packageName }: PaymentFormProps) {
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
-          transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
+          transition={{ delay: 0.15, duration: 0.6, ease: 'easeOut' }}
         >
           <CheckCircle className="h-20 w-20 text-green-400" />
         </motion.div>

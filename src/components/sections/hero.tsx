@@ -31,15 +31,15 @@ const HeroSection = () => {
             borderRadius: '0px 0px 24px 24px'
           }}
         >
-          {/* Background Images Carousel */}
+          {/* Background Images Carousel — flat crossfade, galería silenciosa */}
           <div className="absolute inset-0 z-0">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={currentIndex}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 1.5 }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
                 className="absolute inset-0"
               >
                 <Image
@@ -60,9 +60,9 @@ const HeroSection = () => {
           <div className="container relative z-10 px-6 sm:px-8 md:px-12">
             <div className="flex flex-col items-center text-center">
               <motion.div
-                initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 1.2, ease: "backOut" }}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
               >
                 <img
                   src="https://vpnkulspeflxrjsmicqd.supabase.co/storage/v1/object/public/logos/icon-512%20(2).png"
@@ -81,36 +81,23 @@ const HeroSection = () => {
               <div className="flex justify-center gap-6">
                 <a
                   href="/videos"
-                  className="group relative inline-flex items-center justify-center bg-white text-black px-10 py-4 rounded-pill font-bold transition-all duration-300 hover:scale-105 overflow-hidden"
+                  className="group relative inline-flex items-center justify-center bg-white text-black px-10 py-4 rounded-pill font-bold transition-colors duration-200 hover:bg-white/90 overflow-hidden"
                   style={{ fontSize: '14px', fontWeight: 700 }}
                 >
                   <span className="relative z-10">ENTER</span>
-                  {/* Glow effect */}
-                  <motion.div
-                    className="absolute inset-0 rounded-pill bg-[#82B1FF] opacity-0 group-hover:opacity-100 blur-lg transition-opacity duration-300"
-                    animate={{
-                      scale: [1, 1.2, 1],
-                      opacity: [0.3, 0.6, 0.3]
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                  />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Carousel Indicators */}
+          {/* Carousel Indicators — flat fade, sin bounce */}
           <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-2">
             {images.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
-                className={`h-1.5 w-8 rounded-full transition-all duration-300 ${
-                  idx === currentIndex ? 'bg-white' : 'bg-white/30'
+                className={`h-1.5 w-8 rounded-full transition-opacity duration-200 ${
+                  idx === currentIndex ? 'bg-white' : 'bg-white/30 hover:bg-white/50'
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}
               />

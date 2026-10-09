@@ -46,7 +46,7 @@ fetch(`/api/tiktok-oembed?url=${encodeURIComponent(videoUrl)}`)
           <img 
             src={thumbnail} 
             alt="TikTok Video" 
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+            className="h-full w-full object-cover transition-opacity duration-200"
           />
         )}
         {!thumbnail && (
@@ -56,7 +56,7 @@ fetch(`/api/tiktok-oembed?url=${encodeURIComponent(videoUrl)}`)
       <div className="absolute inset-0 bg-black/40 transition-opacity duration-300 group-hover:bg-black/20" />
       
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="rounded-full bg-white/10 p-4 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-black">
+        <div className="rounded-full bg-white/10 p-4 backdrop-blur-md transition-colors duration-200 group-hover:bg-white group-hover:text-black">
           <svg 
             xmlns="http://www.w3.org/2000/svg" 
             viewBox="0 0 24 24" 

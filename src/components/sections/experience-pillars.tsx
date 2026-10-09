@@ -26,17 +26,17 @@ const ExperiencePillars = () => {
       className="bg-black py-[120px] md:py-[160px]"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: false }}
-      transition={{ duration: 0.8 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <div className="container max-w-[1440px] mx-auto px-6">
         {/* Header Content */}
         <motion.div
           className="flex flex-col items-center text-center mb-[64px]"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <h2 className="text-[32px] md:text-[48px] lg:text-[64px] font-bold leading-[1.2] text-white tracking-tight mb-6">
             Más de 1.4M de razones para quedarte
@@ -56,7 +56,7 @@ const ExperiencePillars = () => {
             visible: {
               opacity: 1,
               transition: {
-                staggerChildren: 0.15
+                staggerChildren: 0.1
               }
             }
           }}
@@ -67,12 +67,11 @@ const ExperiencePillars = () => {
           {pillars.map((pillar, index) => (
             <motion.div
               key={index}
-              className="bg-white rounded-[24px] p-10 flex flex-col h-full hover:scale-[1.02] transition-transform duration-300 ease-in-out cursor-default shadow-sm"
+              className="bg-white rounded-[24px] p-10 flex flex-col h-full transition-colors duration-200 ease-out cursor-default"
               variants={{
-                hidden: { opacity: 0, y: 30 },
-                visible: { opacity: 1, y: 0 }
+                hidden: { opacity: 0, y: 24 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
               }}
-              transition={{ duration: 0.6 }}
             >
               <h3 className="text-[#000000] text-[24px] md:text-[28px] lg:text-[32px] font-bold leading-[1.2] mb-auto pb-12">
                 {pillar.title}

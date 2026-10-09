@@ -32,8 +32,8 @@ export function SocialMediaSection() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-16 text-center"
         >
           <h2 className="mb-4 font-display text-[48px] md:text-[64px] font-black tracking-wider text-white">
@@ -48,27 +48,27 @@ export function SocialMediaSection() {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.6 }}
-              className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-[#121212] p-8 transition-all duration-300 hover:border-white/30 hover:bg-[#181818]"
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ delay: index * 0.08, duration: 0.6, ease: "easeOut" }}
+              className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-[#121212] p-8 transition-colors duration-200 ease-out hover:border-white/25 hover:bg-[#181818]"
             >
               <div className="flex items-center gap-6">
-                <div className="text-white/80 transition-colors duration-300 group-hover:text-white">
+                <div className="text-white/80 transition-colors duration-200 group-hover:text-white">
                   {getIcon(link.platform)}
                 </div>
                 <div>
                   <h3 className="mb-1 font-display text-2xl font-bold tracking-wider text-white">
                     {link.platform}
                   </h3>
-                  <p className="font-body text-sm text-white/60 group-hover:text-white/80 transition-colors">
+                  <p className="font-body text-sm text-white/60 group-hover:text-white/80 transition-colors duration-200">
                     Visit profile →
                   </p>
                 </div>
               </div>
 
-              <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/5 transition-transform duration-500 group-hover:scale-150" />
+              <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/5 opacity-60 transition-opacity duration-200 group-hover:opacity-100" />
             </motion.a>
           ))}
         </div>

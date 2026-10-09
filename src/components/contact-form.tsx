@@ -56,19 +56,21 @@ export function ContactForm({ isOpen, onClose }: ContactFormProps) {
   }
 
   return (
-    <AnimatePresence>
+    <AnimatePresence initial={false}>
       {isOpen && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 backdrop-blur-sm p-4 sm:p-6"
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 p-4 sm:p-6"
         >
             <motion.div
-              initial={{ y: 20, opacity: 0 }}
+              initial={{ y: 16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 20, opacity: 0 }}
-              className="relative w-full max-w-lg bg-black/40 backdrop-blur-md rounded-xl p-6 sm:p-8 text-white shadow-2xl border border-white/10"
+              exit={{ y: 16, opacity: 0 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="relative w-full max-w-lg bg-black rounded-xl p-6 sm:p-8 text-white border border-white/10"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex justify-between items-start mb-8">

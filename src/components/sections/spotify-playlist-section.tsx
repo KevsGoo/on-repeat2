@@ -7,10 +7,10 @@ export default function SpotifyPlaylistSection() {
     <motion.section
       style={{ background: "linear-gradient(135deg, #0a1a0a 0%, #1a3d1a 40%, #0a1a0a 100%)" }}
       className="py-24 md:py-[120px]"
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 1 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
        >
       <div className="container max-w-[1440px] px-6 mx-auto">
         <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">

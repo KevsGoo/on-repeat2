@@ -89,7 +89,7 @@ export default function SocialMediaPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-16 text-center"
         >
           <h1 className="mb-4 font-bebas text-7xl tracking-wider text-white md:text-8xl">
@@ -109,13 +109,13 @@ export default function SocialMediaPage() {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.6 }}
-              className="group relative overflow-hidden rounded-lg border border-white/10 bg-zinc-950 p-8 transition-all duration-300 hover:border-white/30 hover:bg-zinc-900"
+              transition={{ delay: index * 0.08, duration: 0.6, ease: "easeOut" }}
+              className="group relative overflow-hidden rounded-lg border border-white/10 bg-zinc-950 p-8 transition-colors duration-200 ease-out hover:border-white/25 hover:bg-zinc-900"
             >
               <div className="flex items-center gap-6">
-                <div className="text-white/80 transition-colors duration-300 group-hover:text-white">
+                <div className="text-white/80 transition-colors duration-200 group-hover:text-white">
                   {social.icon}
                 </div>
                 <div>
@@ -127,7 +127,7 @@ export default function SocialMediaPage() {
                   </p>
                 </div>
               </div>
-              <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/5 transition-transform duration-500 group-hover:scale-150" />
+              <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/5 opacity-60 transition-opacity duration-200 group-hover:opacity-100" />
             </motion.a>
           ))}
         </div>
@@ -141,13 +141,13 @@ export default function SocialMediaPage() {
             href="https://www.instagram.com/kevsgoo"
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="group relative overflow-hidden rounded-lg border border-white/10 bg-zinc-950 p-8 transition-all duration-300 hover:border-white/30 hover:bg-zinc-900"
+            transition={{ delay: 0.1, duration: 0.6, ease: "easeOut" }}
+            className="group relative overflow-hidden rounded-lg border border-white/10 bg-zinc-950 p-8 transition-colors duration-200 ease-out hover:border-white/25 hover:bg-zinc-900"
           >
             <div className="flex items-center gap-6">
-              <div className="text-white/80 transition-colors duration-300 group-hover:text-white">
+              <div className="text-white/80 transition-colors duration-200 group-hover:text-white">
                 <Instagram className="h-12 w-12" />
               </div>
               <div>
@@ -165,13 +165,13 @@ export default function SocialMediaPage() {
             href="https://www.instagram.com/juliaanasep"
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="group relative overflow-hidden rounded-lg border border-white/10 bg-zinc-950 p-8 transition-all duration-300 hover:border-white/30 hover:bg-zinc-900"
+            transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
+            className="group relative overflow-hidden rounded-lg border border-white/10 bg-zinc-950 p-8 transition-colors duration-200 ease-out hover:border-white/25 hover:bg-zinc-900"
           >
             <div className="flex items-center gap-6">
-              <div className="text-white/80 transition-colors duration-300 group-hover:text-white">
+              <div className="text-white/80 transition-colors duration-200 group-hover:text-white">
                 <Instagram className="h-12 w-12" />
               </div>
               <div>
@@ -213,13 +213,13 @@ export default function SocialMediaPage() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.6 }}
-                  className="group relative overflow-hidden rounded-lg border border-white/10 bg-zinc-950 p-8 transition-all duration-300 hover:border-white/30 hover:bg-zinc-900"
+                  transition={{ delay: index * 0.08, duration: 0.6, ease: "easeOut" }}
+                  className="group relative overflow-hidden rounded-lg border border-white/10 bg-zinc-950 p-8 transition-colors duration-200 ease-out hover:border-white/25 hover:bg-zinc-900"
                 >
                   <div className="flex items-center gap-6">
-                    <div className="text-white/80 transition-colors duration-300 group-hover:text-white">
+                    <div className="text-white/80 transition-colors duration-200 group-hover:text-white">
                       {getIcon(link.platform)}
                     </div>
                     <div>
@@ -231,7 +231,7 @@ export default function SocialMediaPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/5 transition-transform duration-500 group-hover:scale-150" />
+                  <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/5 opacity-60 transition-opacity duration-200 group-hover:opacity-100" />
                 </motion.a>
               ))}
             </div>

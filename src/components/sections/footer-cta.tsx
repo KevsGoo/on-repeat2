@@ -16,7 +16,7 @@ const FooterCTA: React.FC = () => {
             {/* Large Blue Circle Graphic */}
             <div className="relative z-10 w-full lg:w-auto flex justify-center lg:justify-start">
               <div 
-                className="w-[300px] h-[300px] md:w-[450px] md:h-[450px] lg:w-[540px] lg:h-[540px] rounded-full flex items-center justify-center transition-transform hover:scale-[1.02] duration-500 ease-out"
+                className="w-[300px] h-[300px] md:w-[450px] md:h-[450px] lg:w-[540px] lg:h-[540px] rounded-full flex items-center justify-center transition-colors duration-200 ease-out"
                 style={{ backgroundColor: '#82B1FF' }}
               >
                 <h2 className="text-black text-[32px] md:text-[50px] lg:text-[64px] font-[900] leading-[1] text-center whitespace-pre-line tracking-[-0.03em] -rotate-12 transform select-none">
@@ -45,7 +45,7 @@ const FooterCTA: React.FC = () => {
                     className="group flex items-center gap-3 bg-white hover:bg-[#f6f6f6] transition-colors rounded-[100px] h-[60px] px-7 no-underline shrink-0"
                   >
                     <span className="text-black text-[18px] font-[700] tracking-tight whitespace-nowrap">Contáctanos</span>
-                    <div className="bg-black w-[36px] h-[36px] rounded-full flex items-center justify-center transition-transform group-hover:scale-110">
+                    <div className="bg-black w-[36px] h-[36px] rounded-full flex items-center justify-center transition-colors duration-200 group-hover:bg-black/90">
                       <Image 
                         src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/bd11e98b-8cfd-49aa-96cb-80cecdce3d03-lifeatspotify-com/assets/images/arrow-right-14.svg"
                         alt=""

@@ -6,10 +6,10 @@ const DoMoreIntro = () => {
     <motion.section
       className="relative overflow-hidden py-24 md:py-[120px]"
       aria-labelledby="do-more-heading"
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 1 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
     >
       {/* ── Background ─────────────────────────────────────────────────── */}
       <div className="absolute inset-0 z-0">
@@ -23,10 +23,10 @@ const DoMoreIntro = () => {
       <div className="container max-w-[1440px] px-6 mx-auto relative z-10">
         <motion.div
           className="mb-0"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
         >
           <div className="flex flex-col items-center">
             <div className="w-full md:w-10/12 text-center mb-6 md:mb-8">

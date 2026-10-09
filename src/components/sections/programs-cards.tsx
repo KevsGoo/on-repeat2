@@ -21,7 +21,7 @@ const ProgramCard: React.FC<ProgramCardProps> = ({
   eligibilityText,
 }) => {
   return (
-    <div className="flex flex-col justify-between h-full bg-[#af77f5] rounded-[1.5rem] p-6 md:p-10 transition-transform duration-300 hover:scale-[1.02]">
+    <div className="flex flex-col justify-between h-full bg-[#af77f5] rounded-[1.5rem] p-6 md:p-10 transition-colors duration-200 ease-out">
       <div className="mb-12">
         {/* Duration Badge */}
         <div className="inline-block px-4 py-2 border border-black/20 rounded-full mb-6 text-[0.875rem] font-medium leading-[1.4] text-black">

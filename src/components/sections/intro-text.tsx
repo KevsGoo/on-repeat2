@@ -27,7 +27,7 @@ const IntroText: React.FC = () => {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
     >
       {/* Video parallax background */}
       <div className="absolute inset-0 z-0">
@@ -56,9 +56,9 @@ const IntroText: React.FC = () => {
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           className="flex justify-center"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
+          viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <div className="w-full max-w-4xl text-center">
@@ -72,10 +72,10 @@ const IntroText: React.FC = () => {
         </motion.div>
         <motion.div
           className="flex justify-center"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
         >
           <div className="w-full max-w-[640px] text-center">
             <p className="text-white/70 text-[16px] md:text-[18px] font-normal leading-[1.6]">

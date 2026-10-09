@@ -74,7 +74,7 @@ export default function MobileSplashScreen() {
       <div
         style={{
           position: 'relative',
-          animation: 'scaleFade 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+          animation: 'scaleFade 1.4s cubic-bezier(0.23, 1, 0.32, 1) forwards',
           zIndex: 2,
         }}
       >

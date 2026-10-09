@@ -32,12 +32,12 @@ function TikTokThumb({ id, description, index }: { id: string; description: stri
       target="_blank"
       rel="noopener noreferrer"
       className="flex-shrink-0 w-[60vw] md:w-[38vw] lg:w-[28vw] xl:w-[22vw] snap-center group cursor-pointer"
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false }}
-      transition={{ delay: index * 0.1, duration: 0.6 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ delay: Math.min(index, 4) * 0.08, duration: 0.6, ease: "easeOut" }}
     >
-      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[24px] transition-transform duration-300 ease-out group-hover:scale-[1.02]">
+      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[24px] transition-colors duration-200 ease-out">
         {thumb ? (
           <img
             src={thumb}
@@ -47,9 +47,9 @@ function TikTokThumb({ id, description, index }: { id: string; description: stri
         ) : (
           <div className="absolute inset-0 w-full h-full animate-pulse bg-white/5" />
         )}
-        <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-all duration-300" />
+        <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors duration-200" />
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="bg-white/90 backdrop-blur-sm rounded-full p-5 shadow-xl transform transition-transform duration-300 group-hover:scale-110">
+          <div className="bg-white/90 rounded-full p-5 transition-colors duration-200 group-hover:bg-white">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black" className="w-8 h-8 translate-x-0.5">
               <path fillRule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clipRule="evenodd" />
             </svg>
@@ -69,16 +69,16 @@ const MusicHighlightsCarousel = () => {
       className="bg-black py-[120px] md:py-[160px] overflow-hidden"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: false }}
-      transition={{ duration: 0.8 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <div className="container mx-auto px-6">
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <h2 className="text-white text-[48px] md:text-[64px] font-black tracking-tighter uppercase mb-4">
             DESTACADOS RECIENTES

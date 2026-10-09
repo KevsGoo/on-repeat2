@@ -54,7 +54,7 @@ const QuickClicks = () => {
                 className="group flex items-center justify-between w-full bg-[#181818] hover:bg-[#282828] transition-colors duration-200 rounded-[100px] px-8 py-6 md:py-8 min-h-[80px] md:min-h-[100px] no-underline"
               >
                 <div className="flex items-center gap-4">
-                  <div className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-[#82B1FF] rounded-full transition-transform duration-300 group-hover:scale-110">
+                  <div className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-[#82B1FF] rounded-full transition-colors duration-200 group-hover:bg-white">
                     {link.icon}
                   </div>
                   <div className="flex flex-col">
@@ -64,7 +64,7 @@ const QuickClicks = () => {
                   </div>
                 </div>
                 
-                <div className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-[#82B1FF] rounded-full transition-transform duration-300 group-hover:scale-110">
+                <div className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-[#82B1FF] rounded-full transition-colors duration-200 group-hover:bg-white">
                   <Image
                     src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/bd11e98b-8cfd-49aa-96cb-80cecdce3d03-lifeatspotify-com/assets/images/arrow-right-14.svg"
                     alt="Arrow"

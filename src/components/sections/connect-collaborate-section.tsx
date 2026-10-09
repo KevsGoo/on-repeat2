@@ -57,14 +57,14 @@ const ConnectCollaborateSection = () => {
                   className="group flex items-center justify-between w-full bg-[#181818] hover:bg-[#282828] transition-colors duration-200 rounded-[100px] px-6 py-4 md:py-5 min-h-[70px] no-underline"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="flex items-center justify-center w-10 h-10 bg-[#82B1FF] rounded-full transition-transform duration-300 group-hover:scale-110">
+                    <div className="flex items-center justify-center w-10 h-10 bg-[#82B1FF] rounded-full transition-colors duration-200 group-hover:bg-white">
                       {link.icon}
                     </div>
                     <span className="text-white text-base md:text-lg font-medium">
                       {link.label}
                     </span>
                   </div>
-                  <div className="flex items-center justify-center w-8 h-8 bg-[#82B1FF] rounded-full transition-transform duration-300 group-hover:scale-110">
+                  <div className="flex items-center justify-center w-8 h-8 bg-[#82B1FF] rounded-full transition-colors duration-200 group-hover:bg-white">
                     <Image
                       src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/bd11e98b-8cfd-49aa-96cb-80cecdce3d03-lifeatspotify-com/assets/images/arrow-right-14.svg"
                       alt="Arrow"
@@ -92,7 +92,7 @@ const ConnectCollaborateSection = () => {
                 className="inline-flex items-center gap-3 bg-black hover:bg-[#282828] transition-colors rounded-[100px] h-[56px] px-8 no-underline"
               >
                 <span className="text-white text-[16px] font-bold tracking-tight whitespace-nowrap">Contáctanos</span>
-                <div className="bg-white w-[32px] h-[32px] rounded-full flex items-center justify-center transition-transform group-hover:scale-110">
+                <div className="bg-white w-[32px] h-[32px] rounded-full flex items-center justify-center transition-colors duration-200 group-hover:bg-black/90">
                   <Image
                     src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/bd11e98b-8cfd-49aa-96cb-80cecdce3d03-lifeatspotify-com/assets/images/arrow-right-14.svg"
                     alt=""

@@ -98,9 +98,9 @@ export function Navigation({ onContactClick }: NavigationProps) {
   return (
     <>
       <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6 }}
+        initial={{ y: -16, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
         className={
           isMobileMenuOpen
             ? "fixed left-0 right-0 top-0 z-[1200] py-3 transition-all duration-500"

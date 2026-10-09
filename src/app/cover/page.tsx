@@ -21,37 +21,36 @@ function CoverCard({ image, index }: { image: CoverImage; index: number }) {
   return (
     <motion.div
       key={image.id}
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.08, duration: 0.6 }}
+      transition={{ delay: Math.min(index, 6) * 0.08, duration: 0.6, ease: "easeOut" }}
       className="relative break-inside-avoid mb-4 overflow-hidden rounded-lg cursor-pointer"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onTouchStart={() => setHovered(true)}
       onTouchEnd={() => setTimeout(() => setHovered(false), 1200)}
     >
-      {/* Image */}
+      {/* Image — corte plano, sin zoom */}
       <img
         src={image.image_url}
         alt={image.title || 'Cover Image'}
-        className="w-full object-cover transition-transform duration-500"
-        style={{ transform: hovered ? 'scale(1.04)' : 'scale(1)' }}
+        className="w-full object-cover"
       />
 
-      {/* Dark gradient overlay */}
+      {/* Dark gradient overlay — fade plano */}
       <div
-        className="absolute inset-0 transition-opacity duration-300"
+        className="absolute inset-0 transition-opacity duration-200"
         style={{
           background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)',
           opacity: hovered ? 1 : 0,
         }}
       />
 
-      {/* Text: slide up from bottom */}
+      {/* Text: fade plano, subida corta */}
       <div
-        className="absolute bottom-0 left-0 right-0 px-4 py-5 transition-all duration-300"
+        className="absolute bottom-0 left-0 right-0 px-4 py-5 transition-all duration-200 ease-out"
         style={{
-          transform: hovered ? 'translateY(0)' : 'translateY(16px)',
+          transform: hovered ? 'translateY(0)' : 'translateY(12px)',
           opacity: hovered ? 1 : 0,
         }}
       >
@@ -96,7 +95,7 @@ export default function CoverPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-16 text-center"
         >
           <h1 className="mb-4 font-bebas text-7xl tracking-wider text-white md:text-8xl">
@@ -111,7 +110,7 @@ export default function CoverPage() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
+            transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
             className="text-center"
           >
             <p className="font-archivo text-white/60">

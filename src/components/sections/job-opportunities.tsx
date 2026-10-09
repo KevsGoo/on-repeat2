@@ -16,7 +16,7 @@ const JobOpportunities = () => {
 
         {/* Awkward Card */}
         <div className="max-w-[840px] mx-auto mb-20 md:mb-32">
-          <div className="bg-[#181818] rounded-[24px] p-8 md:p-12 text-center transition-transform duration-300 hover:scale-[1.01]">
+          <div className="bg-[#181818] rounded-[24px] p-8 md:p-12 text-center transition-colors duration-200 ease-out">
             <h3 className="text-white text-[24px] md:text-[32px] font-bold mb-3">
               Wow, this is awkward
             </h3>
