@@ -1,0 +1,9 @@
+{
+  "slot": "model-pick",
+  "optionId": "model-pick",
+  "label": "Afiche de Concierto",
+  "model": "html+playwright (local render, no image API — credentials unavailable)",
+  "refs": [],
+  "prompt": "Desktop web landing page for On Repeat, a Colombian music media and audiovisual production studio in Bogotá, rendered edge to edge as a finished screen with crisp readable text, no browser window or device around it. The visitor is a fan arriving from TikTok who must understand in seconds that On Repeat covers every concert, and take the action \"Ver videos\".\n\nWhat leads: the first viewport is a screen-printed gig poster pasted on a wall — \"ON REPEAT\" set as the headliner in fat condensed wood-type capitals, the artist bill stacked beneath it with OR separators (Bad Bunny · J Balvin · Feid · Mora · Jay Wheeler), and the date/venue block at the foot where the función would be, carrying the primary action \"Ver videos\" and the tagline \"Medio musical y productora audiovisual. Contenido de conciertos, magazines y cultura urbana desde Bogotá.\"\n\nReading order below: the wall continues as successive pasted handbills — a metrics sheet (1.4M views · 14.3% engagement · 95 videos en 180 días · 14,700 views/video), an \"En vivo\" show bill, a magazine editions bill, a production bill, and the footer edge.\n\nVisual law: poster cream paper (#efe7d3) as the ground, ink black (#141414) for type, one screen-print red (#e63319) and one yellow (#ffd400) used as flat unmixed inks with visible slight misregistration, no gradients anywhere. Type voices: heavy condensed display capitals for the bill, mono for the date, venue and data blocks. Signature: the apilado bill with small circular OR marks and a hard fecha/sede block. Frame: On Repeat wordmark top-left, mono navigation VIDEOS COVER MAGAZINES PRODUCCIÓN SOCIAL MEDIA CONTACTO across the top, utility controls right, torn poster edge at the bottom.",
+  "method": "html-comp"
+}

@@ -1,0 +1,877 @@
+/* Pasaporte Sellado — passport sections.
+   Ported from the approved comp (.impeccable/mocks/decision/challenger-passport.webp,
+   source /tmp/comps/challenger-passport.html): colours, type sizes, spacing and
+   wording are the comp's own so rendered boxes land on the spec regions
+   (.impeccable/build/spec.json, scaffold .impeccable/build/scaffold/layout.css).
+   Fonts are the comp's own files served from this project (/fonts/*.woff2),
+   never a hosted stylesheet. */
+
+@font-face {
+  font-family: "Passport Archivo";
+  src: url(/fonts/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Passport Nunito";
+  src: url(/fonts/nunito.woff2) format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+.pp *,
+.pp *::before,
+.pp *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.pp {
+  position: relative;
+  width: 100%;
+  background: #5a1a2b;
+  color: #e8dcc0;
+  font-family: "Passport Nunito", sans-serif;
+  /* The comp inherits `normal`; Tailwind's preflight sets html line-height:1.5,
+     so pin it here or every unstyled line box grows. */
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+}
+
+/* security paper */
+.secPage {
+  background-color: #e8dcc0;
+  background-image: repeating-radial-gradient(ellipse at 30% 120%, transparent 0 26px, rgba(47, 93, 140, 0.09) 26px 27.5px),
+    repeating-radial-gradient(ellipse at 85% -20%, transparent 0 30px, rgba(138, 109, 59, 0.1) 30px 31.5px),
+    repeating-linear-gradient(0deg, rgba(90, 26, 43, 0.05) 0 1px, transparent 1px 4px);
+  color: #2b2018;
+}
+.wrap {
+  width: 1160px;
+  margin: 0 auto;
+}
+
+/* 1 · SPREAD */
+.spread {
+  position: relative;
+  padding: 92px 0 84px;
+}
+.book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 50px 90px rgba(0, 0, 0, 0.5);
+  border-radius: 6px 6px 10px 10px;
+  overflow: hidden;
+  position: relative;
+}
+.book::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(90, 26, 43, 0.24), transparent);
+  z-index: 4;
+  pointer-events: none;
+}
+.page {
+  padding: 44px 46px 40px;
+  position: relative;
+  min-height: 560px;
+}
+.pageLeft {
+  border-right: 2px solid rgba(90, 26, 43, 0.35);
+}
+.docHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2.5px solid #2b2018;
+  padding-bottom: 12px;
+}
+.docTitle {
+  font-size: 13px;
+  letter-spacing: 0.3em;
+}
+.docCode {
+  font-size: 12px;
+  color: #5a1a2b;
+  font-weight: 700;
+}
+.holder {
+  margin-top: 26px;
+}
+.holderLbl {
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: #6b5b3f;
+  text-transform: uppercase;
+}
+/* doubled selector: beats `.onrepeat h1..h6 { font-family/weight/…: inherit } */
+.holderName.holderName {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-variation-settings: "wdth" 80;
+  font-size: 66px;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: #2b2018;
+  margin-top: 6px;
+}
+.fields {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 22px;
+  padding-right: 186px;
+}
+.fieldK {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #6b5b3f;
+}
+.fieldV {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-size: 30px;
+  color: #2b2018;
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+}
+.fieldVSm {
+  font-size: 21px;
+}
+.photoSlot {
+  position: absolute;
+  right: 46px;
+  bottom: 96px;
+  width: 150px;
+  height: 196px;
+  border: 2.5px solid #2b2018;
+  background: #cfc3a6;
+  overflow: hidden;
+}
+.photoSlot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.25) contrast(1.05);
+}
+.photoCap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(43, 32, 24, 0.85);
+  color: #e8dcc0;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-align: center;
+  padding: 4px 2px;
+  text-transform: uppercase;
+}
+.mrz {
+  position: absolute;
+  left: 46px;
+  right: 46px;
+  bottom: 26px;
+  border-top: 2px solid #2b2018;
+  padding-top: 12px;
+  font-size: 14.5px;
+  letter-spacing: 0.16em;
+  color: #2b2018;
+  word-break: break-all;
+}
+/* right page: stamps */
+.pageRight {
+  background-color: #e8dcc0;
+  background-image: repeating-linear-gradient(0deg, rgba(47, 93, 140, 0.14) 0 1px, transparent 1px 34px),
+    repeating-radial-gradient(ellipse at 50% 50%, transparent 0 40px, rgba(47, 93, 140, 0.1) 40px 41.5px);
+}
+.rightHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #6b5b3f;
+  border-bottom: 2.5px solid #2b2018;
+  padding-bottom: 12px;
+}
+.stamp {
+  position: absolute;
+  border: 3.5px double;
+  padding: 14px 18px;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0.86;
+  background: rgba(232, 220, 192, 0.35);
+}
+.stampBig {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  display: block;
+  line-height: 1.05;
+}
+.stampSm {
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  display: block;
+  margin-top: 5px;
+}
+.st1 {
+  top: 74px;
+  left: 52px;
+  /* individual `rotate`, not `transform`: the reveal entrance owns transform */
+  rotate: -8deg;
+  color: #2f5d8c;
+  border-color: #2f5d8c;
+  border-radius: 12px;
+}
+.st2 {
+  top: 120px;
+  right: 48px;
+  rotate: 7deg;
+  color: #5a1a2b;
+  border-color: #5a1a2b;
+  border-radius: 50%;
+  width: 210px;
+  height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.st3 {
+  bottom: 244px;
+  left: 70px;
+  rotate: -4deg;
+  color: #8a6d3b;
+  border-color: #8a6d3b;
+  border-radius: 10px;
+}
+.st4 {
+  bottom: 74px;
+  right: 64px;
+  rotate: 9deg;
+  color: #2f5d8c;
+  border-color: #2f5d8c;
+  border-radius: 12px;
+}
+.visa {
+  position: absolute;
+  top: 330px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  background: #5a1a2b;
+  color: #e8dcc0;
+  border: 3px solid #8a6d3b;
+  border-radius: 10px;
+  padding: 16px 30px;
+  text-align: center;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+}
+.visaK {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  opacity: 0.85;
+}
+.visaGo {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+/* proof strip */
+.proof {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 44px;
+  border: 2.5px solid #2b2018;
+}
+.proofCell {
+  padding: 20px 24px;
+  border-right: 2px solid rgba(43, 32, 24, 0.4);
+  background: rgba(232, 220, 192, 0.6);
+}
+.proofCell:last-child {
+  border-right: 0;
+}
+.proofN {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-size: 42px;
+  color: #5a1a2b;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.proofL {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6b5b3f;
+  margin-top: 8px;
+  font-weight: 700;
+}
+/* spread-paper plate: a patch of the comp's security-paper ground, at its spec box */
+.spreadPaper {
+  position: absolute;
+  left: 25px;
+  top: 740px;
+  width: 85px;
+  height: 85px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* 2 · RECORDS (dark burgundy band) */
+.records {
+  background: #5a1a2b;
+  padding: 88px 0 94px;
+  border-top: 6px solid #8a6d3b;
+}
+.recTitle.recTitle {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-variation-settings: "wdth" 78;
+  text-transform: uppercase;
+  font-size: 78px;
+  margin: 20px 0 8px;
+  color: #e8dcc0;
+  line-height: normal;
+}
+.recDek {
+  font-size: 18px;
+  color: rgba(232, 220, 192, 0.82);
+  max-width: 640px;
+  line-height: 1.55;
+}
+.recTable {
+  margin-top: 40px;
+  border-top: 2px solid rgba(232, 220, 192, 0.5);
+}
+.rec {
+  display: grid;
+  grid-template-columns: 120px 1fr 240px;
+  gap: 24px;
+  padding: 18px 6px;
+  border-bottom: 1px solid rgba(232, 220, 192, 0.3);
+  align-items: center;
+}
+.recNo {
+  font-size: 13px;
+  color: #ffd9a8;
+  letter-spacing: 0.14em;
+}
+.recT {
+  font-size: 19px;
+  font-weight: 700;
+  color: #e8dcc0;
+  line-height: 1.35;
+}
+.recSeal {
+  justify-self: end;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 2px solid #8a6d3b;
+  color: #e8dcc0;
+  border-radius: 20px;
+  padding: 5px 16px;
+  transform: rotate(-1.5deg);
+}
+.recCta {
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 36px;
+  background: #e8dcc0;
+  color: #5a1a2b;
+  padding: 16px 34px;
+  border-radius: 40px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 15px;
+  text-decoration: none;
+  border: 3px solid #8a6d3b;
+  box-shadow: 5px 5px 0 rgba(138, 109, 59, 0.7);
+}
+
+/* 3 · EDICIONES */
+.eds {
+  padding: 88px 0 94px;
+}
+.edsTitle.edsTitle {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-variation-settings: "wdth" 78;
+  text-transform: uppercase;
+  font-size: 78px;
+  color: #2b2018;
+  line-height: normal;
+}
+.edsDek {
+  font-size: 17px;
+  color: #5b4a33;
+  max-width: 620px;
+  margin-top: 8px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+.covers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+  margin-top: 42px;
+}
+.pg {
+  background: #f4ecd9;
+  border: 2px solid #2b2018;
+  padding: 10px;
+  position: relative;
+  box-shadow: 4px 4px 0 rgba(43, 32, 24, 0.28);
+}
+.pg img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+.pgCap {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5b4a33;
+  margin-top: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.corner {
+  position: absolute;
+  top: -13px;
+  right: -11px;
+  width: 44px;
+  height: 44px;
+  border: 2.5px double #2f5d8c;
+  border-radius: 50%;
+  color: #2f5d8c;
+  font-size: 8.5px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(12deg);
+  background: rgba(232, 220, 192, 0.9);
+  letter-spacing: 0.05em;
+}
+.rowBtn {
+  display: flex;
+  justify-content: center;
+  margin-top: 42px;
+}
+.edsCta {
+  background: #2b2018;
+  color: #e8dcc0;
+  padding: 16px 36px;
+  border-radius: 40px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+/* 4 · PRODUCCIÓN */
+.prod {
+  position: relative;
+  background-color: #e8dcc0;
+  background-image: repeating-radial-gradient(ellipse at 20% -10%, transparent 0 28px, rgba(90, 26, 43, 0.08) 28px 29.5px);
+  border-top: 6px solid #5a1a2b;
+  padding: 86px 0 92px;
+}
+/* The comp's rule carries the render's own grain (std ≈ 2/255); a perfectly
+   flat CSS border reads as "no material" to the diff. This overlay keeps the
+   rule inside its palette (±3/255) while giving it the same tooth. */
+.prod::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 6px;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, rgba(0, 0, 0, 0.03) 1px 2px, transparent 2px 5px),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0 1px, rgba(0, 0, 0, 0.045) 1px 2px, transparent 2px 3px);
+  pointer-events: none;
+}
+.prodGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+}
+.prodTitle.prodTitle {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-variation-settings: "wdth" 78;
+  text-transform: uppercase;
+  font-size: 72px;
+  color: #5a1a2b;
+  line-height: normal;
+}
+.prodLead {
+  font-size: 20px;
+  line-height: 1.55;
+  color: #3d3122;
+  margin-top: 18px;
+  font-weight: 600;
+}
+.prodQuote {
+  margin-top: 24px;
+  border-left: 6px solid #5a1a2b;
+  padding-left: 24px;
+  font-size: 23px;
+  font-weight: 800;
+  color: #2b2018;
+  line-height: 1.4;
+}
+.prodQuoteEm {
+  font-style: normal;
+  color: #5a1a2b;
+}
+.authority {
+  border: 2.5px solid #2b2018;
+  background: #f4ecd9;
+  padding: 32px 34px;
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.authority::after {
+  content: "ON REPEAT";
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: rgba(90, 26, 43, 0.5);
+}
+.authLbl {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #6b5b3f;
+}
+.authMail {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-size: 25px;
+  color: #2b2018;
+  margin-top: 10px;
+  word-break: break-all;
+}
+.authSocials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.authSocials a {
+  color: #5a1a2b;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.authSocials a:hover,
+.authSocials a:focus-visible {
+  color: #2b2018;
+}
+.authSocialSep {
+  font-size: 7px;
+  color: #8a6d3b;
+}
+.authCta {
+  display: inline-block;
+  margin-top: 22px;
+  background: #5a1a2b;
+  color: #e8dcc0;
+  padding: 15px 32px;
+  border-radius: 40px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 15px;
+  text-decoration: none;
+  border: 2.5px solid #2b2018;
+}
+
+/* --- MOTION --------------------------------------------------------------
+   One orchestrated vocabulary, three expressions of the same gesture:
+   1. reveals ride the project's Reveal with `press` (globals.css) — blocks
+      land from just above scale and settle, staggered down the page;
+   2. the machine-readable strip takes one scanner sweep when the passport
+      page lands — the document being read;
+   3. the four controls press under cursor and keyboard, shadow and all.
+   Reduced motion: reveals stay visible (globals), the sweep never renders. */
+
+@keyframes pp-scan {
+  from {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.mrz {
+  overflow: hidden;
+}
+
+.mrz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(47, 93, 140, 0.4), transparent);
+  transform: translate3d(-100%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* `.onrepeat` would be hashed inside a CSS module — the local `.mrz` is the
+   scope that matters here. */
+[data-reveal][data-reveal-state="visible"] .mrz::after {
+  animation: pp-scan 1.15s cubic-bezier(0.4, 0, 0.2, 1) 0.35s 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mrz::after {
+    display: none;
+  }
+}
+
+.visa,
+.recCta,
+.edsCta,
+.authCta {
+  translate: 0 0;
+  transition:
+    translate var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease);
+}
+
+.recCta:hover,
+.recCta:focus-visible {
+  translate: 3px 3px;
+  box-shadow: 2px 2px 0 rgba(138, 109, 59, 0.7);
+}
+
+.visa:hover,
+.visa:focus-visible {
+  translate: 0 3px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+.edsCta:hover,
+.edsCta:focus-visible,
+.authCta:hover,
+.authCta:focus-visible {
+  translate: 0 2px;
+}
+
+/* --- RESPONSIVE ---------------------------------------------------------
+   The comp is a fixed 1440×5050 plate, so every box above was measured at
+   that size. Below 1200px the document stops being a plate and becomes a
+   flow: the spread folds to one page, absolute stamps/MRZ/photo re-enter the
+   flow, and display sizes step down. Desktop (≥1200px) is untouched — the
+   approved diff is measured there. */
+
+@media (max-width: 1199px) {
+  .wrap {
+    width: min(1160px, 100% - 40px);
+  }
+  .spread {
+    padding: 64px 0 60px;
+  }
+  .recTitle.recTitle,
+  .edsTitle.edsTitle {
+    font-size: clamp(2.4rem, 8vw, 4.5rem);
+  }
+  .prodTitle.prodTitle {
+    font-size: clamp(2.2rem, 7vw, 4rem);
+  }
+  .holderName.holderName {
+    font-size: clamp(2.4rem, 9vw, 4rem);
+  }
+  .recDek,
+  .edsDek {
+    max-width: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .book {
+    grid-template-columns: 1fr;
+  }
+  .book::before {
+    display: none;
+  }
+  .page {
+    padding: 32px 26px 28px;
+    min-height: 0;
+  }
+  .pageLeft {
+    border-right: 0;
+    border-bottom: 2px solid rgba(90, 26, 43, 0.35);
+  }
+  .fields {
+    padding-right: 0;
+    grid-template-columns: 1fr 1fr;
+  }
+  /* photo slot re-enters the flow under the data fields; `relative` (not
+     `static`) keeps it as the containing block for the caption bar, and the
+     desktop offsets must go or they shift the slot over the fields */
+  .photoSlot {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 150px;
+    height: 196px;
+    margin-top: 24px;
+  }
+  .mrz {
+    position: static;
+    margin-top: 26px;
+  }
+  /* stamps become a wrapping row instead of an absolute scatter */
+  .pageRight {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-start;
+    padding-top: 24px;
+  }
+  .st1,
+  .st2,
+  .st3,
+  .st4 {
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+  }
+  .st2 {
+    /* keep the comp's circular entry stamp — the geometry is the signature */
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .visa {
+    position: static;
+    transform: none;
+    rotate: -3deg;
+    margin-top: 8px;
+  }
+  .proof {
+    grid-template-columns: 1fr 1fr;
+  }
+  .proofCell:nth-child(2n) {
+    border-right: 0;
+  }
+  .proofCell:nth-child(-n + 2) {
+    border-bottom: 2px solid rgba(43, 32, 24, 0.4);
+  }
+  .rec {
+    grid-template-columns: 72px 1fr;
+    gap: 8px 16px;
+    padding: 16px 2px;
+  }
+  .recSeal {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 4px;
+  }
+  .covers {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .prodGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .prodQuote {
+    font-size: 20px;
+    padding-left: 18px;
+  }
+  .spreadPaper {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    width: min(1160px, 100% - 32px);
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .proof {
+    grid-template-columns: 1fr;
+  }
+  .proofCell {
+    border-right: 0;
+    border-bottom: 2px solid rgba(43, 32, 24, 0.4);
+  }
+  .proofCell:last-child {
+    border-bottom: 0;
+  }
+  .covers {
+    grid-template-columns: 1fr;
+  }
+  .rec {
+    grid-template-columns: 1fr;
+  }
+  .recSeal {
+    grid-column: 1;
+  }
+  .authority {
+    padding: 26px 20px;
+  }
+  .authMail {
+    font-size: 20px;
+  }
+  .recTitle.recTitle,
+  .edsTitle.edsTitle {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+}

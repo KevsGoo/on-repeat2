@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Anton, Bodoni_Moda, Archivo, Cormorant_Garamond, IBM_Plex_Mono, Nunito } from "next/font/google";
+import "glisse/styles.css";
 import "./globals.css";
+import "./passport.css";
 import { VisualEditsMessenger } from "orchids-visual-edits";
 import ErrorReporter from "@/components/ErrorReporter";
 import Script from "next/script";
@@ -10,7 +12,7 @@ import SplashScreenWrapper from "@/components/SplashScreenWrapper";
 import ScrollProgress from "@/components/ScrollProgress";
 import PageTransition from "@/components/PageTransition";
 import PWAUpdater from "@/components/PWAUpdater";
-import NewsletterPopup from "@/components/NewsletterPopup";
+/*import NewsletterPopup from "@/components/NewsletterPopup";*/
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,6 +22,60 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// On Repeat brand faces — self-hosted by next/font, so production never
+// depends on a class name without a real file behind it.
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-anton",
+  display: "swap",
+});
+
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  variable: "--font-bodoni",
+  display: "swap",
+  style: ["normal", "italic"],
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+// Azione redesign faces. The reference uses three commercial fonts;
+// next/font loads the documented substitutes under the same variable
+// names, so swapping them later is a one-line change in this file.
+const ppEditorialOld = Cormorant_Garamond({
+  weight: ["400"],
+  subsets: ["latin"],
+  variable: "--font-pp-editorial-old",
+  display: "swap",
+  style: ["normal", "italic"],
+});
+
+const saansTrial = Archivo({
+  subsets: ["latin"],
+  variable: "--font-saans-trial",
+  display: "swap",
+});
+
+// Rainbow middle-of-home system: SF Pro Rounded substitute (Nunito).
+const nunitoRB = Nunito({
+  weight: ["500", "600", "700", "800", "900"],
+  subsets: ["latin"],
+  variable: "--font-nunito-rb",
+  display: "swap",
+});
+
+const favoritMono = IBM_Plex_Mono({
+  weight: ["400"],
+  subsets: ["latin"],
+  variable: "--font-favorit-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -53,7 +109,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: '#000000',
+  themeColor: '#ad505b',
 };
 
 export default function RootLayout({
@@ -77,7 +133,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} ${bodoni.variable} ${archivo.variable} ${ppEditorialOld.variable} ${saansTrial.variable} ${favoritMono.variable} ${nunitoRB.variable} antialiased`}
       >
         <ScrollProgress />
         {/* <SplashScreenWrapper /> */}
@@ -116,13 +172,12 @@ export default function RootLayout({
         </PageTransition>
         <PWAUpdater />
         <NotificationPrompt />
-        <NewsletterPopup />
+        {/*<NewsletterPopup />*/}
         <VisualEditsMessenger />
-        <Script
-          src="https://www.tiktok.com/embed.js"
-          strategy="lazyOnload"
-        />
-      </body>
+      {/* impeccable-live-start */}
+<script src="http://localhost:8400/live.js?token=db06217f-876b-4210-b1a6-f028a786ab9d"></script>
+{/* impeccable-live-end */}
+</body>
     </html>
   );
 }

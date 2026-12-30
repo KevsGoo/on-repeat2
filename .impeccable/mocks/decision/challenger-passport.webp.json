@@ -1,0 +1,13 @@
+{
+  "slot": "challenger-passport",
+  "optionId": "challenger-passport",
+  "label": "Pasaporte Sellado",
+  "model": "html+playwright (local render, no image API — credentials unavailable)",
+  "refs": [
+    "/tmp/qb/passport-board.webp",
+    "/tmp/qb/passport-hero.webp"
+  ],
+  "prompt": "Desktop web landing page for On Repeat, a Colombian music media and audiovisual production studio in Bogotá, rendered edge to edge as a finished screen with crisp readable text, no browser window or device around it. The visitor is a fan arriving from TikTok who must understand in seconds that On Repeat is present at every concert, and take the action \"Ver videos\". The two supplied reference images are style inspiration only: adapt their material world into this real working product, and do not copy their layout or their content.\n\nWhat leads: the first viewport is an open passport spread. The left identity page holds \"ON REPEAT\" as the document holder with a data block — 1.4M views, 14.3% engagement, 95 videos en 180 días — and the machine-readable line OR BOGOTA 001. The right page accumulates angled entry stamps, each one a show covered: BOGOTÁ, MEDELLÍN, CALI with dates, the newest stamp still wet, and the primary action \"Ver videos\" embossed as the visa. The tagline \"Medio musical y productora audiovisual. Contenido de conciertos, magazines y cultura urbana desde Bogotá.\" sits as the issuing authority line.\n\nReading order below: a records band of stamped entries (En vivo coverage, magazine editions, production work), the artist bill Bad Bunny · J Balvin · Feid · Mora · Jay Wheeler as prior entries, footer edge.\n\nFrame: On Repeat wordmark top-left, mono navigation VIDEOS COVER MAGAZINES PRODUCCIÓN SOCIAL MEDIA CONTACTO across the top, document number top-right, footer edge at the bottom.",
+  "method": "html-comp",
+  "approved": true
+}

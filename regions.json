@@ -1,0 +1,659 @@
+{
+  "regions": [
+    {
+      "id": "hero",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "note": "Existing Next.js hero section rendered by code from the site own assets: On Repeat wordmark, background video element, tagline, Ver videos pill and artist marquee; ships unchanged.",
+      "container": true,
+      "codeDrawn": true
+    },
+    {
+      "id": "spread-paper",
+      "kind": "texture",
+      "pixelBox": {
+        "x": 25,
+        "y": 1640,
+        "w": 85,
+        "h": 85
+      },
+      "note": "Clean sample cell of cream security paper with rose guilloche arcs and fine horizontal ruling, no ink on it."
+    },
+    {
+      "id": "spread-book",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": {
+        "x": 140,
+        "y": 992,
+        "w": 1160,
+        "h": 560
+      },
+      "note": "Open passport spread: two cream pages side by side with center gutter shadow, rounded outer corners, drop shadow."
+    },
+    {
+      "id": "doc-head",
+      "kind": "text",
+      "parentId": "spread-book",
+      "pixelBox": {
+        "x": 186,
+        "y": 1036,
+        "w": 486,
+        "h": 29
+      },
+      "note": "Mono header row: Registro de cobertura left, OR · BOG · 001 right, above a 2.5px rule."
+    },
+    {
+      "id": "holder-name",
+      "kind": "text",
+      "parentId": "spread-book",
+      "pixelBox": {
+        "x": 186,
+        "y": 1112,
+        "w": 486,
+        "h": 63
+      },
+      "note": "Oversized black condensed ON REPEAT with TITULAR label above it."
+    },
+    {
+      "id": "data-fields",
+      "kind": "text",
+      "codeDrawn": true,
+      "parentId": "spread-book",
+      "pixelBox": {
+        "x": 186,
+        "y": 1201,
+        "w": 300,
+        "h": 197
+      },
+      "note": "Code-drawn two-column definition table left of the photo region: mono labels VISTAS ACUMULADAS, ENGAGEMENT, VIDEOS SELLADOS, PROMEDIO POR VIDEO, PERIODO, PROCEDENCIA over heavy values 1.4M, 14.3%, 95, 14,700, 180 días, Bogotá CO."
+    },
+    {
+      "id": "holder-photo",
+      "kind": "plate",
+      "parentId": "spread-book",
+      "bleed": true,
+      "pixelBox": {
+        "x": 522,
+        "y": 1260,
+        "w": 150,
+        "h": 196
+      },
+      "note": "Passport photo window holding a real concert photo of a performer on a lit stage, with FAN ACCESS · COBERTURA PROPIA caption bar; window clips the photo by design."
+    },
+    {
+      "id": "mrz",
+      "kind": "text",
+      "parentId": "spread-book",
+      "pixelBox": {
+        "x": 186,
+        "y": 1472,
+        "w": 486,
+        "h": 54
+      },
+      "note": "Machine-readable zone line OR<BOGOTA<<ON<REPEAT<<<... in mono above a rule at page bottom."
+    },
+    {
+      "id": "entries-head",
+      "kind": "text",
+      "parentId": "spread-book",
+      "pixelBox": {
+        "x": 766,
+        "y": 1036,
+        "w": 488,
+        "h": 27
+      },
+      "note": "Right page header row: PÁGINAS DE ENTRADAS left, ESCENA URBANA · COLOMBIA right, above a rule."
+    },
+    {
+      "id": "stamp-bogota",
+      "kind": "text",
+      "parentId": "spread-book",
+      "pixelBox": {
+        "x": 768,
+        "y": 1043,
+        "w": 347,
+        "h": 126
+      },
+      "note": "Blue rectangular entry stamp rotated -8deg reading BOGOTÁ / COSA NUESTRA TOUR · RAUW ALEJANDRO."
+    },
+    {
+      "id": "stamp-medellin",
+      "kind": "text",
+      "parentId": "spread-book",
+      "pixelBox": {
+        "x": 1030,
+        "y": 1100,
+        "w": 234,
+        "h": 234
+      },
+      "note": "Circular burgundy double-ring stamp rotated 7deg: MEDELLÍN / DTMF WORLD TOUR / BAD BUNNY · ENTRADA VÁLIDA."
+    },
+    {
+      "id": "stamp-choliseo",
+      "kind": "text",
+      "parentId": "spread-book",
+      "pixelBox": {
+        "x": 788,
+        "y": 1219,
+        "w": 295,
+        "h": 99
+      },
+      "note": "Gold rectangular stamp rotated -4deg reading CHOLISEO / MORA · LO MISMO DE LA OTRA VEZ."
+    },
+    {
+      "id": "stamp-donkbrn",
+      "kind": "text",
+      "parentId": "spread-book",
+      "pixelBox": {
+        "x": 985,
+        "y": 1380,
+        "w": 256,
+        "h": 117
+      },
+      "note": "Blue rectangular stamp rotated 9deg reading BOGOTÁ / DONKBRN · ELADIO CARRIÓN."
+    },
+    {
+      "id": "visa-cta",
+      "kind": "control",
+      "parentId": "spread-book",
+      "pixelBox": {
+        "x": 872,
+        "y": 1315,
+        "w": 276,
+        "h": 106
+      },
+      "note": "Burgundy visa-stamp card rotated -3deg with gold border: Acceso primario label and ↗ VER VIDEOS action."
+    },
+    {
+      "id": "proof-cell-1",
+      "kind": "text",
+      "reviewGroup": "proof-cell",
+      "pixelBox": {
+        "x": 140,
+        "y": 1596,
+        "w": 290,
+        "h": 109
+      },
+      "note": "Outlined proof cell: 95 in burgundy mono over VIDEOS SIN PAUSAS label; box includes the strip outer border and cell divider."
+    },
+    {
+      "id": "proof-cell-2",
+      "kind": "text",
+      "reviewGroup": "proof-cell",
+      "pixelBox": {
+        "x": 430,
+        "y": 1596,
+        "w": 290,
+        "h": 109
+      },
+      "note": "Outlined proof cell: 180 in burgundy mono over DÍAS PUBLICANDO label; box includes the strip outer border and cell divider."
+    },
+    {
+      "id": "proof-cell-3",
+      "kind": "text",
+      "reviewGroup": "proof-cell",
+      "pixelBox": {
+        "x": 720,
+        "y": 1596,
+        "w": 290,
+        "h": 109
+      },
+      "note": "Outlined proof cell: 7,800 in burgundy mono over VIEWS POR DÍA label; box includes the strip outer border and cell divider."
+    },
+    {
+      "id": "proof-cell-4",
+      "kind": "text",
+      "reviewGroup": "proof-cell",
+      "pixelBox": {
+        "x": 1010,
+        "y": 1596,
+        "w": 290,
+        "h": 109
+      },
+      "note": "Outlined proof cell: 3× in burgundy mono over ENGAGEMENT TIKTOK label; box includes the strip outer border and cell divider."
+    },
+    {
+      "id": "records-band",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": {
+        "x": 0,
+        "y": 1789,
+        "w": 1440,
+        "h": 895
+      },
+      "note": "Solid burgundy section band with 6px gold top rule carrying the En vivo records content."
+    },
+    {
+      "id": "rec-kicker",
+      "kind": "text",
+      "parentId": "records-band",
+      "pixelBox": {
+        "x": 140,
+        "y": 1883,
+        "w": 99,
+        "h": 29
+      },
+      "note": "Small outlined EN VIVO kicker chip in cream on burgundy."
+    },
+    {
+      "id": "rec-title",
+      "kind": "text",
+      "parentId": "records-band",
+      "pixelBox": {
+        "x": 140,
+        "y": 1932,
+        "w": 1160,
+        "h": 84
+      },
+      "note": "Huge cream condensed headline ENTRADAS SELLADAS spanning the content width."
+    },
+    {
+      "id": "rec-dek",
+      "kind": "text",
+      "parentId": "records-band",
+      "pixelBox": {
+        "x": 140,
+        "y": 2024,
+        "w": 640,
+        "h": 56
+      },
+      "note": "Cream intro paragraph: cobertura propia de conciertos y de los momentos que la escena recuerda."
+    },
+    {
+      "id": "rec-table",
+      "kind": "text",
+      "parentId": "records-band",
+      "pixelBox": {
+        "x": 140,
+        "y": 2120,
+        "w": 1160,
+        "h": 377
+      },
+      "note": "Five-row records list: № 095 to № 091 with show titles and validity seal chips, ruled between rows."
+    },
+    {
+      "id": "rec-cta",
+      "kind": "control",
+      "parentId": "records-band",
+      "pixelBox": {
+        "x": 140,
+        "y": 2532,
+        "w": 291,
+        "h": 58
+      },
+      "note": "Cream pill button VER TODOS LOS VIDEOS with gold border and offset shadow."
+    },
+    {
+      "id": "eds-title",
+      "kind": "text",
+      "pixelBox": {
+        "x": 140,
+        "y": 2772,
+        "w": 1160,
+        "h": 84
+      },
+      "note": "Huge dark condensed headline TODAS LAS EDICIONES on cream security paper."
+    },
+    {
+      "id": "eds-dek",
+      "kind": "text",
+      "pixelBox": {
+        "x": 140,
+        "y": 2864,
+        "w": 620,
+        "h": 26
+      },
+      "note": "Dark intro line: portada, artista y una historia que se hojea. Son 11 ediciones hechas en Bogotá."
+    },
+    {
+      "id": "cover-card-1",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": {
+        "x": 140,
+        "y": 2920,
+        "w": 225,
+        "h": 333
+      },
+      "note": "Off-white magazine page card with 2px dark border, 4px offset shadow and circular OR corner seal overhanging top right; holds cover plate and caption."
+    },
+    {
+      "id": "cover-card-2",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": {
+        "x": 376,
+        "y": 2920,
+        "w": 225,
+        "h": 333
+      },
+      "note": "Off-white magazine page card with 2px dark border, 4px offset shadow and circular OR corner seal overhanging top right; holds cover plate and caption."
+    },
+    {
+      "id": "cover-card-3",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": {
+        "x": 613,
+        "y": 2920,
+        "w": 225,
+        "h": 333
+      },
+      "note": "Off-white magazine page card with 2px dark border, 4px offset shadow and circular OR corner seal overhanging top right; holds cover plate and caption."
+    },
+    {
+      "id": "cover-card-4",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": {
+        "x": 849,
+        "y": 2920,
+        "w": 225,
+        "h": 333
+      },
+      "note": "Off-white magazine page card with 2px dark border, 4px offset shadow and circular OR corner seal overhanging top right; holds cover plate and caption."
+    },
+    {
+      "id": "cover-card-5",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": {
+        "x": 1086,
+        "y": 2920,
+        "w": 225,
+        "h": 333
+      },
+      "note": "Off-white magazine page card with 2px dark border, 4px offset shadow and circular OR corner seal overhanging top right; holds cover plate and caption."
+    },
+    {
+      "id": "cover-plate-1",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 152,
+        "y": 2945,
+        "w": 190,
+        "h": 254
+      },
+      "note": "Magazine cover photo 01 Clarent on an off-white page card with circular OR 01 corner seal; page card clips the photo by design.",
+      "bleed": true,
+      "parentId": "cover-card-1"
+    },
+    {
+      "id": "cover-plate-2",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 388,
+        "y": 2945,
+        "w": 190,
+        "h": 254
+      },
+      "note": "Magazine cover photo 02 Feid on an off-white page card with circular OR 02 corner seal; page card clips the photo by design.",
+      "bleed": true,
+      "parentId": "cover-card-2"
+    },
+    {
+      "id": "cover-plate-3",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 625,
+        "y": 2945,
+        "w": 190,
+        "h": 254
+      },
+      "note": "Magazine cover photo 03 STILLZ on an off-white page card with circular OR 03 corner seal; page card clips the photo by design.",
+      "bleed": true,
+      "parentId": "cover-card-3"
+    },
+    {
+      "id": "cover-plate-4",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 861,
+        "y": 2945,
+        "w": 190,
+        "h": 254
+      },
+      "note": "Magazine cover photo 04 BASSYY on an off-white page card with circular OR 04 corner seal; page card clips the photo by design.",
+      "bleed": true,
+      "parentId": "cover-card-4"
+    },
+    {
+      "id": "cover-plate-5",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 1098,
+        "y": 2945,
+        "w": 190,
+        "h": 254
+      },
+      "note": "Magazine cover photo 05 Mora on an off-white page card with circular OR 05 corner seal; page card clips the photo by design.",
+      "bleed": true,
+      "parentId": "cover-card-5"
+    },
+    {
+      "id": "cover-cap-1",
+      "kind": "text",
+      "reviewGroup": "cover-caption",
+      "pixelBox": {
+        "x": 152,
+        "y": 3208,
+        "w": 190,
+        "h": 29
+      },
+      "note": "Caption under cover 01: Clarent — No pasa nada hombre.",
+      "parentId": "cover-card-1"
+    },
+    {
+      "id": "cover-cap-2",
+      "kind": "text",
+      "reviewGroup": "cover-caption",
+      "pixelBox": {
+        "x": 388,
+        "y": 3208,
+        "w": 190,
+        "h": 29
+      },
+      "note": "Caption under cover 02: Feid — El Green Print: La Saga.",
+      "parentId": "cover-card-2"
+    },
+    {
+      "id": "cover-cap-3",
+      "kind": "text",
+      "reviewGroup": "cover-caption",
+      "pixelBox": {
+        "x": 625,
+        "y": 3208,
+        "w": 190,
+        "h": 29
+      },
+      "note": "Caption under cover 03: STILLZ — Director de videoclips.",
+      "parentId": "cover-card-3"
+    },
+    {
+      "id": "cover-cap-4",
+      "kind": "text",
+      "reviewGroup": "cover-caption",
+      "pixelBox": {
+        "x": 861,
+        "y": 3208,
+        "w": 190,
+        "h": 29
+      },
+      "note": "Caption under cover 04: BASSYY — El productor ahora artista.",
+      "parentId": "cover-card-4"
+    },
+    {
+      "id": "cover-cap-5",
+      "kind": "text",
+      "reviewGroup": "cover-caption",
+      "pixelBox": {
+        "x": 1098,
+        "y": 3208,
+        "w": 190,
+        "h": 15
+      },
+      "note": "Caption under cover 05: Mora — Nuevos vinilos.",
+      "parentId": "cover-card-5"
+    },
+    {
+      "id": "eds-cta",
+      "kind": "control",
+      "pixelBox": {
+        "x": 562,
+        "y": 3291,
+        "w": 317,
+        "h": 52
+      },
+      "note": "Centered dark pill button VER TODAS LAS EDICIONES."
+    },
+    {
+      "id": "prod-rule",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 0,
+        "y": 3437,
+        "w": 1440,
+        "h": 6
+      },
+      "note": "Six-pixel burgundy top rule separating the Ediciones cream ground from the Produccion band."
+    },
+    {
+      "id": "prod-title",
+      "kind": "text",
+      "pixelBox": {
+        "x": 140,
+        "y": 3529,
+        "w": 591,
+        "h": 78
+      },
+      "note": "Burgundy condensed headline PRODUCCIÓN on cream ground."
+    },
+    {
+      "id": "prod-lead",
+      "kind": "text",
+      "pixelBox": {
+        "x": 140,
+        "y": 3625,
+        "w": 591,
+        "h": 93
+      },
+      "note": "Lead paragraph: contenido audiovisual para artistas, sellos, promotoras y marcas."
+    },
+    {
+      "id": "prod-quote",
+      "kind": "text",
+      "pixelBox": {
+        "x": 140,
+        "y": 3742,
+        "w": 591,
+        "h": 97
+      },
+      "note": "Pull quote with 6px burgundy left rule: Si eres una empresa... hablemos."
+    },
+    {
+      "id": "authority-card",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": {
+        "x": 787,
+        "y": 3529,
+        "w": 513,
+        "h": 310
+      },
+      "note": "Outfitted contact card: off-white ground, 2.5px dark border, faint ON REPEAT overprint top right."
+    },
+    {
+      "id": "auth-lbl",
+      "kind": "text",
+      "parentId": "authority-card",
+      "pixelBox": {
+        "x": 823,
+        "y": 3563,
+        "w": 441,
+        "h": 15
+      },
+      "note": "Mono label AUTORIDAD EMISORA at card top."
+    },
+    {
+      "id": "auth-mail",
+      "kind": "text",
+      "parentId": "authority-card",
+      "pixelBox": {
+        "x": 823,
+        "y": 3588,
+        "w": 441,
+        "h": 27
+      },
+      "note": "Heavy mono email onrepeattco@gmail.com."
+    },
+    {
+      "id": "auth-cta",
+      "kind": "control",
+      "parentId": "authority-card",
+      "pixelBox": {
+        "x": 823,
+        "y": 3637,
+        "w": 201,
+        "h": 54
+      },
+      "note": "Burgundy pill button CONTÁCTANOS with dark border."
+    },
+    {
+      "id": "prior-band",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": {
+        "x": 0,
+        "y": 3931,
+        "w": 1440,
+        "h": 304
+      },
+      "note": "Near-black section band holding the prior-entries artist bill."
+    },
+    {
+      "id": "prior-lbl",
+      "kind": "text",
+      "parentId": "prior-band",
+      "pixelBox": {
+        "x": 0,
+        "y": 3985,
+        "w": 1440,
+        "h": 15
+      },
+      "note": "Centered gold mono label ENTRADAS PREVIAS · LA ESCENA QUE CUBRIMOS."
+    },
+    {
+      "id": "prior-names",
+      "kind": "text",
+      "parentId": "prior-band",
+      "pixelBox": {
+        "x": 0,
+        "y": 4020,
+        "w": 1440,
+        "h": 157
+      },
+      "note": "Three centered lines of cream condensed artist names separated by gold dots."
+    },
+    {
+      "id": "footer",
+      "kind": "chrome",
+      "pixelBox": {
+        "x": 0,
+        "y": 4235,
+        "w": 1440,
+        "h": 815
+      },
+      "note": "Existing Next.js footer rendered by code: giant wordmark, tagline, link columns, social icons and legal row; ships unchanged.",
+      "container": true,
+      "codeDrawn": true
+    }
+  ],
+  "allowUncovered": true
+}

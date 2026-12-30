@@ -1,156 +1,239 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import { Navigation } from '@/components/navigation'
-import { Footer } from '@/components/footer'
-import { ContactForm } from '@/components/contact-form'
-import { supabase } from '@/lib/supabase'
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { Button } from "glisse";
+import BrandNav from "@/components/brand/BrandNav";
+import BrandFooter from "@/components/brand/BrandFooter";
+import { SkipLink } from "@/components/brand/SkipLink";
+import { Reveal } from "@/components/brand/Reveal";
+import { supabase } from "@/lib/supabase";
+import { TIKTOK_HIGHLIGHT_MAP } from "@/lib/tiktok-highlights";
+import { ContactForm } from "@/components/contact-form";
 
 interface TikTokVideo {
-  id: string
-  tiktok_url: string
-  video_id: string
-  position: number
-  is_visible: boolean
+  id: string;
+  tiktok_url: string;
+  video_id: string;
+  position: number;
+  is_visible: boolean;
 }
 
-function VideoCard({ videoUrl, index }: { videoUrl: string; index: number }) {
-  const [thumbnail, setThumbnail] = useState<string>('')
-
-  useEffect(() => {
-
-fetch(`/api/tiktok-oembed?url=${encodeURIComponent(videoUrl)}`)
-      .then(res => res.json())
-      .then(data => {
-        if (data.thumbnail_url) {
-          setThumbnail(data.thumbnail_url)
-        }
-      })
-      .catch(err => console.error('Error fetching TikTok thumbnail:', err))
-  }, [videoUrl])
-
-  const handleClick = () => {
-    window.open(videoUrl, '_blank')
-  }
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05, duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className="group relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10 transition-all duration-500 hover:ring-white/30 cursor-pointer"
-      onClick={handleClick}
-    >
-      {thumbnail && (
-          <img 
-            src={thumbnail} 
-            alt="TikTok Video" 
-            className="h-full w-full object-cover transition-opacity duration-200"
-          />
-        )}
-        {!thumbnail && (
-          <div className="h-full w-full animate-pulse bg-white/5" />
-        )}
-      
-      <div className="absolute inset-0 bg-black/40 transition-opacity duration-300 group-hover:bg-black/20" />
-      
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="rounded-full bg-white/10 p-4 backdrop-blur-md transition-colors duration-200 group-hover:bg-white group-hover:text-black">
-          <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            viewBox="0 0 24 24" 
-            fill="currentColor" 
-            className="h-8 w-8"
-          >
-            <path fillRule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clipRule="evenodd" />
-          </svg>
-        </div>
-      </div>
-    </motion.div>
-  )
-}
+const TIKTOK_PROFILE = "https://www.tiktok.com/@onrepeat.col";
 
 export default function VideosPage() {
-  const [mounted, setMounted] = useState(false)
-  const [isContactOpen, setIsContactOpen] = useState(false)
-  const [videos, setVideos] = useState<TikTokVideo[]>([])
+  const [videos, setVideos] = useState<TikTokVideo[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isContactOpen, setIsContactOpen] = useState(false);
 
   useEffect(() => {
-    setMounted(true)
-    fetchVideos()
-  }, [])
+    let active = true;
 
-  const fetchVideos = async () => {
-    const { data, error } = await supabase
-    .from('tiktok_videos')
-    .select('*')
-    .eq('is_visible', true)
-    .order('created_at', { ascending: true })
+    const fetchVideos = async () => {
+      const { data, error } = await supabase
+        .from("tiktok_videos")
+        .select("*")
+        .eq("is_visible", true)
+        .order("created_at", { ascending: true });
 
-    if (error) {
-      console.error('Error fetching videos:', error)
-      return
-    }
+      if (!active) return;
+      if (error) console.error("Error fetching videos:", error);
 
-    if (data) setVideos(data)
-  }
+      if (data) {
+        const seen = new Set<string>();
+        const unique = (data as TikTokVideo[]).filter((video) => {
+          if (seen.has(video.video_id)) return false;
+          seen.add(video.video_id);
+          return true;
+        });
+        setVideos(unique);
+      }
 
-  if (!mounted) {
-    return (
-      <div className="min-h-screen bg-black">
-        <Navigation />
-      </div>
-    )
-  }
+      setIsLoading(false);
+    };
+
+    fetchVideos();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <Navigation onContactClick={() => setIsContactOpen(true)} />
-      
-      <div className="mx-auto max-w-[1400px] px-6 pt-32 pb-20">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mb-24 text-center"
-        >
-          <h1 className="mb-6 font-bebas text-8xl tracking-tighter md:text-9xl">
-            VIDEOS
-          </h1>
-          <div className="flex items-center justify-center gap-4">
-            <span className="h-px w-12 bg-white/20"></span>
-            <p className="font-archivo text-xs uppercase tracking-[0.5em] text-white/40">
-              FEED
-            </p>
-            <span className="h-px w-12 bg-white/20"></span>
+    <div className="onrepeat pp-page min-h-screen bg-[#e8dcc0] text-[#2b2018]">
+      <SkipLink />
+      <BrandNav />
+
+      <main id="main">
+        {/* 1 · CHAPTER HEAD — registro de video */}
+        <section className="pp-paper pp-sec">
+          <div className="pp-wrap">
+            <div className="pp-doc pp-mono">
+              <span>Registro de video</span>
+              <strong>OR · VID · 095</strong>
+            </div>
+            <Reveal press>
+              <h1 className="pp-title">Videos</h1>
+              <p className="pp-dek">
+                Cobertura propia de conciertos, reviews y momentos de la escena. Piezas producidas
+                por On Repeat, no reposts.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                <Button
+                  variant="filled"
+                  tint="#5a1a2b"
+                  className="pp-glisse"
+                  icon={<ArrowUpRight aria-hidden="true" />}
+                  onClick={() => window.open(TIKTOK_PROFILE, "_blank", "noopener,noreferrer")}
+                >
+                  Abrir TikTok
+                </Button>
+                <span className="pp-meta">95 videos · 1.4M views · 14.3% engagement · 180 días</span>
+              </div>
+            </Reveal>
           </div>
-        </motion.div>
+        </section>
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-          {videos.map((video, index) => (
-            <VideoCard key={video.id} videoUrl={video.tiktok_url} index={index} />
-          ))}
-        </div>
+        {/* 2 · COBERTURA — wine band with the film + proof card */}
+        <section className="pp-wine pp-sec">
+          <div className="pp-wrap">
+            <div className="grid gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <div className="pp-frame" style={{ borderColor: "rgba(232,220,192,0.5)", background: "#2b2018" }}>
+                  <video
+                    className="aspect-video w-full"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster="/videos/concert-fans-poster.jpg"
+                  >
+                    <source src="/videos/concert-fans.MP4" type="video/mp4" />
+                    Tu navegador no soporta video HTML5.
+                  </video>
+                </div>
+                <p className="pp-mono mt-3 text-[12px] tracking-[0.14em] uppercase" style={{ color: "rgba(232,220,192,0.6)" }}>
+                  Concert fans · Bogotá · Producción On Repeat
+                </p>
+              </div>
 
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="mt-24 text-center"
-        >
-          <button className="group relative overflow-hidden rounded-full border border-white/20 px-12 py-4 font-archivo text-xs uppercase tracking-widest transition-all hover:border-white/40">
-            <span className="relative z-10">LOAD MORE</span>
-            <div className="absolute inset-0 -translate-x-full bg-white transition-transform duration-300 group-hover:translate-x-0" />
-            <span className="absolute inset-0 z-20 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-hover:text-black">
-              LOAD MORE
-            </span>
-          </button>
-        </motion.div>
-      </div>
-      
-      <Footer onContactClick={() => setIsContactOpen(true)} />
+              <div className="lg:col-span-4 lg:self-center">
+                <Reveal press className="pp-card-flat p-7">
+                  <span className="pp-stamp" style={{ color: "#5a1a2b" }}>
+                    Cobertura propia
+                  </span>
+                  <h2
+                    className="pp-title pp-title-sm mt-5"
+                    style={{ fontSize: "clamp(1.9rem, 3vw, 2.6rem)" }}
+                  >
+                    No reposts.
+                    <br />
+                    Presencia real.
+                  </h2>
+                  <p className="mt-4 text-[0.9rem] leading-[1.65]" style={{ color: "#5b4a33" }}>
+                    Grabamos en la escena, no desde el escritorio. Cada pieza nace de estar en el
+                    concierto, con acceso y criterio editorial.
+                  </p>
+                  <Button
+                    variant="filled"
+                    tint="#5a1a2b"
+                    className="pp-glisse mt-6"
+                    icon={<ArrowUpRight aria-hidden="true" />}
+                    onClick={() => window.open(TIKTOK_PROFILE, "_blank", "noopener,noreferrer")}
+                  >
+                    Abrir TikTok
+                  </Button>
+                </Reveal>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3 · ARCHIVO — the register */}
+        <section id="archivo" className="pp-paper pp-sec">
+          <div className="pp-wrap">
+            <div className="pp-doc pp-mono">
+              <span>Archivo · Todos los videos</span>
+              <strong>{isLoading ? "Cargando…" : `${videos.length} piezas · @onrepeat.col`}</strong>
+            </div>
+            <Reveal press>
+              <h2 className="pp-title pp-title-sm">Archivo</h2>
+            </Reveal>
+
+            {isLoading ? (
+              <div className="pp-rows mt-8" aria-busy="true">
+                {[...Array(8)].map((_, index) => (
+                  <div key={index} className="pp-row" style={{ borderBottom: "1px solid rgba(43,32,24,0.28)" }}>
+                    <span className="pp-row-no">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="h-4 w-2/3 rounded-sm" style={{ background: "rgba(43,32,24,0.12)" }} />
+                    <span />
+                  </div>
+                ))}
+              </div>
+            ) : videos.length === 0 ? (
+              <p className="mt-8 text-[0.9rem]" style={{ color: "#5b4a33" }}>
+                No hay videos disponibles aún.
+              </p>
+            ) : (
+              <div className="pp-rows mt-8">
+                {videos.map((video, index) => {
+                  const description = TIKTOK_HIGHLIGHT_MAP.get(video.video_id);
+
+                  return (
+                    <Reveal key={video.id} delay={Math.min(index, 6) * 40}>
+                      <a
+                        href={video.tiktok_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pp-row group"
+                      >
+                        <span className="pp-row-no">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="pp-row-t transition-colors group-hover:text-[#5a1a2b]">
+                          {description || "Video en vivo"}
+                        </span>
+                        <span className="pp-seal flex items-center gap-1.5">
+                          {description ? "Curada" : "TikTok"}
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </span>
+                      </a>
+                    </Reveal>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <Button
+                variant="filled"
+                tint="#2b2018"
+                className="pp-glisse"
+                icon={<ArrowUpRight aria-hidden="true" />}
+                onClick={() => window.open(TIKTOK_PROFILE, "_blank", "noopener,noreferrer")}
+              >
+                Ver todo en TikTok
+              </Button>
+              <Button
+                variant="filled"
+                tint="#e8dcc0"
+                style={{ color: "#5a1a2b" }}
+                className="pp-glisse"
+                onClick={() => setIsContactOpen(true)}
+              >
+                Hablemos
+              </Button>
+              <Link href="/pricing" className="pp-link" style={{ alignSelf: "center" }}>
+                Ver producción <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+
+            <div className="pp-mrz mt-12 pp-mono" style={{ color: "#2b2018" }}>
+              {`OR<BOGOTA<<ON<REPEAT${"<".repeat(16)}95VIDEOS180DIAS14M7K<<`}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <BrandFooter />
       <ContactForm isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
     </div>
-  )
+  );
 }

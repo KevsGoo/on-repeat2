@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "stage": "hero",
+  "id": "hero",
+  "title": "First viewport",
+  "comp": {
+    "path": ".impeccable/mocks/decision/challenger-passport.webp",
+    "width": 1440,
+    "height": 5050
+  },
+  "components": [
+    {
+      "id": "first-viewport",
+      "name": "First viewport",
+      "medium": "HTML / CSS",
+      "note": "Assembled first viewport",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "preview": {
+        "kind": "image",
+        "path": ".impeccable/review/desktop.png"
+      },
+      "dependencies": [
+        "public/fonts/archivo.woff2",
+        "public/fonts/nunito.woff2",
+        "assets/plates/spread-paper.png",
+        "assets/plates/holder-photo.png",
+        "assets/plates/cover-plate-1.png",
+        "assets/plates/cover-plate-2.png",
+        "assets/plates/cover-plate-3.png",
+        "assets/plates/cover-plate-4.png",
+        "assets/plates/cover-plate-5.png",
+        "public/on-repeat-logo.png",
+        "public/videos/concert-fans-poster.jpg",
+        "src/app/favicon.ico"
+      ]
+    }
+  ]
+}

@@ -1,29 +1,26 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll } from "framer-motion";
+import { usePathname } from "next/navigation";
 
+/**
+ * Reading progress, driven by a motion value instead of React state.
+ * No per-scroll re-render, no spring, no layout work.
+ */
 export default function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const pathname = usePathname();
+  const { scrollYProgress } = useScroll();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const currentProgress = (window.scrollY / totalHeight) * 100;
-      setProgress(currentProgress);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 z-[9999] h-[2px] bg-white origin-left"
-      style={{ scaleX: progress / 100 }}
-      initial={{ scaleX: 0 }}
-      animate={{ scaleX: progress / 100 }}
-      transition={{ duration: 0.15, ease: "easeOut" }}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[9999] h-[2px] origin-left"
+      style={{
+        scaleX: scrollYProgress,
+        backgroundColor: "var(--or-rust, #813413)",
+      }}
     />
   );
 }

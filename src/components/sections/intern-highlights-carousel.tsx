@@ -1,103 +1,110 @@
-"use client"
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import Link from "next/link";
+import { Play } from "lucide-react";
+import { TIKTOK_HIGHLIGHTS } from "@/lib/tiktok-highlights";
 
-const highlightVideos = [
-  { id: "7656889494745943303", description: "Se cumplieron 3 años del lanzamiento de DATA de Tainy" },
-  { id: "7636989123223473415", description: "Álvarito Diaz llegando al Listening Party de Omakase en Bogotá" },
-  { id: "7599722224655912199", description: "Canción exclusiva de Bad Bunny en su último show en Medellín — DTMF World Tour" },
-  { id: "7599768470141685010", description: "Bad Bunny cantando 'No Me Conoce' en su concierto en Medellín" },
-  { id: "7613189102548094226", description: "Jowell & Randy en Bogotá con un show en 3D que lo tuvo todo" },
-  { id: "7586421545917041938", description: "Mora cierra su tour 'Lo Mismo De La Otra Vez' en el Choliseo de Puerto Rico" },
-  { id: "7570137429621869842", description: "Ousi y su gran Primera Musa Tour — una noche para no olvidar" },
-  { id: "7567056838924061970", description: "Rauw Alejandro en concierto — Cosa Nuestra Tour en Bogotá" },
-  { id: "7560088058868043020", description: "Eladio Carrión en Bogotá — DONKBRN World Tour, una de las mejores experiencias" },
-];
+const FEATURED_INDEX = 2;
 
-function TikTokThumb({ id, description, index }: { id: string; description: string; index: number }) {
-  const [thumb, setThumb] = useState('');
+function PostCard({
+  id,
+  description,
+}: {
+  id: string;
+  description: string;
+}) {
   const videoUrl = `https://www.tiktok.com/@onrepeat.col/video/${id}`;
 
-  useEffect(() => {
-    fetch(`/api/tiktok-oembed?url=${encodeURIComponent(videoUrl)}`)
-      .then(r => r.json())
-      .then(d => { if (d.thumbnail_url) setThumb(d.thumbnail_url); })
-      .catch(() => {});
-  }, [id, videoUrl]);
-
   return (
-    <motion.a
+    <a
       href={videoUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex-shrink-0 w-[60vw] md:w-[38vw] lg:w-[28vw] xl:w-[22vw] snap-center group cursor-pointer"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ delay: Math.min(index, 4) * 0.08, duration: 0.6, ease: "easeOut" }}
+      className="rb-spring group w-[216px] shrink-0 snap-start rounded-[32px] bg-white p-5 hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[var(--rb-pink)] rb-frame"
     >
-      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[24px] transition-colors duration-200 ease-out">
-        {thumb ? (
-          <img
-            src={thumb}
-            alt={description}
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        ) : (
-          <div className="absolute inset-0 w-full h-full animate-pulse bg-white/5" />
-        )}
-        <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors duration-200" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="bg-white/90 rounded-full p-5 transition-colors duration-200 group-hover:bg-white">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black" className="w-8 h-8 translate-x-0.5">
-              <path fillRule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clipRule="evenodd" />
-            </svg>
-          </div>
-        </div>
-      </div>
-      <p className="mt-4 text-[#A7A7A7] text-sm font-medium tracking-tight leading-snug">
+      <span className="block text-[12px] font-bold uppercase leading-[1.2] tracking-wide text-[var(--rb-stone)]">
+        TikTok
+      </span>
+      <span className="my-6 flex justify-center">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--rb-tangerine)] text-white transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
+          <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" aria-hidden="true" />
+        </span>
+      </span>
+      <span className="line-clamp-3 block text-[16px] font-bold leading-[1.2] text-[var(--rb-ink)]">
         {description}
-      </p>
-    </motion.a>
+      </span>
+      <span className="mt-3 block text-[16px] font-semibold leading-[1.2] text-[var(--rb-pink)]">
+        Ver en TikTok ↗
+      </span>
+    </a>
   );
 }
 
-const MusicHighlightsCarousel = () => {
+export default function MusicHighlightsCarousel() {
+  const featured = TIKTOK_HIGHLIGHTS[FEATURED_INDEX];
+  const rail = TIKTOK_HIGHLIGHTS.filter((_, index) => index !== FEATURED_INDEX);
+  const featuredUrl = `https://www.tiktok.com/@onrepeat.col/video/${featured.id}`;
+
   return (
-    <motion.section
-      className="bg-black py-[120px] md:py-[160px] overflow-hidden"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-    >
-      <div className="container mx-auto px-6">
-        <motion.div
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <h2 className="text-white text-[48px] md:text-[64px] font-black tracking-tighter uppercase mb-4">
-            DESTACADOS RECIENTES
+    <section id="highlights" className="rb-sans rb-prism overflow-hidden py-20 text-[var(--rb-ink)] md:py-24">
+      <div className="mx-auto max-w-[1200px] px-5">
+        <div>
+          <h2 className="text-balance text-[42px] font-black leading-[1.1] tracking-[-0.028em] md:text-[56px]">
+            En vivo
           </h2>
-          <p className="text-[#A7A7A7] text-lg uppercase tracking-widest">Lo que vivimos, lo que sentimos</p>
-        </motion.div>
-        <div className="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory">
-          {highlightVideos.map((v, idx) => (
-            <TikTokThumb key={v.id} id={v.id} description={v.description} index={idx} />
-          ))}
+          <p className="mt-4 max-w-[560px] text-[20px] font-medium leading-[1.25] text-[#454754]">
+            Cobertura propia de conciertos y de los momentos que la escena recuerda.
+          </p>
+          <Link href="/videos" className="rb-btn rb-btn-white rb-frame mt-7">
+            Ver todos los videos
+          </Link>
+        </div>
+
+        <div className="mt-12">
+          <a
+            href={featuredUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rb-spring rb-frame group grid overflow-hidden rounded-[32px] bg-white hover:-translate-y-1 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[var(--rb-pink)] md:grid-cols-12"
+          >
+            <span className="flex flex-col items-start justify-between gap-8 bg-[var(--rb-cloud)] p-8 md:col-span-4 md:p-10">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[12px] font-extrabold uppercase leading-[1.2] tracking-wide text-[var(--rb-ink)]">
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--rb-pink)]" aria-hidden="true" />
+                En vivo
+              </span>
+              <span>
+                <span className="block text-[32px] font-black leading-[1.1] tracking-[-0.018em]">TikTok</span>
+                <span className="mt-1 block text-[16px] font-semibold leading-[1.2] text-[var(--rb-stone)]">
+                  @onrepeat.col
+                </span>
+              </span>
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[var(--rb-tangerine)] text-white transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
+                <Play className="h-8 w-8 translate-x-0.5" fill="currentColor" aria-hidden="true" />
+              </span>
+            </span>
+
+            <span className="flex flex-col justify-between gap-8 p-8 md:col-span-8 md:p-10">
+              <span>
+                <span className="block max-w-[640px] text-[24px] font-semibold leading-[1.2] tracking-[-0.031px] text-[var(--rb-ink)] md:text-[28px]">
+                  “{featured.description}”
+                </span>
+              </span>
+              <span className="flex flex-wrap items-center justify-between gap-4">
+                <span className="text-[16px] font-medium leading-[1.2] text-[var(--rb-stone)]">
+                  Cobertura On Repeat
+                </span>
+                <span className="rb-btn rb-btn-pink">Ver publicación</span>
+              </span>
+            </span>
+          </a>
         </div>
       </div>
 
-      <style jsx global>{`
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      `}</style>
-    </motion.section>
+      <div className="or-no-scrollbar mx-auto mt-8 flex max-w-[1200px] snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-3 pt-2">
+        {rail.map((video) => (
+          <PostCard key={video.id} id={video.id} description={video.description} />
+        ))}
+      </div>
+    </section>
   );
-};
-
-export default MusicHighlightsCarousel;
+}

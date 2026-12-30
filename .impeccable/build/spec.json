@@ -1,0 +1,3553 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-12-26T03:56:32.582Z",
+  "comp": ".impeccable/mocks/decision/challenger-passport.webp",
+  "warnings": [
+    "region hero: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)",
+    "region hero: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region spread-book: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region data-fields: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)",
+    "region holder-photo: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region records-band: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region cover-card-1: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region cover-card-2: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region cover-card-3: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region cover-card-4: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region cover-card-5: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region cover-plate-1: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region cover-plate-2: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region cover-plate-3: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region cover-plate-4: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region cover-plate-5: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region authority-card: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region prior-band: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region footer: \"codeDrawn\": true set in the regions file (the painted-material refusal is overridden: code draws this region)",
+    "region footer: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)"
+  ],
+  "uncoveredInkCells": [
+    "B3",
+    "D3",
+    "F3",
+    "B6",
+    "C6",
+    "D6",
+    "E6",
+    "F6",
+    "G6",
+    "H6",
+    "I6"
+  ],
+  "compSize": {
+    "width": 1440,
+    "height": 5050
+  },
+  "aspect": 0.2851,
+  "orientation": "portrait",
+  "palette": [
+    {
+      "hex": "#e7d8c1",
+      "coverage": 0.4116
+    },
+    {
+      "hex": "#581828",
+      "coverage": 0.201
+    },
+    {
+      "hex": "#f8f8f8",
+      "coverage": 0.192
+    },
+    {
+      "hex": "#0b0a0d",
+      "coverage": 0.1071
+    },
+    {
+      "hex": "#242818",
+      "coverage": 0.0883
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.0089,
+      "strength": 1
+    },
+    {
+      "y": 0.0735,
+      "strength": 0.8415
+    },
+    {
+      "y": 0.1158,
+      "strength": 0.7018
+    },
+    {
+      "y": 0.1581,
+      "strength": 0.4384
+    },
+    {
+      "y": 0.1782,
+      "strength": 1
+    },
+    {
+      "y": 0.2116,
+      "strength": 0.2831
+    },
+    {
+      "y": 0.2316,
+      "strength": 0.2461
+    },
+    {
+      "y": 0.2739,
+      "strength": 0.2783
+    },
+    {
+      "y": 0.3073,
+      "strength": 1
+    },
+    {
+      "y": 0.3541,
+      "strength": 1
+    },
+    {
+      "y": 0.3964,
+      "strength": 0.8642
+    },
+    {
+      "y": 0.4254,
+      "strength": 0.3814
+    },
+    {
+      "y": 0.4454,
+      "strength": 0.3453
+    },
+    {
+      "y": 0.4766,
+      "strength": 0.2573
+    },
+    {
+      "y": 0.5323,
+      "strength": 1
+    },
+    {
+      "y": 0.5523,
+      "strength": 0.8722
+    },
+    {
+      "y": 0.5835,
+      "strength": 0.7948
+    },
+    {
+      "y": 0.6325,
+      "strength": 1
+    },
+    {
+      "y": 0.6793,
+      "strength": 0.8391
+    },
+    {
+      "y": 0.7016,
+      "strength": 0.5426
+    },
+    {
+      "y": 0.7461,
+      "strength": 0.3606
+    },
+    {
+      "y": 0.7773,
+      "strength": 1
+    },
+    {
+      "y": 0.8085,
+      "strength": 1
+    },
+    {
+      "y": 0.8374,
+      "strength": 1
+    },
+    {
+      "y": 0.8641,
+      "strength": 0.5862
+    },
+    {
+      "y": 0.9154,
+      "strength": 1
+    },
+    {
+      "y": 0.9911,
+      "strength": 0.3868
+    }
+  ],
+  "regions": [
+    {
+      "id": "hero",
+      "kind": "chrome",
+      "note": "Existing Next.js hero section rendered by code from the site own assets: On Repeat wordmark, background video element, tagline, Ver videos pill and artist marquee; ships unchanged.",
+      "grid": null,
+      "codeDrawn": true,
+      "container": true,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.1782
+      },
+      "px": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "aspect": 1.6,
+      "palette": [
+        {
+          "hex": "#180f2d",
+          "coverage": 0.3247
+        },
+        {
+          "hex": "#0d0b10",
+          "coverage": 0.2923
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.2687
+        },
+        {
+          "hex": "#0d2717",
+          "coverage": 0.0704
+        },
+        {
+          "hex": "#383a47",
+          "coverage": 0.044
+        }
+      ],
+      "detail": {
+        "energy": 36.4065
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "flags": [
+        {
+          "id": "painted-pixels",
+          "message": "Looks painted: 51 colours beyond its two main tones and soft shading across 50% of it. Drawn in code, this becomes a flat copy."
+        }
+      ]
+    },
+    {
+      "id": "spread-paper",
+      "kind": "texture",
+      "note": "Clean sample cell of cream security paper with rose guilloche arcs and fine horizontal ruling, no ink on it.",
+      "grid": null,
+      "box": {
+        "x": 0.0174,
+        "y": 0.3248,
+        "w": 0.059,
+        "h": 0.0168
+      },
+      "px": {
+        "x": 25,
+        "y": 1640,
+        "w": 85,
+        "h": 85
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#e6d7bc",
+          "coverage": 1
+        }
+      ],
+      "detail": {
+        "energy": 2.8294
+      },
+      "medium": "raster",
+      "plate": "assets/plates/spread-paper.png",
+      "text": null
+    },
+    {
+      "id": "spread-book",
+      "kind": "chrome",
+      "note": "Open passport spread: two cream pages side by side with center gutter shadow, rounded outer corners, drop shadow.",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.0972,
+        "y": 0.1964,
+        "w": 0.8056,
+        "h": 0.1109
+      },
+      "px": {
+        "x": 140,
+        "y": 992,
+        "w": 1160,
+        "h": 560
+      },
+      "aspect": 2.0714,
+      "palette": [
+        {
+          "hex": "#e5d6bf",
+          "coverage": 0.8964
+        },
+        {
+          "hex": "#581828",
+          "coverage": 0.0329
+        },
+        {
+          "hex": "#291819",
+          "coverage": 0.0312
+        },
+        {
+          "hex": "#2b2817",
+          "coverage": 0.0283
+        },
+        {
+          "hex": "#b6a78f",
+          "coverage": 0.0113
+        }
+      ],
+      "detail": {
+        "energy": 26.2656
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "doc-head",
+      "kind": "text",
+      "note": "Mono header row: Registro de cobertura left, OR · BOG · 001 right, above a 2.5px rule.",
+      "grid": null,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.1292,
+        "y": 0.2051,
+        "w": 0.3375,
+        "h": 0.0057
+      },
+      "px": {
+        "x": 186,
+        "y": 1036,
+        "w": 486,
+        "h": 29
+      },
+      "aspect": 16.7586,
+      "palette": [
+        {
+          "hex": "#e5d6bd",
+          "coverage": 0.8629
+        },
+        {
+          "hex": "#29290f",
+          "coverage": 0.0576
+        },
+        {
+          "hex": "#31200f",
+          "coverage": 0.0551
+        },
+        {
+          "hex": "#9d8e7a",
+          "coverage": 0.0163
+        },
+        {
+          "hex": "#5d2a2c",
+          "coverage": 0.0081
+        }
+      ],
+      "detail": {
+        "energy": 47.256
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 1,
+          "capHeightPx": 2,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 243,
+          "advTall": 243,
+          "advX": null,
+          "gap": 0,
+          "xRatio": null,
+          "stemW": null,
+          "contrast": null,
+          "serif": null,
+          "densTall": 0.9656,
+          "densX": null,
+          "weight": 0.9656
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "holder-name",
+      "kind": "text",
+      "note": "Oversized black condensed ON REPEAT with TITULAR label above it.",
+      "grid": null,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.1292,
+        "y": 0.2202,
+        "w": 0.3375,
+        "h": 0.0125
+      },
+      "px": {
+        "x": 186,
+        "y": 1112,
+        "w": 486,
+        "h": 63
+      },
+      "aspect": 7.7143,
+      "palette": [
+        {
+          "hex": "#e6d7bd",
+          "coverage": 0.6132
+        },
+        {
+          "hex": "#292818",
+          "coverage": 0.2765
+        },
+        {
+          "hex": "#281817",
+          "coverage": 0.0637
+        },
+        {
+          "hex": "#ab9e8d",
+          "coverage": 0.04
+        },
+        {
+          "hex": "#8d886d",
+          "coverage": 0.0065
+        }
+      ],
+      "detail": {
+        "energy": 50.3007
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 8,
+          "capHeightPx": 45.4,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.9362,
+          "advTall": 0.9362,
+          "advX": null,
+          "gap": 0.1762,
+          "xRatio": null,
+          "stemW": 0.3215,
+          "contrast": 1.3424,
+          "serif": null,
+          "densTall": 0.786,
+          "densX": null,
+          "weight": 0.786
+        },
+        "widthClass": "wide",
+        "weightClass": "black",
+        "chosen": {
+          "family": "Archivo Black",
+          "weight": 400,
+          "fontSizePx": 65,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 8,
+            "capHeightPx": 45.3,
+            "inkIsDark": true,
+            "allCaps": true,
+            "advance": 0.9275,
+            "advTall": 0.9275,
+            "advX": null,
+            "gap": 0.1546,
+            "xRatio": null,
+            "stemW": 0.3313,
+            "contrast": 1.3295,
+            "serif": null,
+            "densTall": 0.7976,
+            "densX": null,
+            "weight": 0.7976
+          },
+          "stamp": "d3d4d12e6652"
+        }
+      }
+    },
+    {
+      "id": "data-fields",
+      "kind": "text",
+      "note": "Code-drawn two-column definition table left of the photo region: mono labels VISTAS ACUMULADAS, ENGAGEMENT, VIDEOS SELLADOS, PROMEDIO POR VIDEO, PERIODO, PROCEDENCIA over heavy values 1.4M, 14.3%, 95, 14,700, 180 días, Bogotá CO.",
+      "grid": null,
+      "codeDrawn": true,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.1292,
+        "y": 0.2378,
+        "w": 0.2083,
+        "h": 0.039
+      },
+      "px": {
+        "x": 186,
+        "y": 1201,
+        "w": 300,
+        "h": 197
+      },
+      "aspect": 1.5228,
+      "palette": [
+        {
+          "hex": "#e6d7bd",
+          "coverage": 0.8865
+        },
+        {
+          "hex": "#2e2918",
+          "coverage": 0.0514
+        },
+        {
+          "hex": "#8b7f68",
+          "coverage": 0.0272
+        },
+        {
+          "hex": "#281815",
+          "coverage": 0.0229
+        },
+        {
+          "hex": "#b4a98c",
+          "coverage": 0.0119
+        }
+      ],
+      "detail": {
+        "energy": 31.6338
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 39.7,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.4287,
+          "advTall": 0.4287,
+          "advX": null,
+          "gap": 0.0757,
+          "xRatio": 0.8456,
+          "stemW": 0.1526,
+          "contrast": 1.3974,
+          "serif": null,
+          "densTall": 0.3289,
+          "densX": null,
+          "weight": 0.3289
+        },
+        "widthClass": "compressed",
+        "weightClass": "light"
+      }
+    },
+    {
+      "id": "holder-photo",
+      "kind": "plate",
+      "note": "Passport photo window holding a real concert photo of a performer on a lit stage, with FAN ACCESS · COBERTURA PROPIA caption bar; window clips the photo by design.",
+      "grid": null,
+      "bleed": true,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.3625,
+        "y": 0.2495,
+        "w": 0.1042,
+        "h": 0.0388
+      },
+      "px": {
+        "x": 522,
+        "y": 1260,
+        "w": 150,
+        "h": 196
+      },
+      "aspect": 0.7653,
+      "palette": [
+        {
+          "hex": "#28181a",
+          "coverage": 0.6964
+        },
+        {
+          "hex": "#2e2715",
+          "coverage": 0.1029
+        },
+        {
+          "hex": "#4a2020",
+          "coverage": 0.0844
+        },
+        {
+          "hex": "#756454",
+          "coverage": 0.0779
+        },
+        {
+          "hex": "#95906f",
+          "coverage": 0.0384
+        }
+      ],
+      "detail": {
+        "energy": 14.3497
+      },
+      "medium": "raster",
+      "plate": "assets/plates/holder-photo.png",
+      "text": null
+    },
+    {
+      "id": "mrz",
+      "kind": "text",
+      "note": "Machine-readable zone line OR<BOGOTA<<ON<REPEAT<<<... in mono above a rule at page bottom.",
+      "grid": null,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.1292,
+        "y": 0.2915,
+        "w": 0.3375,
+        "h": 0.0107
+      },
+      "px": {
+        "x": 186,
+        "y": 1472,
+        "w": 486,
+        "h": 54
+      },
+      "aspect": 9,
+      "palette": [
+        {
+          "hex": "#e5d7bd",
+          "coverage": 0.8779
+        },
+        {
+          "hex": "#2f2a17",
+          "coverage": 0.0764
+        },
+        {
+          "hex": "#675c43",
+          "coverage": 0.0237
+        },
+        {
+          "hex": "#92836e",
+          "coverage": 0.0141
+        },
+        {
+          "hex": "#b3ad91",
+          "coverage": 0.0079
+        }
+      ],
+      "detail": {
+        "energy": 41.6116
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 58,
+          "capHeightPx": 10.1,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.7304,
+          "advTall": 0.7304,
+          "advX": null,
+          "gap": 0.3913,
+          "xRatio": null,
+          "stemW": 0.1589,
+          "contrast": 1.356,
+          "serif": 0.6011,
+          "densTall": 0.4316,
+          "densX": null,
+          "weight": 0.4316
+        },
+        "widthClass": "normal",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "entries-head",
+      "kind": "text",
+      "note": "Right page header row: PÁGINAS DE ENTRADAS left, ESCENA URBANA · COLOMBIA right, above a rule.",
+      "grid": null,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.5319,
+        "y": 0.2051,
+        "w": 0.3389,
+        "h": 0.0053
+      },
+      "px": {
+        "x": 766,
+        "y": 1036,
+        "w": 488,
+        "h": 27
+      },
+      "aspect": 18.0741,
+      "palette": [
+        {
+          "hex": "#e7d8c4",
+          "coverage": 0.8845
+        },
+        {
+          "hex": "#a79c7f",
+          "coverage": 0.0403
+        },
+        {
+          "hex": "#776b4f",
+          "coverage": 0.0396
+        },
+        {
+          "hex": "#7f8989",
+          "coverage": 0.0185
+        },
+        {
+          "hex": "#afbab9",
+          "coverage": 0.0171
+        }
+      ],
+      "detail": {
+        "energy": 45.3617
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 1,
+          "capHeightPx": 18.4,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 26.5666,
+          "advTall": 26.5666,
+          "advX": null,
+          "gap": 0,
+          "xRatio": null,
+          "stemW": 0.0785,
+          "contrast": 0.7229,
+          "serif": null,
+          "densTall": 0.1569,
+          "densX": null,
+          "weight": 0.1569
+        },
+        "widthClass": "wide",
+        "weightClass": "light"
+      }
+    },
+    {
+      "id": "stamp-bogota",
+      "kind": "text",
+      "note": "Blue rectangular entry stamp rotated -8deg reading BOGOTÁ / COSA NUESTRA TOUR · RAUW ALEJANDRO.",
+      "grid": null,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.5333,
+        "y": 0.2065,
+        "w": 0.241,
+        "h": 0.025
+      },
+      "px": {
+        "x": 768,
+        "y": 1043,
+        "w": 347,
+        "h": 126
+      },
+      "aspect": 2.754,
+      "palette": [
+        {
+          "hex": "#e6d8c5",
+          "coverage": 0.8708
+        },
+        {
+          "hex": "#7a8486",
+          "coverage": 0.0473
+        },
+        {
+          "hex": "#b2bcbb",
+          "coverage": 0.0454
+        },
+        {
+          "hex": "#516c8a",
+          "coverage": 0.0221
+        },
+        {
+          "hex": "#292809",
+          "coverage": 0.0144
+        }
+      ],
+      "detail": {
+        "energy": 25.3934
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-12-26T03:43:09.302Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "stamp-medellin",
+      "kind": "text",
+      "note": "Circular burgundy double-ring stamp rotated 7deg: MEDELLÍN / DTMF WORLD TOUR / BAD BUNNY · ENTRADA VÁLIDA.",
+      "grid": null,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.7153,
+        "y": 0.2178,
+        "w": 0.1625,
+        "h": 0.0463
+      },
+      "px": {
+        "x": 1030,
+        "y": 1100,
+        "w": 234,
+        "h": 234
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#e7d7c4",
+          "coverage": 0.8739
+        },
+        {
+          "hex": "#8f725f",
+          "coverage": 0.0349
+        },
+        {
+          "hex": "#c3a898",
+          "coverage": 0.0344
+        },
+        {
+          "hex": "#693e3c",
+          "coverage": 0.0337
+        },
+        {
+          "hex": "#581828",
+          "coverage": 0.0231
+        }
+      ],
+      "detail": {
+        "energy": 18.035
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 5,
+          "capHeightPx": 80.3,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.3051,
+          "advTall": 0.3051,
+          "advX": null,
+          "gap": 0.008,
+          "xRatio": null,
+          "stemW": 0.0139,
+          "contrast": 0.6718,
+          "serif": null,
+          "densTall": 0.1318,
+          "densX": null,
+          "weight": 0.1318
+        },
+        "widthClass": "compressed",
+        "weightClass": "light",
+        "chosen": {
+          "family": "Alumni Sans Pinstripe",
+          "weight": 400,
+          "fontSizePx": 135,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 19,
+            "capHeightPx": 80.9,
+            "inkIsDark": true,
+            "allCaps": true,
+            "advance": 0.4204,
+            "advTall": 0.4699,
+            "advX": null,
+            "gap": 0.2287,
+            "xRatio": null,
+            "stemW": 0.0344,
+            "contrast": 0.9962,
+            "serif": null,
+            "densTall": 0.181,
+            "densX": null,
+            "weight": 0.181
+          },
+          "stamp": "48ef41994d12"
+        }
+      }
+    },
+    {
+      "id": "stamp-choliseo",
+      "kind": "text",
+      "note": "Gold rectangular stamp rotated -4deg reading CHOLISEO / MORA · LO MISMO DE LA OTRA VEZ.",
+      "grid": null,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.5472,
+        "y": 0.2414,
+        "w": 0.2049,
+        "h": 0.0196
+      },
+      "px": {
+        "x": 788,
+        "y": 1219,
+        "w": 295,
+        "h": 99
+      },
+      "aspect": 2.9798,
+      "palette": [
+        {
+          "hex": "#e6d7bf",
+          "coverage": 0.8584
+        },
+        {
+          "hex": "#96805a",
+          "coverage": 0.0654
+        },
+        {
+          "hex": "#b5a37f",
+          "coverage": 0.0608
+        },
+        {
+          "hex": "#e0d4a4",
+          "coverage": 0.0111
+        },
+        {
+          "hex": "#927969",
+          "coverage": 0.0043
+        }
+      ],
+      "detail": {
+        "energy": 20.4082
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-12-26T03:43:10.162Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "stamp-donkbrn",
+      "kind": "text",
+      "note": "Blue rectangular stamp rotated 9deg reading BOGOTÁ / DONKBRN · ELADIO CARRIÓN.",
+      "grid": null,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.684,
+        "y": 0.2733,
+        "w": 0.1778,
+        "h": 0.0232
+      },
+      "px": {
+        "x": 985,
+        "y": 1380,
+        "w": 256,
+        "h": 117
+      },
+      "aspect": 2.188,
+      "palette": [
+        {
+          "hex": "#e4d6c2",
+          "coverage": 0.6992
+        },
+        {
+          "hex": "#581828",
+          "coverage": 0.1455
+        },
+        {
+          "hex": "#b2b1a3",
+          "coverage": 0.0784
+        },
+        {
+          "hex": "#788283",
+          "coverage": 0.0419
+        },
+        {
+          "hex": "#4a637d",
+          "coverage": 0.035
+        }
+      ],
+      "detail": {
+        "energy": 20.3949
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-12-26T03:43:10.557Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "visa-cta",
+      "kind": "control",
+      "note": "Burgundy visa-stamp card rotated -3deg with gold border: Acceso primario label and ↗ VER VIDEOS action.",
+      "grid": null,
+      "parentId": "spread-book",
+      "box": {
+        "x": 0.6056,
+        "y": 0.2604,
+        "w": 0.1917,
+        "h": 0.021
+      },
+      "px": {
+        "x": 872,
+        "y": 1315,
+        "w": 276,
+        "h": 106
+      },
+      "aspect": 2.6038,
+      "palette": [
+        {
+          "hex": "#581828",
+          "coverage": 0.7086
+        },
+        {
+          "hex": "#e5d6bc",
+          "coverage": 0.1306
+        },
+        {
+          "hex": "#bbad97",
+          "coverage": 0.0777
+        },
+        {
+          "hex": "#886747",
+          "coverage": 0.0615
+        },
+        {
+          "hex": "#683a2e",
+          "coverage": 0.0216
+        }
+      ],
+      "detail": {
+        "energy": 23.0338
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "proof-cell-1",
+      "kind": "text",
+      "note": "Outlined proof cell: 95 in burgundy mono over VIDEOS SIN PAUSAS label; box includes the strip outer border and cell divider.",
+      "grid": null,
+      "reviewGroup": "proof-cell",
+      "box": {
+        "x": 0.0972,
+        "y": 0.316,
+        "w": 0.2014,
+        "h": 0.0216
+      },
+      "px": {
+        "x": 140,
+        "y": 1596,
+        "w": 290,
+        "h": 109
+      },
+      "aspect": 2.6606,
+      "palette": [
+        {
+          "hex": "#d8ccb1",
+          "coverage": 0.7708
+        },
+        {
+          "hex": "#b1a893",
+          "coverage": 0.1375
+        },
+        {
+          "hex": "#262510",
+          "coverage": 0.04
+        },
+        {
+          "hex": "#4f1826",
+          "coverage": 0.0267
+        },
+        {
+          "hex": "#281815",
+          "coverage": 0.025
+        }
+      ],
+      "detail": {
+        "energy": 16.6612
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-12-26T03:43:10.963Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "proof-cell-2",
+      "kind": "text",
+      "note": "Outlined proof cell: 180 in burgundy mono over DÍAS PUBLICANDO label; box includes the strip outer border and cell divider.",
+      "grid": null,
+      "reviewGroup": "proof-cell",
+      "box": {
+        "x": 0.2986,
+        "y": 0.316,
+        "w": 0.2014,
+        "h": 0.0216
+      },
+      "px": {
+        "x": 430,
+        "y": 1596,
+        "w": 290,
+        "h": 109
+      },
+      "aspect": 2.6606,
+      "palette": [
+        {
+          "hex": "#d7cdb2",
+          "coverage": 0.726
+        },
+        {
+          "hex": "#afa590",
+          "coverage": 0.1723
+        },
+        {
+          "hex": "#291c14",
+          "coverage": 0.0455
+        },
+        {
+          "hex": "#4f1926",
+          "coverage": 0.0375
+        },
+        {
+          "hex": "#81775d",
+          "coverage": 0.0188
+        }
+      ],
+      "detail": {
+        "energy": 16.337
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 3,
+          "capHeightPx": 28.5,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.8421,
+          "advTall": 0.8421,
+          "advX": null,
+          "gap": 0.1404,
+          "xRatio": 0.8341,
+          "stemW": 0.2921,
+          "contrast": 1.3339,
+          "serif": null,
+          "densTall": 0.694,
+          "densX": null,
+          "weight": 0.694
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "proof-cell-3",
+      "kind": "text",
+      "note": "Outlined proof cell: 7,800 in burgundy mono over VIEWS POR DÍA label; box includes the strip outer border and cell divider.",
+      "grid": null,
+      "reviewGroup": "proof-cell",
+      "box": {
+        "x": 0.5,
+        "y": 0.316,
+        "w": 0.2014,
+        "h": 0.0216
+      },
+      "px": {
+        "x": 720,
+        "y": 1596,
+        "w": 290,
+        "h": 109
+      },
+      "aspect": 2.6606,
+      "palette": [
+        {
+          "hex": "#ded3b6",
+          "coverage": 0.5716
+        },
+        {
+          "hex": "#b8ae99",
+          "coverage": 0.3192
+        },
+        {
+          "hex": "#4f1926",
+          "coverage": 0.053
+        },
+        {
+          "hex": "#21180f",
+          "coverage": 0.0293
+        },
+        {
+          "hex": "#2c2810",
+          "coverage": 0.0269
+        }
+      ],
+      "detail": {
+        "energy": 18.2802
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 4,
+          "capHeightPx": 29,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.8287,
+          "advTall": 0.8287,
+          "advX": null,
+          "gap": 0.1381,
+          "xRatio": 0.836,
+          "stemW": 0.2834,
+          "contrast": 1.2932,
+          "serif": null,
+          "densTall": 0.6951,
+          "densX": null,
+          "weight": 0.6951
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "proof-cell-4",
+      "kind": "text",
+      "note": "Outlined proof cell: 3× in burgundy mono over ENGAGEMENT TIKTOK label; box includes the strip outer border and cell divider.",
+      "grid": null,
+      "reviewGroup": "proof-cell",
+      "box": {
+        "x": 0.7014,
+        "y": 0.316,
+        "w": 0.2014,
+        "h": 0.0216
+      },
+      "px": {
+        "x": 1010,
+        "y": 1596,
+        "w": 290,
+        "h": 109
+      },
+      "aspect": 2.6606,
+      "palette": [
+        {
+          "hex": "#d7ccb1",
+          "coverage": 0.7729
+        },
+        {
+          "hex": "#b1a793",
+          "coverage": 0.1347
+        },
+        {
+          "hex": "#281f11",
+          "coverage": 0.0642
+        },
+        {
+          "hex": "#501826",
+          "coverage": 0.0149
+        },
+        {
+          "hex": "#7e6f55",
+          "coverage": 0.0132
+        }
+      ],
+      "detail": {
+        "energy": 15.2107
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-12-26T03:43:12.336Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "records-band",
+      "kind": "chrome",
+      "note": "Solid burgundy section band with 6px gold top rule carrying the En vivo records content.",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0,
+        "y": 0.3543,
+        "w": 1,
+        "h": 0.1772
+      },
+      "px": {
+        "x": 0,
+        "y": 1789,
+        "w": 1440,
+        "h": 895
+      },
+      "aspect": 1.6089,
+      "palette": [
+        {
+          "hex": "#581828",
+          "coverage": 0.9386
+        },
+        {
+          "hex": "#ead8c5",
+          "coverage": 0.0369
+        },
+        {
+          "hex": "#886741",
+          "coverage": 0.0109
+        },
+        {
+          "hex": "#85535a",
+          "coverage": 0.0106
+        },
+        {
+          "hex": "#ebbebe",
+          "coverage": 0.003
+        }
+      ],
+      "detail": {
+        "energy": 16.0409
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": true
+      }
+    },
+    {
+      "id": "rec-kicker",
+      "kind": "text",
+      "note": "Small outlined EN VIVO kicker chip in cream on burgundy.",
+      "grid": null,
+      "parentId": "records-band",
+      "box": {
+        "x": 0.0972,
+        "y": 0.3729,
+        "w": 0.0688,
+        "h": 0.0057
+      },
+      "px": {
+        "x": 140,
+        "y": 1883,
+        "w": 99,
+        "h": 29
+      },
+      "aspect": 3.4138,
+      "palette": [
+        {
+          "hex": "#581828",
+          "coverage": 0.7416
+        },
+        {
+          "hex": "#ecd8c8",
+          "coverage": 0.1368
+        },
+        {
+          "hex": "#f7c6d6",
+          "coverage": 0.0973
+        },
+        {
+          "hex": "#b27888",
+          "coverage": 0.0152
+        },
+        {
+          "hex": "#a87d7d",
+          "coverage": 0.0091
+        }
+      ],
+      "detail": {
+        "energy": 19.778
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 2,
+          "capHeightPx": 2.4,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 41.9169,
+          "advTall": 46.7087,
+          "advX": null,
+          "gap": 0,
+          "xRatio": null,
+          "stemW": null,
+          "contrast": null,
+          "serif": null,
+          "densTall": 0.8721,
+          "densX": null,
+          "weight": 0.8721
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "rec-title",
+      "kind": "text",
+      "note": "Huge cream condensed headline ENTRADAS SELLADAS spanning the content width.",
+      "grid": null,
+      "parentId": "records-band",
+      "box": {
+        "x": 0.0972,
+        "y": 0.3826,
+        "w": 0.8056,
+        "h": 0.0166
+      },
+      "px": {
+        "x": 140,
+        "y": 1932,
+        "w": 1160,
+        "h": 84
+      },
+      "aspect": 13.8095,
+      "palette": [
+        {
+          "hex": "#581828",
+          "coverage": 0.6795
+        },
+        {
+          "hex": "#e9d8c5",
+          "coverage": 0.2954
+        },
+        {
+          "hex": "#d0aca5",
+          "coverage": 0.0111
+        },
+        {
+          "hex": "#7f5150",
+          "coverage": 0.0098
+        },
+        {
+          "hex": "#a6817e",
+          "coverage": 0.0042
+        }
+      ],
+      "detail": {
+        "energy": 77.4875
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 16,
+          "capHeightPx": 54,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.9349,
+          "advTall": 0.9349,
+          "advX": null,
+          "gap": 0.1296,
+          "xRatio": null,
+          "stemW": 0.3196,
+          "contrast": 1.3384,
+          "serif": null,
+          "densTall": 0.7006,
+          "densX": null,
+          "weight": 0.7006
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "rec-dek",
+      "kind": "text",
+      "note": "Cream intro paragraph: cobertura propia de conciertos y de los momentos que la escena recuerda.",
+      "grid": null,
+      "parentId": "records-band",
+      "box": {
+        "x": 0.0972,
+        "y": 0.4008,
+        "w": 0.4444,
+        "h": 0.0111
+      },
+      "px": {
+        "x": 140,
+        "y": 2024,
+        "w": 640,
+        "h": 56
+      },
+      "aspect": 11.4286,
+      "palette": [
+        {
+          "hex": "#581928",
+          "coverage": 0.8878
+        },
+        {
+          "hex": "#d2a0a5",
+          "coverage": 0.0541
+        },
+        {
+          "hex": "#9a676d",
+          "coverage": 0.0302
+        },
+        {
+          "hex": "#744046",
+          "coverage": 0.0242
+        },
+        {
+          "hex": "#9c7c76",
+          "coverage": 0.0037
+        }
+      ],
+      "detail": {
+        "energy": 29.7638
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 89,
+          "capHeightPx": 13.4,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.5956,
+          "advTall": 0.6141,
+          "advX": 0.5956,
+          "gap": 0.1117,
+          "xRatio": 0.6893,
+          "stemW": 0.1634,
+          "contrast": 1.2053,
+          "serif": null,
+          "densTall": 0.4873,
+          "densX": 0.5622,
+          "weight": 0.4873
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "rec-table",
+      "kind": "text",
+      "note": "Five-row records list: № 095 to № 091 with show titles and validity seal chips, ruled between rows.",
+      "grid": null,
+      "parentId": "records-band",
+      "box": {
+        "x": 0.0972,
+        "y": 0.4198,
+        "w": 0.8056,
+        "h": 0.0747
+      },
+      "px": {
+        "x": 140,
+        "y": 2120,
+        "w": 1160,
+        "h": 377
+      },
+      "aspect": 3.0769,
+      "palette": [
+        {
+          "hex": "#581828",
+          "coverage": 0.929
+        },
+        {
+          "hex": "#905863",
+          "coverage": 0.027
+        },
+        {
+          "hex": "#f2d1c6",
+          "coverage": 0.0215
+        },
+        {
+          "hex": "#a87978",
+          "coverage": 0.0132
+        },
+        {
+          "hex": "#6d3b35",
+          "coverage": 0.0093
+        }
+      ],
+      "detail": {
+        "energy": 18.4322
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 5,
+          "glyphs": 320,
+          "capHeightPx": 13.8,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6668,
+          "advTall": 0.7038,
+          "advX": 0.6426,
+          "gap": 0.1425,
+          "xRatio": 0.6973,
+          "stemW": 0.2149,
+          "contrast": 1.3034,
+          "serif": 1.3487,
+          "densTall": 0.5769,
+          "densX": 0.6655,
+          "weight": 0.5769
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "rec-cta",
+      "kind": "control",
+      "note": "Cream pill button VER TODOS LOS VIDEOS with gold border and offset shadow.",
+      "grid": null,
+      "parentId": "records-band",
+      "box": {
+        "x": 0.0972,
+        "y": 0.5014,
+        "w": 0.2021,
+        "h": 0.0115
+      },
+      "px": {
+        "x": 140,
+        "y": 2532,
+        "w": 291,
+        "h": 58
+      },
+      "aspect": 5.0172,
+      "palette": [
+        {
+          "hex": "#e8d8c4",
+          "coverage": 0.7739
+        },
+        {
+          "hex": "#8a6740",
+          "coverage": 0.1139
+        },
+        {
+          "hex": "#572029",
+          "coverage": 0.0792
+        },
+        {
+          "hex": "#764f46",
+          "coverage": 0.0168
+        },
+        {
+          "hex": "#b19082",
+          "coverage": 0.0163
+        }
+      ],
+      "detail": {
+        "energy": 32.3849
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "eds-title",
+      "kind": "text",
+      "note": "Huge dark condensed headline TODAS LAS EDICIONES on cream security paper.",
+      "grid": null,
+      "box": {
+        "x": 0.0972,
+        "y": 0.5489,
+        "w": 0.8056,
+        "h": 0.0166
+      },
+      "px": {
+        "x": 140,
+        "y": 2772,
+        "w": 1160,
+        "h": 84
+      },
+      "aspect": 13.8095,
+      "palette": [
+        {
+          "hex": "#e6d7bd",
+          "coverage": 0.6786
+        },
+        {
+          "hex": "#292818",
+          "coverage": 0.2702
+        },
+        {
+          "hex": "#281817",
+          "coverage": 0.0344
+        },
+        {
+          "hex": "#645849",
+          "coverage": 0.0107
+        },
+        {
+          "hex": "#9e8e7e",
+          "coverage": 0.0061
+        }
+      ],
+      "detail": {
+        "energy": 83.6714
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 17,
+          "capHeightPx": 54,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.9259,
+          "advTall": 0.9259,
+          "advX": null,
+          "gap": 0.1667,
+          "xRatio": null,
+          "stemW": 0.3207,
+          "contrast": 1.3387,
+          "serif": 1.0002,
+          "densTall": 0.7023,
+          "densX": null,
+          "weight": 0.7023
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "eds-dek",
+      "kind": "text",
+      "note": "Dark intro line: portada, artista y una historia que se hojea. Son 11 ediciones hechas en Bogotá.",
+      "grid": null,
+      "box": {
+        "x": 0.0972,
+        "y": 0.5671,
+        "w": 0.4306,
+        "h": 0.0051
+      },
+      "px": {
+        "x": 140,
+        "y": 2864,
+        "w": 620,
+        "h": 26
+      },
+      "aspect": 23.8462,
+      "palette": [
+        {
+          "hex": "#e5d7bc",
+          "coverage": 0.8486
+        },
+        {
+          "hex": "#64563e",
+          "coverage": 0.0778
+        },
+        {
+          "hex": "#b6a98f",
+          "coverage": 0.0424
+        },
+        {
+          "hex": "#8d7f64",
+          "coverage": 0.0311
+        }
+      ],
+      "detail": {
+        "energy": 45.5214
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 64,
+          "capHeightPx": 13.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5723,
+          "advTall": 0.5342,
+          "advX": 0.5723,
+          "gap": 0.1145,
+          "xRatio": 0.6799,
+          "stemW": 0.173,
+          "contrast": 1.1224,
+          "serif": 0.7193,
+          "densTall": 0.521,
+          "densX": 0.6217,
+          "weight": 0.521
+        },
+        "widthClass": "condensed",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "cover-card-1",
+      "kind": "chrome",
+      "note": "Off-white magazine page card with 2px dark border, 4px offset shadow and circular OR corner seal overhanging top right; holds cover plate and caption.",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.0972,
+        "y": 0.5782,
+        "w": 0.1563,
+        "h": 0.0659
+      },
+      "px": {
+        "x": 140,
+        "y": 2920,
+        "w": 225,
+        "h": 333
+      },
+      "aspect": 0.6757,
+      "palette": [
+        {
+          "hex": "#f3e7d8",
+          "coverage": 0.4335
+        },
+        {
+          "hex": "#1e221f",
+          "coverage": 0.2711
+        },
+        {
+          "hex": "#b0aea4",
+          "coverage": 0.1268
+        },
+        {
+          "hex": "#575351",
+          "coverage": 0.1162
+        },
+        {
+          "hex": "#837f79",
+          "coverage": 0.0524
+        }
+      ],
+      "detail": {
+        "energy": 42.7903
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "cover-card-2",
+      "kind": "chrome",
+      "note": "Off-white magazine page card with 2px dark border, 4px offset shadow and circular OR corner seal overhanging top right; holds cover plate and caption.",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.2611,
+        "y": 0.5782,
+        "w": 0.1563,
+        "h": 0.0659
+      },
+      "px": {
+        "x": 376,
+        "y": 2920,
+        "w": 225,
+        "h": 333
+      },
+      "aspect": 0.6757,
+      "palette": [
+        {
+          "hex": "#f3e7d7",
+          "coverage": 0.4887
+        },
+        {
+          "hex": "#6f6f3d",
+          "coverage": 0.1434
+        },
+        {
+          "hex": "#292c17",
+          "coverage": 0.128
+        },
+        {
+          "hex": "#bab3aa",
+          "coverage": 0.1206
+        },
+        {
+          "hex": "#988e6f",
+          "coverage": 0.1193
+        }
+      ],
+      "detail": {
+        "energy": 42.6446
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "cover-card-3",
+      "kind": "chrome",
+      "note": "Off-white magazine page card with 2px dark border, 4px offset shadow and circular OR corner seal overhanging top right; holds cover plate and caption.",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.4257,
+        "y": 0.5782,
+        "w": 0.1563,
+        "h": 0.0659
+      },
+      "px": {
+        "x": 613,
+        "y": 2920,
+        "w": 225,
+        "h": 333
+      },
+      "aspect": 0.6757,
+      "palette": [
+        {
+          "hex": "#f3e7d9",
+          "coverage": 0.4106
+        },
+        {
+          "hex": "#0d0e13",
+          "coverage": 0.3206
+        },
+        {
+          "hex": "#b1c7e5",
+          "coverage": 0.1561
+        },
+        {
+          "hex": "#89a5d4",
+          "coverage": 0.058
+        },
+        {
+          "hex": "#28281b",
+          "coverage": 0.0547
+        }
+      ],
+      "detail": {
+        "energy": 44.6345
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "cover-card-4",
+      "kind": "chrome",
+      "note": "Off-white magazine page card with 2px dark border, 4px offset shadow and circular OR corner seal overhanging top right; holds cover plate and caption.",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.5896,
+        "y": 0.5782,
+        "w": 0.1563,
+        "h": 0.0659
+      },
+      "px": {
+        "x": 849,
+        "y": 2920,
+        "w": 225,
+        "h": 333
+      },
+      "aspect": 0.6757,
+      "palette": [
+        {
+          "hex": "#f3e9db",
+          "coverage": 0.4288
+        },
+        {
+          "hex": "#0b0d0d",
+          "coverage": 0.2126
+        },
+        {
+          "hex": "#184c39",
+          "coverage": 0.1541
+        },
+        {
+          "hex": "#397559",
+          "coverage": 0.1343
+        },
+        {
+          "hex": "#122b26",
+          "coverage": 0.0701
+        }
+      ],
+      "detail": {
+        "energy": 37.1357
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "cover-card-5",
+      "kind": "chrome",
+      "note": "Off-white magazine page card with 2px dark border, 4px offset shadow and circular OR corner seal overhanging top right; holds cover plate and caption.",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.7542,
+        "y": 0.5782,
+        "w": 0.1563,
+        "h": 0.0659
+      },
+      "px": {
+        "x": 1086,
+        "y": 2920,
+        "w": 225,
+        "h": 333
+      },
+      "aspect": 0.6757,
+      "palette": [
+        {
+          "hex": "#f4e8db",
+          "coverage": 0.4567
+        },
+        {
+          "hex": "#252320",
+          "coverage": 0.209
+        },
+        {
+          "hex": "#a7a6b5",
+          "coverage": 0.1592
+        },
+        {
+          "hex": "#3c3a47",
+          "coverage": 0.1175
+        },
+        {
+          "hex": "#635f65",
+          "coverage": 0.0576
+        }
+      ],
+      "detail": {
+        "energy": 35.0492
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "cover-plate-1",
+      "kind": "plate",
+      "note": "Magazine cover photo 01 Clarent on an off-white page card with circular OR 01 corner seal; page card clips the photo by design.",
+      "grid": null,
+      "bleed": true,
+      "parentId": "cover-card-1",
+      "box": {
+        "x": 0.1056,
+        "y": 0.5832,
+        "w": 0.1319,
+        "h": 0.0503
+      },
+      "px": {
+        "x": 152,
+        "y": 2945,
+        "w": 190,
+        "h": 254
+      },
+      "aspect": 0.748,
+      "palette": [
+        {
+          "hex": "#161b1c",
+          "coverage": 0.3325
+        },
+        {
+          "hex": "#464444",
+          "coverage": 0.2401
+        },
+        {
+          "hex": "#afb0a9",
+          "coverage": 0.1643
+        },
+        {
+          "hex": "#f5f5f4",
+          "coverage": 0.1366
+        },
+        {
+          "hex": "#797572",
+          "coverage": 0.1265
+        }
+      ],
+      "detail": {
+        "energy": 42.723
+      },
+      "medium": "raster",
+      "plate": "assets/plates/cover-plate-1.png",
+      "text": null
+    },
+    {
+      "id": "cover-plate-2",
+      "kind": "plate",
+      "note": "Magazine cover photo 02 Feid on an off-white page card with circular OR 02 corner seal; page card clips the photo by design.",
+      "grid": null,
+      "bleed": true,
+      "parentId": "cover-card-2",
+      "box": {
+        "x": 0.2694,
+        "y": 0.5832,
+        "w": 0.1319,
+        "h": 0.0503
+      },
+      "px": {
+        "x": 388,
+        "y": 2945,
+        "w": 190,
+        "h": 254
+      },
+      "aspect": 0.748,
+      "palette": [
+        {
+          "hex": "#606130",
+          "coverage": 0.2716
+        },
+        {
+          "hex": "#898257",
+          "coverage": 0.2218
+        },
+        {
+          "hex": "#343a18",
+          "coverage": 0.1764
+        },
+        {
+          "hex": "#a69785",
+          "coverage": 0.1665
+        },
+        {
+          "hex": "#f8f8f6",
+          "coverage": 0.1636
+        }
+      ],
+      "detail": {
+        "energy": 42.2978
+      },
+      "medium": "raster",
+      "plate": "assets/plates/cover-plate-2.png",
+      "text": null
+    },
+    {
+      "id": "cover-plate-3",
+      "kind": "plate",
+      "note": "Magazine cover photo 03 STILLZ on an off-white page card with circular OR 03 corner seal; page card clips the photo by design.",
+      "grid": null,
+      "bleed": true,
+      "parentId": "cover-card-3",
+      "box": {
+        "x": 0.434,
+        "y": 0.5832,
+        "w": 0.1319,
+        "h": 0.0503
+      },
+      "px": {
+        "x": 625,
+        "y": 2945,
+        "w": 190,
+        "h": 254
+      },
+      "aspect": 0.748,
+      "palette": [
+        {
+          "hex": "#0e0f13",
+          "coverage": 0.5146
+        },
+        {
+          "hex": "#b2c7e4",
+          "coverage": 0.2441
+        },
+        {
+          "hex": "#f4f6f6",
+          "coverage": 0.1266
+        },
+        {
+          "hex": "#89a5d4",
+          "coverage": 0.0868
+        },
+        {
+          "hex": "#8c8d8e",
+          "coverage": 0.0279
+        }
+      ],
+      "detail": {
+        "energy": 46.9961
+      },
+      "medium": "raster",
+      "plate": "assets/plates/cover-plate-3.png",
+      "text": null
+    },
+    {
+      "id": "cover-plate-4",
+      "kind": "plate",
+      "note": "Magazine cover photo 04 BASSYY on an off-white page card with circular OR 04 corner seal; page card clips the photo by design.",
+      "grid": null,
+      "bleed": true,
+      "parentId": "cover-card-4",
+      "box": {
+        "x": 0.5979,
+        "y": 0.5832,
+        "w": 0.1319,
+        "h": 0.0503
+      },
+      "px": {
+        "x": 861,
+        "y": 2945,
+        "w": 190,
+        "h": 254
+      },
+      "aspect": 0.748,
+      "palette": [
+        {
+          "hex": "#090d0c",
+          "coverage": 0.31
+        },
+        {
+          "hex": "#194c39",
+          "coverage": 0.226
+        },
+        {
+          "hex": "#39755a",
+          "coverage": 0.201
+        },
+        {
+          "hex": "#f5f8f8",
+          "coverage": 0.1474
+        },
+        {
+          "hex": "#132b25",
+          "coverage": 0.1156
+        }
+      ],
+      "detail": {
+        "energy": 32.8754
+      },
+      "medium": "raster",
+      "plate": "assets/plates/cover-plate-4.png",
+      "text": null
+    },
+    {
+      "id": "cover-plate-5",
+      "kind": "plate",
+      "note": "Magazine cover photo 05 Mora on an off-white page card with circular OR 05 corner seal; page card clips the photo by design.",
+      "grid": null,
+      "bleed": true,
+      "parentId": "cover-card-5",
+      "box": {
+        "x": 0.7625,
+        "y": 0.5832,
+        "w": 0.1319,
+        "h": 0.0503
+      },
+      "px": {
+        "x": 1098,
+        "y": 2945,
+        "w": 190,
+        "h": 254
+      },
+      "aspect": 0.748,
+      "palette": [
+        {
+          "hex": "#323137",
+          "coverage": 0.3656
+        },
+        {
+          "hex": "#a6a5b3",
+          "coverage": 0.2596
+        },
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.1855
+        },
+        {
+          "hex": "#655e65",
+          "coverage": 0.1102
+        },
+        {
+          "hex": "#130e12",
+          "coverage": 0.0791
+        }
+      ],
+      "detail": {
+        "energy": 32.0982
+      },
+      "medium": "raster",
+      "plate": "assets/plates/cover-plate-5.png",
+      "text": null
+    },
+    {
+      "id": "cover-cap-1",
+      "kind": "text",
+      "note": "Caption under cover 01: Clarent — No pasa nada hombre.",
+      "grid": null,
+      "parentId": "cover-card-1",
+      "reviewGroup": "cover-caption",
+      "box": {
+        "x": 0.1056,
+        "y": 0.6352,
+        "w": 0.1319,
+        "h": 0.0057
+      },
+      "px": {
+        "x": 152,
+        "y": 3208,
+        "w": 190,
+        "h": 29
+      },
+      "aspect": 6.5517,
+      "palette": [
+        {
+          "hex": "#f7e8d7",
+          "coverage": 0.8703
+        },
+        {
+          "hex": "#605642",
+          "coverage": 0.0625
+        },
+        {
+          "hex": "#908672",
+          "coverage": 0.0438
+        },
+        {
+          "hex": "#bbb29e",
+          "coverage": 0.0234
+        }
+      ],
+      "detail": {
+        "energy": 28.7775
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 27,
+          "capHeightPx": 7.8,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.8039,
+          "advTall": 0.8039,
+          "advX": null,
+          "gap": 0.2254,
+          "xRatio": 0.5339,
+          "stemW": 0.2508,
+          "contrast": 1.2335,
+          "serif": 0.2442,
+          "densTall": 0.632,
+          "densX": null,
+          "weight": 0.632
+        },
+        "widthClass": "wide",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "cover-cap-2",
+      "kind": "text",
+      "note": "Caption under cover 02: Feid — El Green Print: La Saga.",
+      "grid": null,
+      "parentId": "cover-card-2",
+      "reviewGroup": "cover-caption",
+      "box": {
+        "x": 0.2694,
+        "y": 0.6352,
+        "w": 0.1319,
+        "h": 0.0057
+      },
+      "px": {
+        "x": 388,
+        "y": 3208,
+        "w": 190,
+        "h": 29
+      },
+      "aspect": 6.5517,
+      "palette": [
+        {
+          "hex": "#f7e8d7",
+          "coverage": 0.8719
+        },
+        {
+          "hex": "#615843",
+          "coverage": 0.0656
+        },
+        {
+          "hex": "#89816a",
+          "coverage": 0.0328
+        },
+        {
+          "hex": "#b7b09c",
+          "coverage": 0.0297
+        }
+      ],
+      "detail": {
+        "energy": 25.045
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 22,
+          "capHeightPx": 8,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6531,
+          "advTall": 0.6531,
+          "advX": null,
+          "gap": 0.2488,
+          "xRatio": 0.4262,
+          "stemW": 0.2423,
+          "contrast": 1.2666,
+          "serif": null,
+          "densTall": 0.6441,
+          "densX": null,
+          "weight": 0.6441
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "cover-cap-3",
+      "kind": "text",
+      "note": "Caption under cover 03: STILLZ — Director de videoclips.",
+      "grid": null,
+      "parentId": "cover-card-3",
+      "reviewGroup": "cover-caption",
+      "box": {
+        "x": 0.434,
+        "y": 0.6352,
+        "w": 0.1319,
+        "h": 0.0057
+      },
+      "px": {
+        "x": 625,
+        "y": 3208,
+        "w": 190,
+        "h": 29
+      },
+      "aspect": 6.5517,
+      "palette": [
+        {
+          "hex": "#f7e8d7",
+          "coverage": 0.8656
+        },
+        {
+          "hex": "#5f5441",
+          "coverage": 0.0766
+        },
+        {
+          "hex": "#968f7a",
+          "coverage": 0.0484
+        },
+        {
+          "hex": "#c5bda8",
+          "coverage": 0.0094
+        }
+      ],
+      "detail": {
+        "energy": 28.2413
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 27,
+          "capHeightPx": 7.8,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.7078,
+          "advTall": 0.7078,
+          "advX": null,
+          "gap": 0.2551,
+          "xRatio": null,
+          "stemW": 0.2524,
+          "contrast": 1.2788,
+          "serif": 0.242,
+          "densTall": 0.631,
+          "densX": null,
+          "weight": 0.631
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "cover-cap-4",
+      "kind": "text",
+      "note": "Caption under cover 04: BASSYY — El productor ahora artista.",
+      "grid": null,
+      "parentId": "cover-card-4",
+      "reviewGroup": "cover-caption",
+      "box": {
+        "x": 0.5979,
+        "y": 0.6352,
+        "w": 0.1319,
+        "h": 0.0057
+      },
+      "px": {
+        "x": 861,
+        "y": 3208,
+        "w": 190,
+        "h": 29
+      },
+      "aspect": 6.5517,
+      "palette": [
+        {
+          "hex": "#f6e7d7",
+          "coverage": 0.8563
+        },
+        {
+          "hex": "#5d5440",
+          "coverage": 0.0641
+        },
+        {
+          "hex": "#867a67",
+          "coverage": 0.0547
+        },
+        {
+          "hex": "#b7b19e",
+          "coverage": 0.025
+        }
+      ],
+      "detail": {
+        "energy": 34.3959
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 30,
+          "capHeightPx": 7.8,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.8042,
+          "advTall": 0.8042,
+          "advX": null,
+          "gap": 0.2573,
+          "xRatio": null,
+          "stemW": 0.2462,
+          "contrast": 1.203,
+          "serif": 0.2603,
+          "densTall": 0.5995,
+          "densX": null,
+          "weight": 0.5995
+        },
+        "widthClass": "wide",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "cover-cap-5",
+      "kind": "text",
+      "note": "Caption under cover 05: Mora — Nuevos vinilos.",
+      "grid": null,
+      "parentId": "cover-card-5",
+      "reviewGroup": "cover-caption",
+      "box": {
+        "x": 0.7625,
+        "y": 0.6352,
+        "w": 0.1319,
+        "h": 0.003
+      },
+      "px": {
+        "x": 1098,
+        "y": 3208,
+        "w": 190,
+        "h": 15
+      },
+      "aspect": 12.6667,
+      "palette": [
+        {
+          "hex": "#f6e7d6",
+          "coverage": 0.7875
+        },
+        {
+          "hex": "#6d6451",
+          "coverage": 0.1406
+        },
+        {
+          "hex": "#bcb4a3",
+          "coverage": 0.0406
+        },
+        {
+          "hex": "#9d9880",
+          "coverage": 0.0313
+        }
+      ],
+      "detail": {
+        "energy": 40.2547
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 20,
+          "capHeightPx": 7.8,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6721,
+          "advTall": 0.6721,
+          "advX": null,
+          "gap": 0.304,
+          "xRatio": 0.4372,
+          "stemW": 0.2508,
+          "contrast": 1.2153,
+          "serif": null,
+          "densTall": 0.6077,
+          "densX": null,
+          "weight": 0.6077
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "eds-cta",
+      "kind": "control",
+      "note": "Centered dark pill button VER TODAS LAS EDICIONES.",
+      "grid": null,
+      "box": {
+        "x": 0.3903,
+        "y": 0.6517,
+        "w": 0.2201,
+        "h": 0.0103
+      },
+      "px": {
+        "x": 562,
+        "y": 3291,
+        "w": 317,
+        "h": 52
+      },
+      "aspect": 6.0962,
+      "palette": [
+        {
+          "hex": "#292817",
+          "coverage": 0.7893
+        },
+        {
+          "hex": "#e6d7c4",
+          "coverage": 0.097
+        },
+        {
+          "hex": "#281817",
+          "coverage": 0.0749
+        },
+        {
+          "hex": "#aca18f",
+          "coverage": 0.0199
+        },
+        {
+          "hex": "#685e4f",
+          "coverage": 0.0189
+        }
+      ],
+      "detail": {
+        "energy": 31.6908
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "prod-rule",
+      "kind": "chrome",
+      "note": "Six-pixel burgundy top rule separating the Ediciones cream ground from the Produccion band.",
+      "grid": null,
+      "box": {
+        "x": 0,
+        "y": 0.6806,
+        "w": 1,
+        "h": 0.0012
+      },
+      "px": {
+        "x": 0,
+        "y": 3437,
+        "w": 1440,
+        "h": 6
+      },
+      "aspect": 240,
+      "palette": [
+        {
+          "hex": "#571928",
+          "coverage": 1
+        }
+      ],
+      "detail": {
+        "energy": 1.0607
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": true
+      }
+    },
+    {
+      "id": "prod-title",
+      "kind": "text",
+      "note": "Burgundy condensed headline PRODUCCIÓN on cream ground.",
+      "grid": null,
+      "box": {
+        "x": 0.0972,
+        "y": 0.6988,
+        "w": 0.4104,
+        "h": 0.0154
+      },
+      "px": {
+        "x": 140,
+        "y": 3529,
+        "w": 591,
+        "h": 78
+      },
+      "aspect": 7.5769,
+      "palette": [
+        {
+          "hex": "#e8d8c4",
+          "coverage": 0.6295
+        },
+        {
+          "hex": "#581928",
+          "coverage": 0.3257
+        },
+        {
+          "hex": "#cfaba6",
+          "coverage": 0.0244
+        },
+        {
+          "hex": "#784a48",
+          "coverage": 0.0128
+        },
+        {
+          "hex": "#9f7772",
+          "coverage": 0.0077
+        }
+      ],
+      "detail": {
+        "energy": 53.2069
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 10,
+          "capHeightPx": 50,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.99,
+          "advTall": 0.99,
+          "advX": null,
+          "gap": 0.16,
+          "xRatio": 0.8361,
+          "stemW": 0.322,
+          "contrast": 1.3249,
+          "serif": null,
+          "densTall": 0.6666,
+          "densX": null,
+          "weight": 0.6666
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "prod-lead",
+      "kind": "text",
+      "note": "Lead paragraph: contenido audiovisual para artistas, sellos, promotoras y marcas.",
+      "grid": null,
+      "box": {
+        "x": 0.0972,
+        "y": 0.7178,
+        "w": 0.4104,
+        "h": 0.0184
+      },
+      "px": {
+        "x": 140,
+        "y": 3625,
+        "w": 591,
+        "h": 93
+      },
+      "aspect": 6.3548,
+      "palette": [
+        {
+          "hex": "#e7d7c4",
+          "coverage": 0.8903
+        },
+        {
+          "hex": "#453a1f",
+          "coverage": 0.0531
+        },
+        {
+          "hex": "#776b53",
+          "coverage": 0.0324
+        },
+        {
+          "hex": "#a49a80",
+          "coverage": 0.0242
+        }
+      ],
+      "detail": {
+        "energy": 35.3491
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 102,
+          "capHeightPx": 14.2,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5997,
+          "advTall": 0.4937,
+          "advX": 0.6348,
+          "gap": 0.1411,
+          "xRatio": 0.6986,
+          "stemW": 0.1783,
+          "contrast": 1.1936,
+          "serif": 0.7446,
+          "densTall": 0.5338,
+          "densX": 0.5948,
+          "weight": 0.5338
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "prod-quote",
+      "kind": "text",
+      "note": "Pull quote with 6px burgundy left rule: Si eres una empresa... hablemos.",
+      "grid": null,
+      "box": {
+        "x": 0.0972,
+        "y": 0.741,
+        "w": 0.4104,
+        "h": 0.0192
+      },
+      "px": {
+        "x": 140,
+        "y": 3742,
+        "w": 591,
+        "h": 97
+      },
+      "aspect": 6.0928,
+      "palette": [
+        {
+          "hex": "#e7d7c3",
+          "coverage": 0.8587
+        },
+        {
+          "hex": "#2f2517",
+          "coverage": 0.0961
+        },
+        {
+          "hex": "#581d29",
+          "coverage": 0.0172
+        },
+        {
+          "hex": "#7c705e",
+          "coverage": 0.0141
+        },
+        {
+          "hex": "#a49684",
+          "coverage": 0.0139
+        }
+      ],
+      "detail": {
+        "energy": 55.799
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 3,
+          "glyphs": 99,
+          "capHeightPx": 16.2,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6783,
+          "advTall": 0.6012,
+          "advX": 0.6783,
+          "gap": 0.1233,
+          "xRatio": 0.7056,
+          "stemW": 0.2331,
+          "contrast": 1.3648,
+          "serif": 0.6067,
+          "densTall": 0.5967,
+          "densX": 0.6755,
+          "weight": 0.5967
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "authority-card",
+      "kind": "chrome",
+      "note": "Outfitted contact card: off-white ground, 2.5px dark border, faint ON REPEAT overprint top right.",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.5465,
+        "y": 0.6988,
+        "w": 0.3563,
+        "h": 0.0614
+      },
+      "px": {
+        "x": 787,
+        "y": 3529,
+        "w": 513,
+        "h": 310
+      },
+      "aspect": 1.6548,
+      "palette": [
+        {
+          "hex": "#f8e8d8",
+          "coverage": 0.9003
+        },
+        {
+          "hex": "#571828",
+          "coverage": 0.0524
+        },
+        {
+          "hex": "#292811",
+          "coverage": 0.0359
+        },
+        {
+          "hex": "#331a19",
+          "coverage": 0.0084
+        },
+        {
+          "hex": "#c6bbab",
+          "coverage": 0.003
+        }
+      ],
+      "detail": {
+        "energy": 16.3352
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": true
+      }
+    },
+    {
+      "id": "auth-lbl",
+      "kind": "text",
+      "note": "Mono label AUTORIDAD EMISORA at card top.",
+      "grid": null,
+      "parentId": "authority-card",
+      "box": {
+        "x": 0.5715,
+        "y": 0.7055,
+        "w": 0.3063,
+        "h": 0.003
+      },
+      "px": {
+        "x": 823,
+        "y": 3563,
+        "w": 441,
+        "h": 15
+      },
+      "aspect": 29.4,
+      "palette": [
+        {
+          "hex": "#f7e8d8",
+          "coverage": 0.9361
+        },
+        {
+          "hex": "#b7af99",
+          "coverage": 0.0327
+        },
+        {
+          "hex": "#8b8671",
+          "coverage": 0.0299
+        },
+        {
+          "hex": "#686848",
+          "coverage": 0.0014
+        }
+      ],
+      "detail": {
+        "energy": 20.7517
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 16,
+          "capHeightPx": 8.3,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.8403,
+          "advTall": 0.8403,
+          "advX": null,
+          "gap": 0.4802,
+          "xRatio": null,
+          "stemW": 0.2034,
+          "contrast": 1.1398,
+          "serif": 0.3228,
+          "densTall": 0.563,
+          "densX": null,
+          "weight": 0.563
+        },
+        "widthClass": "wide",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "auth-mail",
+      "kind": "text",
+      "note": "Heavy mono email onrepeattco@gmail.com.",
+      "grid": null,
+      "parentId": "authority-card",
+      "box": {
+        "x": 0.5715,
+        "y": 0.7105,
+        "w": 0.3063,
+        "h": 0.0053
+      },
+      "px": {
+        "x": 823,
+        "y": 3588,
+        "w": 441,
+        "h": 27
+      },
+      "aspect": 16.3333,
+      "palette": [
+        {
+          "hex": "#f7e8d8",
+          "coverage": 0.7118
+        },
+        {
+          "hex": "#2c2919",
+          "coverage": 0.1745
+        },
+        {
+          "hex": "#2a1a18",
+          "coverage": 0.046
+        },
+        {
+          "hex": "#c4baac",
+          "coverage": 0.0343
+        },
+        {
+          "hex": "#595044",
+          "coverage": 0.0335
+        }
+      ],
+      "detail": {
+        "energy": 91.639
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 21,
+          "capHeightPx": 18.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.8004,
+          "advTall": 0.414,
+          "advX": 0.828,
+          "gap": 0.1104,
+          "xRatio": 0.7169,
+          "stemW": 0.2803,
+          "contrast": 1.5125,
+          "serif": 0.9258,
+          "densTall": 0.761,
+          "densX": 0.7204,
+          "weight": 0.761
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "auth-cta",
+      "kind": "control",
+      "note": "Burgundy pill button CONTÁCTANOS with dark border.",
+      "grid": null,
+      "parentId": "authority-card",
+      "box": {
+        "x": 0.5715,
+        "y": 0.7202,
+        "w": 0.1396,
+        "h": 0.0107
+      },
+      "px": {
+        "x": 823,
+        "y": 3637,
+        "w": 201,
+        "h": 54
+      },
+      "aspect": 3.7222,
+      "palette": [
+        {
+          "hex": "#571928",
+          "coverage": 0.789
+        },
+        {
+          "hex": "#f4e0d0",
+          "coverage": 0.0992
+        },
+        {
+          "hex": "#3c1d1c",
+          "coverage": 0.0805
+        },
+        {
+          "hex": "#83635c",
+          "coverage": 0.0161
+        },
+        {
+          "hex": "#e3bcb8",
+          "coverage": 0.0153
+        }
+      ],
+      "detail": {
+        "energy": 21.4446
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "prior-band",
+      "kind": "chrome",
+      "note": "Near-black section band holding the prior-entries artist bill.",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0,
+        "y": 0.7784,
+        "w": 1,
+        "h": 0.0602
+      },
+      "px": {
+        "x": 0,
+        "y": 3931,
+        "w": 1440,
+        "h": 304
+      },
+      "aspect": 4.7368,
+      "palette": [
+        {
+          "hex": "#282818",
+          "coverage": 0.8536
+        },
+        {
+          "hex": "#e7d7c4",
+          "coverage": 0.1023
+        },
+        {
+          "hex": "#281817",
+          "coverage": 0.0279
+        },
+        {
+          "hex": "#a29282",
+          "coverage": 0.0091
+        },
+        {
+          "hex": "#625343",
+          "coverage": 0.0071
+        }
+      ],
+      "detail": {
+        "energy": 40.0392
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "prior-lbl",
+      "kind": "text",
+      "note": "Centered gold mono label ENTRADAS PREVIAS · LA ESCENA QUE CUBRIMOS.",
+      "grid": null,
+      "parentId": "prior-band",
+      "box": {
+        "x": 0,
+        "y": 0.7891,
+        "w": 1,
+        "h": 0.003
+      },
+      "px": {
+        "x": 0,
+        "y": 3985,
+        "w": 1440,
+        "h": 15
+      },
+      "aspect": 96,
+      "palette": [
+        {
+          "hex": "#292818",
+          "coverage": 0.9153
+        },
+        {
+          "hex": "#291817",
+          "coverage": 0.0525
+        },
+        {
+          "hex": "#635642",
+          "coverage": 0.0321
+        }
+      ],
+      "detail": {
+        "energy": 2.7453
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 36,
+          "capHeightPx": 8.3,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.7515,
+          "advTall": 0.7515,
+          "advX": null,
+          "gap": 0.5411,
+          "xRatio": null,
+          "stemW": 0.2038,
+          "contrast": 1.1614,
+          "serif": 0.2976,
+          "densTall": 0.5514,
+          "densX": null,
+          "weight": 0.5514
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "prior-names",
+      "kind": "text",
+      "note": "Three centered lines of cream condensed artist names separated by gold dots.",
+      "grid": null,
+      "parentId": "prior-band",
+      "box": {
+        "x": 0,
+        "y": 0.796,
+        "w": 1,
+        "h": 0.0311
+      },
+      "px": {
+        "x": 0,
+        "y": 4020,
+        "w": 1440,
+        "h": 157
+      },
+      "aspect": 9.172,
+      "palette": [
+        {
+          "hex": "#282818",
+          "coverage": 0.7388
+        },
+        {
+          "hex": "#e7d7c4",
+          "coverage": 0.1933
+        },
+        {
+          "hex": "#281817",
+          "coverage": 0.0409
+        },
+        {
+          "hex": "#a09382",
+          "coverage": 0.0182
+        },
+        {
+          "hex": "#6a5e4e",
+          "coverage": 0.0089
+        }
+      ],
+      "detail": {
+        "energy": 82.048
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 3,
+          "glyphs": 78,
+          "capHeightPx": 32.4,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.9231,
+          "advTall": 0.9231,
+          "advX": null,
+          "gap": 0.1538,
+          "xRatio": null,
+          "stemW": 0.3145,
+          "contrast": 1.3373,
+          "serif": 0.9991,
+          "densTall": 0.7151,
+          "densX": null,
+          "weight": 0.7151
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "footer",
+      "kind": "chrome",
+      "note": "Existing Next.js footer rendered by code: giant wordmark, tagline, link columns, social icons and legal row; ships unchanged.",
+      "grid": null,
+      "codeDrawn": true,
+      "container": true,
+      "box": {
+        "x": 0,
+        "y": 0.8386,
+        "w": 1,
+        "h": 0.1614
+      },
+      "px": {
+        "x": 0,
+        "y": 4235,
+        "w": 1440,
+        "h": 815
+      },
+      "aspect": 1.7669,
+      "palette": [
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.7449
+        },
+        {
+          "hex": "#080808",
+          "coverage": 0.2449
+        },
+        {
+          "hex": "#5a6058",
+          "coverage": 0.0045
+        },
+        {
+          "hex": "#888888",
+          "coverage": 0.0033
+        },
+        {
+          "hex": "#b9b9b9",
+          "coverage": 0.0025
+        }
+      ],
+      "detail": {
+        "energy": 29.083
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    }
+  ],
+  "compSha256": "7459370cdf345626c1c493e4e972e98b7a8628c6fa2d42df4f3cd90e52d8be2e",
+  "regionsSource": {
+    "path": "regions.json",
+    "sha256": "082f969a1e41b7669d7f23500f640635dbc8aa4a3313652a817603964238908a"
+  }
+}

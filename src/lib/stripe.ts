@@ -13,44 +13,44 @@ export const SERVICE_PACKAGES = [
   {
     id: 'starter',
     name: 'Starter',
-    description: 'Perfect for trying out our video content',
+    description: 'Ideal para probar nuestro contenido en video',
     price: 299,
     features: [
-      '1 TikTok video',
-      'Professional editing',
-      'Music licensing included',
-      '1 revision round',
-      '5-day delivery'
+      '1 video para TikTok',
+      'Edición profesional',
+      'Licencia musical incluida',
+      '1 ronda de revisiones',
+      'Entrega en 5 días'
     ]
   },
   {
     id: 'creator',
     name: 'Creator',
-    description: 'Best value for growing your presence',
+    description: 'La mejor relación para hacer crecer tu presencia',
     price: 799,
     popular: true,
     features: [
-      '3 TikTok videos',
-      'Professional editing',
-      'Music licensing included',
-      '2 revision rounds',
-      'Trending audio selection',
-      '7-day delivery'
+      '3 videos para TikTok',
+      'Edición profesional',
+      'Licencia musical incluida',
+      '2 rondas de revisiones',
+      'Selección de audio en tendencia',
+      'Entrega en 7 días'
     ]
   },
   {
     id: 'brand',
     name: 'Brand',
-    description: 'Full-scale content production',
+    description: 'Producción de contenido a escala',
     price: 1999,
     features: [
-      '8 TikTok videos',
-      'Premium editing & effects',
-      'Music licensing included',
-      'Unlimited revisions',
-      'Dedicated creative director',
-      'Priority support',
-      '14-day delivery'
+      '8 videos para TikTok',
+      'Edición y efectos premium',
+      'Licencia musical incluida',
+      'Revisiones ilimitadas',
+      'Director creativo dedicado',
+      'Soporte prioritario',
+      'Entrega en 14 días'
     ]
   }
 ] as const

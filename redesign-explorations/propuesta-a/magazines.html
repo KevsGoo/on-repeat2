@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magazines — On Repeat · Propuesta A</title>
+    <meta name="description" content="Magazines diseñados como objetos editoriales. Prototipo A." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-proto="a" data-view="magazines">
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <header class="masthead" data-nav>
+      <div class="wrap">
+        <div class="masthead__bar">
+          <a class="brand" href="index.html" aria-label="On Repeat — inicio">
+            <img src="../assets/on-repeat-logo.png" alt="" width="40" height="40" />
+            <span>On Repeat</span>
+          </a>
+          <nav class="nav" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="videos.html">Videos</a><a href="magazines.html" aria-current="page">Magazines</a><a href="index.html#archivo">Cover</a><a href="produccion.html">Producción</a></nav>
+          <div class="masthead__tools">
+            <a class="masthead__talk" href="mailto:onrepeattco@gmail.com">Hablemos</a>
+            <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">
+              <span aria-hidden="true"></span>
+              <span class="sr-only">Abrir menú</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="masthead__edition">
+          <p><b>Edición N.º 01</b> · Registro 2026</p>
+          <p>Bogotá, Colombia · Medio musical y productora audiovisual</p>
+          <p>Contenido de conciertos, magazines y cultura urbana</p>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobile-nav" data-nav-panel>
+        <nav aria-label="Navegación móvil"><a href="index.html">Inicio <span aria-hidden="true">→</span></a><a href="videos.html">Videos <span aria-hidden="true">→</span></a><a href="magazines.html" aria-current="page">Magazines <span aria-hidden="true">→</span></a><a href="index.html#archivo">Cover <span aria-hidden="true">→</span></a><a href="produccion.html">Producción <span aria-hidden="true">→</span></a></nav>
+        <div class="mobile-nav__foot">
+          <a class="btn btn--cherry" href="produccion.html">Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
+          <a class="btn" href="mailto:onrepeattco@gmail.com">onrepeattco@gmail.com</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <div class="page-head__meta">
+          <span>Archivo editorial</span>
+          <span data-count="magazines" data-suffix="ediciones"></span>
+          <span>Edición impresa</span>
+        </div>
+        <h1>Magazines</h1>
+        <div class="page-head__intro">
+          <p>Magazines diseñados como objetos editoriales. Portada, artista y una historia que se hojea, no un feed de noticias.</p>
+          <a class="link" href="videos.html">Ver videos <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom: clamp(2.5rem, 6vw, 4.5rem)">
+      <div class="issue-grid" id="magazine-grid" data-reveal></div>
+      <p class="kicker" style="margin-top: 1.4rem; opacity: 0.65">Toca una portada para leer la edición</p>
+
+      <div style="margin-top: clamp(2.5rem, 6vw, 4rem)">
+        <div class="index-archive__head" style="border-top: 1px solid var(--ink)">
+          <h2>Archivo visual</h2>
+          <a class="link" href="index.html#archivo">Ver portadas <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="cover-grid" id="cover-grid" data-limit="6" data-reveal></div>
+      </div>
+    </section>
+
+    <div data-edition-modal></div>
+
+    
+  <section class="contact-band">
+    <div class="wrap">
+      <p class="eyebrow" style="color: var(--bone)">Magazines · Edición impresa</p>
+      <h2>Cada edición, un objeto.</h2>
+      <p>Portada, artista y una historia que se hojea. Si tienes un lanzamiento o una historia que merece este formato, hablemos.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center">
+        <a class="btn btn--butter" href="mailto:onrepeattco@gmail.com">Contáctanos <span aria-hidden="true">→</span></a>
+        <a class="link" href="mailto:onrepeattco@gmail.com" style="border-color: var(--bone)">onrepeattco@gmail.com</a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__top">
+          <div>
+            <p class="footer__wordmark">ON<br />REPEAT</p>
+            <p class="footer__desc">Medio musical y productora audiovisual. Contenido de conciertos, magazines y cultura urbana desde Bogotá.</p>
+          </div>
+          <div class="footer__cols">
+            <div>
+              <h3>Explora</h3>
+              <a href="index.html">Inicio</a>
+              <a href="videos.html">Videos</a>
+              <a href="magazines.html">Magazines</a>
+              <a href="index.html#archivo">Cover</a>
+            </div>
+            <div>
+              <h3>Producción</h3>
+              <a href="produccion.html">Producción</a>
+              <a href="mailto:onrepeattco@gmail.com">Hablemos</a>
+              <a href="https://www.tiktok.com/@onrepeat.col" target="_blank" rel="noopener noreferrer">Videos en vivo</a>
+            </div>
+            <div>
+              <h3>Sigue</h3>
+              <a href="https://www.tiktok.com/@onrepeat.col" target="_blank" rel="noopener noreferrer">TikTok</a>
+              <a href="https://www.instagram.com/onrepeat.col/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://open.spotify.com/user/31h3wf3qxpang7mencnlcpr7j6jy" target="_blank" rel="noopener noreferrer">Spotify</a>
+            </div>
+            <div>
+              <h3>Contacto</h3>
+              <a href="mailto:onrepeattco@gmail.com">onrepeattco@gmail.com</a>
+              <a href="mailto:onrepeattco@gmail.com">@kevsgoo · @juliaanasep</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <span>© <span data-year></span> On Repeat · Prototipo de exploración</span>
+          <span>Bogotá · Colombia</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../data/content.js"></script>
+    <script src="../assets/views.js"></script>
+    <script src="../assets/base.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

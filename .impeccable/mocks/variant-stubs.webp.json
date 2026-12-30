@@ -1,0 +1,12 @@
+{
+  "slot": "variant-stubs",
+  "optionId": "variant-stubs",
+  "label": "Tira de Talones",
+  "model": "html+playwright (local render, no image API — credentials unavailable)",
+  "method": "html-comp",
+  "refs": [
+    ".impeccable/mocks/decision/challenger-passport.webp"
+  ],
+  "prompt": "Desktop web landing page for On Repeat, a Colombian music media and audiovisual production studio in Bogotá, rendered edge to edge as a finished screen with crisp readable text, no browser or device around it. A fan arriving from TikTok must grasp in seconds that On Repeat is present at every concert and take the action \"Ver videos\".\n\nWhat leads: the first content screen is one giant perforated ticket stub spanning the page — scalloped tear edges, a dashed tear line splitting a data board of the real metrics (1.4M views, 14.3% engagement, 95 videos en 180 días, 14,700 promedio) from a boarding-pass stub with barcode, seat-style proof cells (7,800 views/día, 3× vs TikTok, 11 ediciones, Bogotá) and a huge circular red ink stamp reading \"95 shows · 180 días sin pausas\" overprinted at an angle; the tagline and the primary action \"Ver videos\" sit on the stub face. Airmail red-and-blue borders frame the stack. Reading order below: each section is its own numbered tear-off stub (01 En vivo with the real show grid — Medellín DTMF, Cosa Nuestra, DONKBRN, Choliseo; 02 Todas las ediciones with the real covers as stamped visas; 03 La banda sonora; 04 Producción with onrepeattco@gmail.com), then the artist bill on navy — Clarent, Feid, STILLZ, BASSYY, Mora, Jay Wheeler, J Balvin, Ryan Castro, Eladio Carrión, Bad Bunny — the creators line Kevsgoo y Juliaanasep and @onrepeat.col; footer edge.\n\nVisual law: security-paper cream #F7F1E2 ground with faint guilloché, passport burgundy #6B1F2D and stamp navy #1E2A56 as inks, stamped red #B03A48 for the oversized stamp, airmail diagonals as the frame. Type voices: heavy condensed grotesk for headlines, plain grotesk for reading copy, OCR-B monospace for ticket data and barcodes. Signature: perforated tear edges and overprinted ink stamps. Frame: On Repeat wordmark and marquee hero at top, airmail strip, footer edge at the bottom.",
+  "size": "1440x4465"
+}

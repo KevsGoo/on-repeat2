@@ -96,7 +96,7 @@ export default function MobileSplashScreen() {
       <p
         style={{
           color: '#ffffff',
-          fontFamily: 'Inter, sans-serif',
+          fontFamily: 'var(--font-archivo), sans-serif',
           fontSize: 16,
           fontWeight: 800,
           letterSpacing: '0.12em',

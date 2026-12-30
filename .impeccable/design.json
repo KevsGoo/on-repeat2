@@ -1,0 +1,584 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-07T00:00:00.000Z",
+ "title": "On Repeat \u2014 Design System Sidecar",
+ "extensions": {
+  "colorMeta": {
+   "canvas-black": {
+    "displayName": "Canvas Black",
+    "role": "Primary page background across marketing pages",
+    "canonical": "#000000",
+    "tonalRamp": [
+     "#0b0b0b",
+     "#242424",
+     "#404040",
+     "#5d5d5d",
+     "#7d7d7d",
+     "#9e9e9e",
+     "#c4c4c4",
+     "#eeeeee"
+    ]
+   },
+   "surface-1": {
+    "displayName": "Surface 1",
+    "role": "First step above canvas \u2014 alternating section bands",
+    "canonical": "#0A0A0A",
+    "tonalRamp": [
+     "#0b0b0b",
+     "#242424",
+     "#404040",
+     "#5d5d5d",
+     "#7d7d7d",
+     "#9e9e9e",
+     "#c4c4c4",
+     "#eeeeee"
+    ]
+   },
+   "surface-2": {
+    "displayName": "Surface 2",
+    "role": "Second step above canvas \u2014 hover state of link rows",
+    "canonical": "#121212",
+    "tonalRamp": [
+     "#0b0b0b",
+     "#242424",
+     "#404040",
+     "#5d5d5d",
+     "#7d7d7d",
+     "#9e9e9e",
+     "#c4c4c4",
+     "#eeeeee"
+    ]
+   },
+   "surface-3": {
+    "displayName": "Surface 3",
+    "role": "Card and link-row background (#181818)",
+    "canonical": "#181818",
+    "tonalRamp": [
+     "#0b0b0b",
+     "#242424",
+     "#404040",
+     "#5d5d5d",
+     "#7d7d7d",
+     "#9e9e9e",
+     "#c4c4c4",
+     "#eeeeee"
+    ]
+   },
+   "border-charcoal": {
+    "displayName": "Border Charcoal",
+    "role": "1px dividers and borders on black (#282828)",
+    "canonical": "#282828",
+    "tonalRamp": [
+     "#0b0b0b",
+     "#242424",
+     "#404040",
+     "#5d5d5d",
+     "#7d7d7d",
+     "#9e9e9e",
+     "#c4c4c4",
+     "#eeeeee"
+    ]
+   },
+   "ink": {
+    "displayName": "Ink",
+    "role": "Primary text, inverted cards, primary CTA fill",
+    "canonical": "#FFFFFF",
+    "tonalRamp": [
+     "#0b0b0b",
+     "#242424",
+     "#404040",
+     "#5d5d5d",
+     "#7d7d7d",
+     "#9e9e9e",
+     "#c4c4c4",
+     "#eeeeee"
+    ]
+   },
+   "ink-muted": {
+    "displayName": "Ink Muted",
+    "role": "Secondary text and captions (#A7A7A7)",
+    "canonical": "#A7A7A7",
+    "tonalRamp": [
+     "#0b0b0b",
+     "#242424",
+     "#404040",
+     "#5d5d5d",
+     "#7d7d7d",
+     "#9e9e9e",
+     "#c4c4c4",
+     "#eeeeee"
+    ]
+   },
+   "accent-blue": {
+    "displayName": "Concert Blue",
+    "role": "Marketing accent \u2014 icon badges and collaboration panel (#82B1FF)",
+    "canonical": "#82B1FF",
+    "tonalRamp": [
+     "#000431",
+     "#001f56",
+     "#173c7c",
+     "#325ca2",
+     "#507cc6",
+     "#739fe8",
+     "#9bc5ff",
+     "#cbf0ff"
+    ]
+   },
+   "accent-violet": {
+    "displayName": "Legal Violet",
+    "role": "Accent for legal pages and program links (#AF77F5)",
+    "canonical": "#AF77F5",
+    "tonalRamp": [
+     "#190039",
+     "#350060",
+     "#531689",
+     "#7338b1",
+     "#935bd6",
+     "#b47ff8",
+     "#d8a9ff",
+     "#ffd8ff"
+    ]
+   },
+   "spotify-deep": {
+    "displayName": "Spotify Deep",
+    "role": "Playlist section gradient start/end (#0A1A0A)",
+    "canonical": "#0A1A0A",
+    "tonalRamp": [
+     "#040e04",
+     "#1a281a",
+     "#344534",
+     "#516350",
+     "#70836f",
+     "#91a590",
+     "#b8cab7",
+     "#e4f4e3"
+    ]
+   },
+   "spotify-mid": {
+    "displayName": "Spotify Mid",
+    "role": "Playlist section gradient midpoint (#1A3D1A)",
+    "canonical": "#1A3D1A",
+    "tonalRamp": [
+     "#001000",
+     "#0f2b0f",
+     "#284928",
+     "#446843",
+     "#638962",
+     "#85aa83",
+     "#accfab",
+     "#daf9d8"
+    ]
+   },
+   "form-background": {
+    "displayName": "Form Background",
+    "role": "shadcn layer page background (admin/forms)",
+    "canonical": "oklch(15% 0.01 260)",
+    "tonalRamp": [
+     "oklch(15% 0.007 260.0)",
+     "oklch(26% 0.009 260.0)",
+     "oklch(37% 0.009 260.0)",
+     "oklch(48% 0.010 260.0)",
+     "oklch(59% 0.010 260.0)",
+     "oklch(70% 0.010 260.0)",
+     "oklch(82% 0.009 260.0)",
+     "oklch(95% 0.007 260.0)"
+    ]
+   },
+   "form-foreground": {
+    "displayName": "Form Foreground",
+    "role": "shadcn layer primary text",
+    "canonical": "oklch(95% 0.01 260)",
+    "tonalRamp": [
+     "oklch(15% 0.007 260.0)",
+     "oklch(26% 0.009 260.0)",
+     "oklch(37% 0.009 260.0)",
+     "oklch(48% 0.010 260.0)",
+     "oklch(59% 0.010 260.0)",
+     "oklch(70% 0.010 260.0)",
+     "oklch(82% 0.009 260.0)",
+     "oklch(95% 0.007 260.0)"
+    ]
+   },
+   "form-card": {
+    "displayName": "Form Card",
+    "role": "shadcn layer card/popover surface",
+    "canonical": "oklch(20% 0.015 260)",
+    "tonalRamp": [
+     "oklch(15% 0.011 260.0)",
+     "oklch(26% 0.013 260.0)",
+     "oklch(37% 0.014 260.0)",
+     "oklch(48% 0.015 260.0)",
+     "oklch(59% 0.015 260.0)",
+     "oklch(70% 0.014 260.0)",
+     "oklch(82% 0.013 260.0)",
+     "oklch(95% 0.011 260.0)"
+    ]
+   },
+   "form-primary": {
+    "displayName": "Form Primary",
+    "role": "shadcn layer primary action fill (buttons, focus rings)",
+    "canonical": "oklch(55% 0.12 260)",
+    "tonalRamp": [
+     "oklch(15% 0.090 260.0)",
+     "oklch(26% 0.103 260.0)",
+     "oklch(37% 0.113 260.0)",
+     "oklch(48% 0.119 260.0)",
+     "oklch(59% 0.120 260.0)",
+     "oklch(70% 0.115 260.0)",
+     "oklch(82% 0.105 260.0)",
+     "oklch(95% 0.090 260.0)"
+    ]
+   },
+   "form-primary-fg": {
+    "displayName": "Form Primary Foreground",
+    "role": "Text on form-primary fills",
+    "canonical": "oklch(95% 0.02 260)",
+    "tonalRamp": [
+     "oklch(15% 0.015 260.0)",
+     "oklch(26% 0.017 260.0)",
+     "oklch(37% 0.019 260.0)",
+     "oklch(48% 0.020 260.0)",
+     "oklch(59% 0.020 260.0)",
+     "oklch(70% 0.019 260.0)",
+     "oklch(82% 0.017 260.0)",
+     "oklch(95% 0.015 260.0)"
+    ]
+   },
+   "form-accent": {
+    "displayName": "Form Accent",
+    "role": "shadcn layer interactive accent (hover states)",
+    "canonical": "oklch(60% 0.09 260)",
+    "tonalRamp": [
+     "oklch(15% 0.068 260.0)",
+     "oklch(26% 0.077 260.0)",
+     "oklch(37% 0.085 260.0)",
+     "oklch(48% 0.089 260.0)",
+     "oklch(59% 0.090 260.0)",
+     "oklch(70% 0.086 260.0)",
+     "oklch(82% 0.078 260.0)",
+     "oklch(95% 0.068 260.0)"
+    ]
+   },
+   "form-border": {
+    "displayName": "Form Border",
+    "role": "shadcn layer borders and inputs",
+    "canonical": "oklch(22% 0.01 260)",
+    "tonalRamp": [
+     "oklch(15% 0.007 260.0)",
+     "oklch(26% 0.009 260.0)",
+     "oklch(37% 0.009 260.0)",
+     "oklch(48% 0.010 260.0)",
+     "oklch(59% 0.010 260.0)",
+     "oklch(70% 0.010 260.0)",
+     "oklch(82% 0.009 260.0)",
+     "oklch(95% 0.007 260.0)"
+    ]
+   },
+   "form-muted-fg": {
+    "displayName": "Form Muted Foreground",
+    "role": "shadcn layer placeholder and secondary text",
+    "canonical": "oklch(70% 0.01 260)",
+    "tonalRamp": [
+     "oklch(15% 0.007 260.0)",
+     "oklch(26% 0.009 260.0)",
+     "oklch(37% 0.009 260.0)",
+     "oklch(48% 0.010 260.0)",
+     "oklch(59% 0.010 260.0)",
+     "oklch(70% 0.010 260.0)",
+     "oklch(82% 0.009 260.0)",
+     "oklch(95% 0.007 260.0)"
+    ]
+   },
+   "rb-tangerine": {
+    "displayName": "Rainbow Tangerine",
+    "role": "Home body CTA pill fill",
+    "canonical": "#ff8a00",
+    "tonalRamp": [
+     "#ff8a00",
+     "#f07d00"
+    ]
+   },
+   "rb-pink": {
+    "displayName": "Rainbow Hot Pink",
+    "role": "Home body secondary CTA pill fill",
+    "canonical": "#ff54bb",
+    "tonalRamp": [
+     "#ff54bb",
+     "#f03da8"
+    ]
+   },
+   "rb-mark-yellow": {
+    "displayName": "Rainbow Mark Yellow",
+    "role": "Yellow band of the white-tile rainbow mark",
+    "canonical": "#ffd23e",
+    "tonalRamp": [
+     "#ffd23e"
+    ]
+   },
+   "rb-mark-green": {
+    "displayName": "Rainbow Mark Green",
+    "role": "Green band of the white-tile rainbow mark",
+    "canonical": "#37d67a",
+    "tonalRamp": [
+     "#37d67a"
+    ]
+   },
+   "rb-prism": {
+    "displayName": "Prism Wash",
+    "role": "En vivo section backdrop gradient",
+    "canonical": "#45d4ff",
+    "tonalRamp": [
+     "#45d4ff",
+     "#a5e9ff",
+     "#ffd2e6",
+     "#ecdcff",
+     "#eaf3ff"
+    ]
+   },
+   "rb-cotton": {
+    "displayName": "Cotton Sky",
+    "role": "Produccion section backdrop gradient",
+    "canonical": "#3fe9c8",
+    "tonalRamp": [
+     "#3fe9c8",
+     "#c9bcf4"
+    ]
+   },
+   "rb-lavender": {
+    "displayName": "Lavender Mist",
+    "role": "Magazine rail section backdrop gradient",
+    "canonical": "#5f9dff",
+    "tonalRamp": [
+     "#5f9dff",
+     "#cdd9ff"
+    ]
+   },
+   "rb-coral": {
+    "displayName": "Coral",
+    "role": "Social section backdrop gradient",
+    "canonical": "#ff5a2e",
+    "tonalRamp": [
+     "#ff5a2e",
+     "#ff2e9a"
+    ]
+   },
+   "rb-inset-depth": {
+    "displayName": "Inset depth",
+    "role": "Inset highlight inside white tiles, never a drop shadow",
+    "canonical": "rgba(2, 2, 20, 0.06)",
+    "tonalRamp": [
+     "rgba(2, 2, 20, 0.06)"
+    ]
+   },
+   "email-neutral": {
+    "displayName": "Email neutral",
+    "role": "Plain neutrals for mail-client compatibility",
+    "canonical": "#bbbbbb",
+    "tonalRamp": [
+     "#bbbbbb",
+     "#666666"
+    ]
+   },
+   "splash-glitch": {
+    "displayName": "Splash glitch",
+    "role": "Chromatic-aberration accents, splash not rendered",
+    "canonical": "rgba(255,0,0,0.3)",
+    "tonalRamp": [
+     "rgba(255,0,0,0.3)",
+     "rgba(0,255,255,0.3)"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "display": "Hero headline \u2014 the loudest voice; used once per page, always over scrimmed media",
+   "headline": "Section titles \u2014 editorial anchors that open each block of the page",
+   "title": "Card and sub-block titles \u2014 one step under headline, inside containers",
+   "body": "Reading text \u2014 1.6 line-height, constrained measure by container",
+   "label": "Eyebrows, metadata and pill labels \u2014 uppercase with wide tracking is its signature"
+  },
+  "shadows": [
+   {
+    "name": "Glass Header",
+    "value": "0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08)",
+    "purpose": "The only elevated surface on the site: fixed header in scrolled state, paired with backdrop blur(24px) saturate(180%)"
+   },
+   {
+    "name": "Admin Card",
+    "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+    "purpose": "shadcn preset shadow-sm \u2014 cards in admin/forms only; marketing surfaces stay flat"
+   }
+  ],
+  "motion": [
+   {
+    "name": "ease-flat",
+    "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "purpose": "The single easing of the system \u2014 flat, no overshoot, no springs"
+   },
+   {
+    "name": "fade",
+    "value": "0.6s",
+    "purpose": "Section reveals and opacity transitions"
+   },
+   {
+    "name": "rise",
+    "value": "0.8s",
+    "purpose": "Entrance moves: opacity + translateY(24px), once only"
+   },
+   {
+    "name": "page",
+    "value": "0.35s",
+    "purpose": "Route transition crossfade (easeOut)"
+   },
+   {
+    "name": "hero-crossfade",
+    "value": "1.2s",
+    "purpose": "Hero gallery image crossfade \u2014 no displacement, pure fade"
+   },
+   {
+    "name": "micro",
+    "value": "0.2s",
+    "purpose": "Hover color/opacity changes on rows, pills, indicators"
+   },
+   {
+    "name": "rise-distance",
+    "value": "24px",
+    "purpose": "Max entrance displacement (20px for small items)"
+   },
+   {
+    "name": "reduced-motion",
+    "value": "hard cut",
+    "purpose": "prefers-reduced-motion: no reveals, no crossfades \u2014 content appears immediately"
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "sm",
+    "value": "640px",
+    "purpose": "Rarely used (1 occurrence) \u2014 mobile refinements only"
+   },
+   {
+    "name": "md",
+    "value": "768px",
+    "purpose": "Primary breakpoint (84 uses) \u2014 1\u21922 column shifts, type steps"
+   },
+   {
+    "name": "lg",
+    "value": "1024px",
+    "purpose": "Secondary breakpoint (28 uses) \u2014 2\u21924 column grids, desktop nav"
+   },
+   {
+    "name": "xl",
+    "value": "1280px",
+    "purpose": "Sparse (3 uses) \u2014 carousel width steps and wide layouts"
+   }
+  ],
+  "components": [
+   {
+    "kind": "button",
+    "refersTo": "button-cta",
+    "html": "<button class=\"ds-cta\">Enter</button>",
+    "css": ".ds-cta{display:inline-flex;align-items:center;justify-content:center;background:#ffffff;color:#000000;border:0;border-radius:6.25rem;padding:16px 40px;font-family:Inter,sans-serif;font-size:14px;font-weight:700;letter-spacing:0.02em;text-transform:uppercase;cursor:pointer;transition:background-color .2s ease-out}\n.ds-cta:hover{background:#e6e6e6}\n.ds-cta:focus-visible{outline:2px solid #ffffff;outline-offset:2px}"
+   },
+   {
+    "kind": "nav",
+    "refersTo": "nav-pill",
+    "html": "<nav class=\"ds-navpills\"><a class=\"ds-navpill is-active\" href=\"#\">Videos</a><a class=\"ds-navpill\" href=\"#\">Magazines</a></nav>",
+    "css": ".ds-navpills{display:flex;gap:4px}\n.ds-navpill{display:inline-flex;align-items:center;padding:8px 16px;border-radius:9999px;background:transparent;color:rgba(255,255,255,0.7);font-family:Inter,sans-serif;font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:background-color .2s ease-out,color .2s ease-out}\n.ds-navpill:hover{color:#ffffff;background:rgba(255,255,255,0.05)}\n.ds-navpill.is-active{background:rgba(255,255,255,0.1);color:#ffffff}\n.ds-navpill:focus-visible{outline:2px solid #ffffff;outline-offset:2px}"
+   },
+   {
+    "kind": "card",
+    "refersTo": "card-surface",
+    "html": "<article class=\"ds-card\"><h3 class=\"ds-card__title\">Conciertos en vivo</h3><p class=\"ds-card__body\">Cobertura directa desde el show.</p></article>",
+    "css": ".ds-card{display:flex;flex-direction:column;background:#181818;color:#ffffff;border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:24px;transition:background-color .2s ease-out}\n.ds-card:hover{background:#282828}\n.ds-card__title{margin:0 0 12px;font-family:Inter,sans-serif;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-0.02em}\n.ds-card__body{margin:0;font-family:Inter,sans-serif;font-size:16px;font-weight:400;line-height:1.6;color:#A7A7A7}"
+   },
+   {
+    "kind": "card",
+    "refersTo": "card-inverted",
+    "html": "<article class=\"ds-card-inv\"><h3 class=\"ds-card-inv__title\">M\u00e1s que fans</h3><p class=\"ds-card-inv__body\">Vivimos la m\u00fasica desde adentro.</p></article>",
+    "css": ".ds-card-inv{display:flex;flex-direction:column;background:#ffffff;color:#000000;border-radius:24px;padding:40px}\n.ds-card-inv__title{margin:0 0 auto;padding-bottom:48px;font-family:Inter,sans-serif;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:#000000}\n.ds-card-inv__body{margin:auto 0 0;font-family:Inter,sans-serif;font-size:16px;font-weight:400;line-height:1.6;color:#000000}"
+   },
+   {
+    "kind": "input",
+    "refersTo": "input-default",
+    "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"tu@correo.com\"></label>",
+    "css": ".ds-field{display:flex;flex-direction:column;gap:8px}\n.ds-field__label{font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#A7A7A7}\n.ds-input{height:36px;padding:4px 12px;border:1px solid oklch(22% 0.01 260);border-radius:16px;background:transparent;color:oklch(95% 0.01 260);font-family:Inter,sans-serif;font-size:16px;transition:box-shadow .15s ease-out,border-color .15s ease-out}\n.ds-input::placeholder{color:oklch(70% 0.01 260)}\n.ds-input:focus{outline:none;border-color:oklch(55% 0.12 260);box-shadow:0 0 0 3px oklch(55% 0.12 260 / 0.5)}\n.ds-input:disabled{opacity:.5;cursor:not-allowed}"
+   },
+   {
+    "kind": "card",
+    "refersTo": "modal-contact",
+    "html": "<div class=\"ds-modal-scrim\"><div class=\"ds-modal\" role=\"dialog\" aria-label=\"Contact\"><div class=\"ds-modal__head\"><span class=\"ds-modal__title\">Contact</span><button class=\"ds-modal__close\" aria-label=\"Close\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg></button></div><p class=\"ds-modal__body\">Cu\u00e9ntanos qu\u00e9 necesitas y te respondemos pronto.</p></div></div>",
+    "css": ".ds-modal-scrim{display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.8);padding:16px}\n.ds-modal{width:100%;max-width:512px;background:#000000;color:#ffffff;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px}\n.ds-modal__head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:32px}\n.ds-modal__title{font-family:Inter,sans-serif;font-size:24px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase}\n.ds-modal__close{display:inline-flex;padding:4px;background:transparent;border:1px solid rgba(255,255,255,0.2);border-radius:8px;color:#ffffff;cursor:pointer;transition:border-color .2s ease-out}\n.ds-modal__close:hover{border-color:#ffffff}\n.ds-modal__close:focus-visible{outline:2px solid #ffffff;outline-offset:2px}\n.ds-modal__body{margin:0;font-family:Inter,sans-serif;font-size:16px;line-height:1.6;color:#A7A7A7}"
+   },
+   {
+    "kind": "badge",
+    "refersTo": "button-cta-outline",
+    "html": "<span class=\"ds-chip\">Most Popular</span>",
+    "css": ".ds-chip{display:inline-flex;align-items:center;background:#ffffff;color:#000000;border-radius:9999px;padding:4px 16px;font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase}"
+   },
+   {
+    "kind": "button",
+    "refersTo": "button-primary",
+    "html": "<button class=\"ds-btn-primary\">Guardar</button>",
+    "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border:0;border-radius:16px;background:var(--color-primary, oklch(55% 0.12 260));color:var(--color-primary-foreground, oklch(95% 0.02 260));font-family:Inter,sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .15s ease-out,transform .15s ease-out}\n.ds-btn-primary:hover{background:color-mix(in oklab, var(--color-primary, oklch(55% 0.12 260)) 90%, black)}\n.ds-btn-primary:active{transform:scale(0.97)}\n.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab, var(--color-primary, oklch(55% 0.12 260)) 50%, transparent)}\n.ds-btn-primary:disabled{opacity:.5;pointer-events:none}"
+   }
+  ],
+  "narrative": {
+   "northStar": "El Muro de Concierto",
+   "overview": "El sistema se comporta como el muro de afiches frente a un concierto: un fondo negro absoluto (#000000) que no compite, sobre el cual la fotograf\u00eda y el video en vivo son los \u00fanicos portadores de color y emoci\u00f3n. La interfaz es la penumbra; el contenido es el show. Todo el chrome \u2014barras, botones, texto, bordes\u2014 se mantiene acrom\u00e1tico (blanco, gris #A7A7A7, carb\u00f3n #282828) para que cada imagen de concierto, cada car\u00e1tula de magazine y cada frame de TikTok sea el evento crom\u00e1tico de la pantalla.\n\nLa personalidad es nocturna y editorial: titulares enormes en Inter 900 con tracking cerrado, etiquetas en may\u00fasculas con tracking amplio (0.2\u20130.5em) como antet\u00edtulos de revista, y un ritmo de secciones pausado (120\u2013160px de respiro vertical) que hace leer la home como un n\u00famero de revista, no como un feed. La profundidad es plana: sin sombras sobre superficies oscuras, sin glows, sin rebotes \u2014la \u00fanica superficie elevada es el header de vidrio (glassmorphism) que aparece al hacer scroll. El movimiento obedece la doctrina \"Cassette + Savee\": fades planos, subidas de 24px, corte duro bajo prefers-reduced-motion.\n\nDos capas coexisten sin mezclarse: las p\u00e1ginas de marketing van a negro puro con hexes hardcodeados, mientras admin/formularios corren sobre la paleta OKLCH \u00edndigo del preset shadcn.",
+   "keyCharacteristics": [
+    "Negro absoluto como lienzo; el color vive solo en la media (fotos/videos/logo)",
+    "Una sola familia tipogr\u00e1fica: Inter (400/500/700/900); jerarqu\u00eda por peso, tama\u00f1o y caja",
+    "Geometr\u00eda de pastilla: CTAs, nav e indicadores en radio total (9999px / 100px); contenedores topan en 24px",
+    "Movimiento plano: fade \u22640.8s, rise 24px, ease cubic-bezier(0.23, 1, 0.32, 1), sin springs",
+    "Profundidad por escalonado tonal (#000 \u2192 #0A0A0A \u2192 #121212 \u2192 #181818) y bordes de 1px, no por sombras",
+    "Glass solo en el header fijo (rgba(255,255,255,0.08) + blur 24px saturate 180%)"
+   ],
+   "rules": [
+    {
+     "name": "The Photo Carries the Color Rule.",
+     "body": "El chrome de marketing es acrom\u00e1tico sin excepci\u00f3n. Si una pantalla necesita color, ese color entra por la imagen, el video o el logo \u2014nunca por fondos, botones o texto decorativos.",
+     "section": "colors"
+    },
+    {
+     "name": "The Two-Layer Rule.",
+     "body": "Las p\u00e1ginas de marketing usan la capa negro/blanco hex; admin y formularios usan la capa OKLCH \u00edndigo. Nunca se cruzan: sin \u00edndigo en la home, sin hex hardcodeado en el admin.",
+     "section": "colors"
+    },
+    {
+     "name": "The Single-Family Rule.",
+     "body": "Inter es la \u00fanica familia cargada. La jerarqu\u00eda se construye con peso (400/500/700/900), tama\u00f1o y caja \u2014no con una segunda fuente. Si aparece otra familia en pantalla, es una clase inerte, no una decisi\u00f3n viva.",
+     "section": "typography"
+    },
+    {
+     "name": "The Flat Surfaces Rule.",
+     "body": "Ninguna superficie oscura proyecta sombra. Profundidad = escalonado tonal + bordes de 1px + scrims. La \u00fanica sombra viva del sitio es la del header glass.",
+     "section": "elevation"
+    },
+    {
+     "name": "The Pill Rule.",
+     "body": "Tappable = pastilla (radio total o 100px). Contenedor = 24px. Nada intermedio decide su radio por s\u00ed mismo.",
+     "section": "shapes"
+    }
+   ],
+   "dos": [
+    "Mantener el lienzo negro (#000000) con tinta blanca y texto secundario #A7A7A7; el color entra por la media, no por el chrome.",
+    "Usar geometr\u00eda de pastilla (9999px/100px) en todo CTA e item de nav; contenedores de contenido a 24px.",
+    "Poner eyebrows/labels en caja alta con tracking de 0.2em\u20130.5em para la voz editorial.",
+    "Construir profundidad con la escalonado #000 \u2192 #0A0A0A \u2192 #121212 \u2192 #181818 y bordes de 1px (#282828 o white/10).",
+    "Scrimar siempre el media detr\u00e1s de texto: bg-black/40 m\u00ednimo en hero, bg-black/50 sobre video, gradiente 0.85 \u2192 0 en cards de magazine.",
+    "Mantener el movimiento plano: fades \u22640.8s, rise de 24px, ease cubic-bezier(0.23, 1, 0.32, 1), reveals una sola vez (once: true, margin: -100px), y corte duro bajo prefers-reduced-motion.",
+    "Respetar el container de 1440px con gutters de 24px y el ritmo de secci\u00f3n de 120/160px.",
+    "Conservar focus-visible con anillo de 3px en elementos interactivos (capa shadcn) y contrastes de texto \u22654.5:1."
+   ],
+   "donts": [
+    "No proyectar sombras, glows ni blur animado sobre superficies oscuras \u2014la \u00fanica sombra viva es la del header glass.",
+    "No animar con springs, rebotes ni scale-pop: la doctrina de movimiento es plana (fade + rise corto).",
+    "No asumir que una segunda tipograf\u00eda est\u00e1 cargada \u2014font-bebas/font-archivo son inertas hoy; verificar antes de dise\u00f1ar con ellas.",
+    "No cruzar capas: sin \u00edndigo OKLCH en las p\u00e1ginas de marketing ni hexes hardcodeados en admin/formularios.",
+    "No usar emojis como iconos \u2014iconos Lucide o SVG inline (qued\u00f3 un fallback \ud83d\udd17 en social-media.tsx como reliquia; no extenderlo).",
+    "No colocar texto sin scrim sobre fotos o video de concierto.",
+    "No usar bordes gruesos: el sistema solo conoce divisores de 1px."
+   ]
+  }
+ }
+}

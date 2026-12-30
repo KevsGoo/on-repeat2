@@ -1,6 +1,9 @@
-'use client';
-import { useState, useEffect } from 'react';
-import { requestNotificationPermission } from '@/lib/firebase';
+"use client";
+
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
+import { Button } from "glisse";
+import { requestNotificationPermission } from "@/lib/firebase";
 
 export default function NotificationPrompt() {
   const [show, setShow] = useState(false);
@@ -8,15 +11,29 @@ export default function NotificationPrompt() {
   const [accepted, setAccepted] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (
-        typeof Notification !== 'undefined' &&
-        Notification.permission === 'default'
-      ) {
+    if (typeof window === "undefined") return;
+    if (window.location.pathname.startsWith("/admin")) return;
+    if (window.location.pathname.startsWith("/checkout")) return;
+    if (typeof Notification === "undefined" || Notification.permission !== "default") return;
+
+    // Keep the cover clean: ask only after the visitor has engaged with the page.
+    let armed = false;
+    const arm = window.setTimeout(() => {
+      armed = true;
+    }, 2000);
+
+    const onScroll = () => {
+      if (armed && window.scrollY > 420) {
         setShow(true);
+        window.removeEventListener("scroll", onScroll);
       }
-    }, 3000);
-    return () => clearTimeout(timer);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(arm);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const handleAccept = async () => {
@@ -24,9 +41,9 @@ export default function NotificationPrompt() {
     try {
       const token = await requestNotificationPermission();
       if (token) {
-        await fetch('/api/save-token', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+        await fetch("/api/save-token", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token }),
         });
         setAccepted(true);
@@ -34,8 +51,8 @@ export default function NotificationPrompt() {
       } else {
         setShow(false);
       }
-    } catch (err) {
-      console.error('Error:', err);
+    } catch (error) {
+      console.error("Error:", error);
       setShow(false);
     }
     setLoading(false);
@@ -44,37 +61,44 @@ export default function NotificationPrompt() {
   if (!show) return null;
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md">
-      <div className="bg-zinc-900 border border-zinc-700 rounded-2xl p-6 shadow-2xl">
+    <div className="or-toast onrepeat fixed bottom-4 left-4 z-[70] w-[calc(100%-2rem)] max-w-sm">
+      <div
+        className="rounded-[var(--radius-cards)] border border-[var(--or-gallery-black)]/12 bg-[var(--or-paper-cream)] p-3 text-[var(--or-ink)]"
+        role="dialog"
+        aria-label="Notificaciones de On Repeat"
+      >
         {accepted ? (
-          <p className="text-center text-green-400 font-semibold">
-            ¡Notificaciones activadas!
+          <p className="or-mono text-[12px] leading-[1.4] tracking-[0.36px]">
+            Notificaciones activadas
           </p>
         ) : (
-          <>
-            <div className="flex items-center gap-3 mb-3">
-              <span className="text-2xl"></span>
-              <h3 className="text-white font-bold text-lg">On Repeat</h3>
+          <div className="flex items-center gap-3">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--or-rust)]" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <p className="or-mono text-[12px] leading-[1.2] tracking-[0.36px] opacity-55">
+                Notificaciones
+              </p>
+              <p className="or-saans mt-0.5 text-[0.78rem] leading-[1.4]">
+                Nuevos conciertos y videos
+              </p>
             </div>
-            <p className="text-gray-400 text-sm mb-5">
-              Activa las notificaciones para ser el primero en enterarte de nuevos conciertos, videos y contenido exclusivo.
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShow(false)}
-                className="flex-1 py-3 rounded-xl border border-zinc-600 text-gray-400 text-sm hover:border-zinc-400 transition"
-              >
-                Ahora no
-              </button>
-              <button
-                onClick={handleAccept}
-                disabled={loading}
-                className="flex-1 py-3 rounded-xl bg-white text-black font-bold text-sm hover:bg-gray-200 transition disabled:opacity-50"
-              >
-                {loading ? 'Activando...' : 'Activar'}
-              </button>
-            </div>
-          </>
+            <Button
+              variant="filled"
+              tint="var(--or-rust)"
+              loading={loading}
+              className="or-glisse"
+              onClick={handleAccept}
+            >
+              Activar
+            </Button>
+            <Button
+              variant="glass"
+              size="sm"
+              icon={<X aria-hidden="true" />}
+              onClick={() => setShow(false)}
+              aria-label="Cerrar notificaciones"
+            />
+          </div>
         )}
       </div>
     </div>

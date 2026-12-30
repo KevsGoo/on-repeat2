@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@supabase/supabase-js"
-import { resend } from "@/lib/resend"
+import { getResend } from "@/lib/resend"
 import NewsletterEmail from "@/emails/NewsletterEmail"
 
 // Cliente de Supabase con permisos de servicio, solo para uso server-side.
@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
         }),
       }))
 
-      const { data, error } = await resend.batch.send(emails)
+      const { data, error } = await getResend().batch.send(emails)
 
       if (error) {
         console.error("Error enviando lote:", error)

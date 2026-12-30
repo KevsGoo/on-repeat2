@@ -1,78 +1,125 @@
-"use client"
+"use client";
 
-import { motion } from 'framer-motion'
-import { Music, Instagram, Twitter, ExternalLink } from 'lucide-react'
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Instagram } from "lucide-react";
+import { displayImageUrl } from "@/lib/images";
+import { supabase } from "@/lib/supabase";
 
-const getIcon = (platform: string) => {
-  const platformLower = platform.toLowerCase()
-  if (platformLower.includes('tiktok')) return <Music className="h-12 w-12" />
-  if (platformLower.includes('instagram')) return <Instagram className="h-12 w-12" />
-  if (platformLower.includes('twitter') || platformLower.includes('x')) return <Twitter className="h-12 w-12" />
-  if (platformLower.includes('spotify')) return <ExternalLink className="h-12 w-12" />
-  return <div className="text-4xl">🔗</div>
-}
-
-const socialLinks = [
+const team = [
   {
-    id: 'kevsgoo',
-    platform: 'Instagram - kevsgoo',
-    url: 'https://www.instagram.com/kevsgoo/',
+    name: "KEVSGOO",
+    handle: "@kevsgoo",
+    href: "https://www.instagram.com/kevsgoo/",
+    cardClass: "bg-[var(--rb-tangerine)]",
   },
   {
-    id: 'juliaanasep',
-    platform: 'Instagram - juliaanasep',
-    url: 'https://www.instagram.com/juliaanasep/',
-  }
-]
+    name: "JULIAANASEP",
+    handle: "@juliaanasep",
+    href: "https://www.instagram.com/juliaanasep/",
+    cardClass: "bg-[var(--rb-pink)]",
+  },
+];
+
+interface CoverImage {
+  id: string;
+  image_url: string;
+  title: string | null;
+}
+
+/**
+ * Instagram follow row: label plus outbound link. The photo rail was
+ * removed by design (live session ff0fc9f4, variant "eliminación total").
+ */
+function CoverStrip() {
+  const [images, setImages] = useState<CoverImage[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    const fetchImages = async () => {
+      const { data } = await supabase
+        .from("cover_images")
+        .select("id,image_url,title")
+        .eq("is_visible", true)
+        .order("position");
+      if (!active) return;
+      if (data) setImages(data as CoverImage[]);
+    };
+    fetchImages();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (images.length === 0) return null;
+
+  return (
+    <div className="relative mt-10 md:mt-12">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 pb-4">
+        <p className="text-[16px] font-semibold leading-[1.2] text-[var(--rb-stone)]">
+          Síguenos — @onrepeat.col
+        </p>
+        <a
+          href="https://www.instagram.com/onrepeat.col/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[16px] font-bold leading-[1.2] text-[var(--rb-tangerine)] transition-colors hover:text-[var(--rb-pink)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[var(--rb-tangerine)]"
+        >
+          Instagram ↗
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export function SocialMediaSection() {
   return (
-    <section id="social-media" className="bg-black py-[120px] md:py-[160px]">
-      <div className="container mx-auto px-6 max-w-[1440px]">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-16 text-center"
-        >
-          <h2 className="mb-4 font-display text-[48px] md:text-[64px] font-black tracking-wider text-white">
-            Creado por:
+    <section id="social-media" className="rb-sans overflow-hidden bg-white py-20 text-[var(--rb-ink)] md:py-24">
+      <div className="mx-auto max-w-[1200px] px-5">
+        <div>
+          <h2 className="text-balance text-[42px] font-black leading-[1.1] tracking-[-0.028em] md:text-[56px]">
+            Creado por
           </h2>
-        </motion.div>
+          <p className="mt-4 max-w-[560px] text-[20px] font-medium leading-[1.25] text-[#454754]">
+            Kevsgoo y Juliaanasep están detrás de cada pieza que publicamos.
+          </p>
+          <Link href="/social-media" className="rb-btn rb-btn-white rb-frame mt-7">
+            Todos los canales
+          </Link>
+        </div>
+      </div>
 
-        <div className="flex flex-wrap justify-center gap-6">
-          {socialLinks.map((link, index) => (
-            <motion.a
-              key={link.id}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ delay: index * 0.08, duration: 0.6, ease: "easeOut" }}
-              className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-[#121212] p-8 transition-colors duration-200 ease-out hover:border-white/25 hover:bg-[#181818]"
-            >
-              <div className="flex items-center gap-6">
-                <div className="text-white/80 transition-colors duration-200 group-hover:text-white">
-                  {getIcon(link.platform)}
-                </div>
-                <div>
-                  <h3 className="mb-1 font-display text-2xl font-bold tracking-wider text-white">
-                    {link.platform}
-                  </h3>
-                  <p className="font-body text-sm text-white/60 group-hover:text-white/80 transition-colors duration-200">
-                    Visit profile →
-                  </p>
-                </div>
-              </div>
+      <CoverStrip />
 
-              <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/5 opacity-60 transition-opacity duration-200 group-hover:opacity-100" />
-            </motion.a>
-          ))}
+      <div className="mx-auto max-w-[1200px] px-5">
+        <div className="mt-12">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {team.map((member) => (
+              <a
+                key={member.name}
+                href={member.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`rb-spring group rounded-[32px] p-8 text-white hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[var(--rb-ink)] md:p-12 ${member.cardClass}`}
+              >
+                <span className="flex items-start justify-between gap-4">
+                  <span className="text-[32px] font-black leading-[1.1] tracking-[-0.018em] md:text-[42px]">
+                    {member.name}
+                  </span>
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[var(--rb-ink)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
+                    <Instagram className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                </span>
+                <span className="mt-3 block text-[16px] font-semibold leading-[1.2] text-white/85">
+                  {member.handle} · Instagram
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
-  )
+  );
 }
+
+export default SocialMediaSection;

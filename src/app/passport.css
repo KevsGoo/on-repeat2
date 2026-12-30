@@ -1,0 +1,380 @@
+/* Pasaporte Sellado — page kit for the public routes.
+   Extends the approved comp's language (.impeccable/mocks/decision/
+   challenger-passport.webp, ported in src/components/sections/passport.module.css)
+   to /videos, /cover, /magazines, /pricing, /social-media, /mapa and legales.
+   Same corner language, rules, palette and type as the home chapters; every
+   value here is the comp's own. Fonts are the comp's files served from this
+   project (/fonts/*.woff2), never a hosted stylesheet.
+   Scoped to `.pp-page` so the home chapters and their diff stay untouched. */
+
+@font-face {
+  font-family: "Passport Archivo";
+  src: url(/fonts/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Passport Nunito";
+  src: url(/fonts/nunito.woff2) format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- SHELL ------------------------------------------------------------- */
+.pp-page.pp-page {
+  font-family: "Passport Nunito", sans-serif;
+  /* Tailwind preflight pins html line-height:1.5; the comp inherits normal. */
+  line-height: normal;
+  color: #2b2018;
+  -webkit-font-smoothing: antialiased;
+}
+.pp-page .pp-mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+}
+.pp-wrap {
+  width: min(1160px, 100% - 48px);
+  margin-inline: auto;
+}
+@media (max-width: 640px) {
+  .pp-wrap {
+    width: min(1160px, 100% - 32px);
+  }
+}
+
+/* security paper — the comp's own ground */
+.pp-paper {
+  background-color: #e8dcc0;
+  background-image: repeating-radial-gradient(ellipse at 30% 120%, transparent 0 26px, rgba(47, 93, 140, 0.09) 26px 27.5px),
+    repeating-radial-gradient(ellipse at 85% -20%, transparent 0 30px, rgba(138, 109, 59, 0.1) 30px 31.5px),
+    repeating-linear-gradient(0deg, rgba(90, 26, 43, 0.05) 0 1px, transparent 1px 4px);
+  color: #2b2018;
+}
+/* plain cream field (no pattern) for long reading */
+.pp-cream {
+  background: #f4ecd9;
+  color: #2b2018;
+}
+/* wine band — the comp's dark chapter ground */
+.pp-wine {
+  background: #5a1a2b;
+  color: #e8dcc0;
+  border-top: 6px solid #8a6d3b;
+}
+.pp-wine-plain {
+  background: #5a1a2b;
+  color: #e8dcc0;
+}
+
+/* --- CHAPTER HEAD ------------------------------------------------------ */
+.pp-doc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2.5px solid #2b2018;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #6b5b3f;
+}
+.pp-doc strong {
+  color: #5a1a2b;
+  font-weight: 700;
+}
+.pp-wine .pp-doc {
+  border-bottom-color: #e8dcc0;
+  color: rgba(232, 220, 192, 0.75);
+}
+.pp-wine .pp-doc strong {
+  color: #ffd9a8;
+}
+
+/* doubled selector: beats `.onrepeat h1..h6 { font-family/weight/letter-spacing:
+   inherit }` (specificity 0,1,1) — same trick as passport.module.css */
+.pp-title.pp-title {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-variation-settings: "wdth" 78;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: #2b2018;
+  margin-top: 20px;
+  font-size: clamp(2.4rem, 9vw, 6.5rem);
+}
+.pp-wine .pp-title.pp-title {
+  color: #e8dcc0;
+}
+/* a title sitting on a cream card inside a wine band keeps the ink */
+.pp-wine .pp-card .pp-title.pp-title,
+.pp-wine .pp-card-flat .pp-title.pp-title {
+  color: #2b2018;
+}
+.pp-title-sm {
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+}
+.pp-dek {
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.55;
+  max-width: 620px;
+  margin-top: 14px;
+  font-weight: 600;
+}
+.pp-paper .pp-dek,
+.pp-cream .pp-dek {
+  color: #5b4a33;
+}
+.pp-wine .pp-dek {
+  color: rgba(232, 220, 192, 0.82);
+  font-weight: 400;
+}
+.pp-meta {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b5b3f;
+  font-weight: 700;
+}
+.pp-wine .pp-meta {
+  color: rgba(232, 220, 192, 0.7);
+}
+
+/* --- PIECES ------------------------------------------------------------ */
+.pp-rule {
+  border: 0;
+  border-top: 2.5px solid #2b2018;
+}
+.pp-wine .pp-rule {
+  border-top-color: rgba(232, 220, 192, 0.5);
+}
+
+.pp-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  rotate: -2deg;
+}
+
+.pp-card {
+  position: relative;
+  background: #f4ecd9;
+  border: 2px solid #2b2018;
+  box-shadow: 4px 4px 0 rgba(43, 32, 24, 0.28);
+}
+.pp-card-flat {
+  position: relative;
+  background: #f4ecd9;
+  border: 2.5px solid #2b2018;
+}
+
+/* framed photo — the comp's photo-slot language */
+.pp-frame {
+  border: 2.5px solid #2b2018;
+  background: #cfc3a6;
+  overflow: hidden;
+  position: relative;
+}
+.pp-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(0.15) contrast(1.04);
+}
+.pp-frame-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(43, 32, 24, 0.85);
+  color: #e8dcc0;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-align: center;
+  padding: 6px 8px;
+  text-transform: uppercase;
+}
+
+/* data fields — the comp's registro grid */
+.pp-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px 22px;
+}
+.pp-field-k {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #6b5b3f;
+  font-weight: 700;
+}
+.pp-wine .pp-field-k {
+  color: rgba(232, 220, 192, 0.65);
+}
+.pp-field-v {
+  font-family: "Passport Archivo", sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  color: #2b2018;
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+}
+.pp-wine .pp-field-v {
+  color: #e8dcc0;
+}
+
+/* records table — the comp's entradas selladas rows */
+.pp-rows {
+  border-top: 2px solid rgba(43, 32, 24, 0.55);
+}
+.pp-wine .pp-rows {
+  border-top-color: rgba(232, 220, 192, 0.5);
+}
+.pp-row {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 16px 4px;
+  border-bottom: 1px solid rgba(43, 32, 24, 0.28);
+  text-align: left;
+  width: 100%;
+}
+.pp-wine .pp-row {
+  border-bottom-color: rgba(232, 220, 192, 0.3);
+}
+@media (max-width: 720px) {
+  .pp-row {
+    grid-template-columns: 64px 1fr;
+  }
+  .pp-row .pp-seal {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 4px;
+  }
+}
+.pp-row-no {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #5a1a2b;
+  font-variant-numeric: tabular-nums;
+}
+.pp-wine .pp-row-no {
+  color: #ffd9a8;
+}
+.pp-row-t {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #2b2018;
+}
+.pp-wine .pp-row-t {
+  color: #e8dcc0;
+}
+.pp-seal {
+  justify-self: end;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 2px solid #8a6d3b;
+  color: #5a1a2b;
+  background: transparent;
+  border-radius: 20px;
+  padding: 5px 16px;
+  font-weight: 700;
+  transform: rotate(-1.5deg);
+  white-space: nowrap;
+}
+.pp-wine .pp-seal {
+  color: #e8dcc0;
+}
+
+/* buttons — the comp's pill + gold rule + offset shadow */
+/* Glisse pills keep the kit's uppercase weight; cream labels need an inline
+   style because [data-variant=filled] sets color:#fff at a higher specificity. */
+.pp-glisse {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 900;
+}
+/* the comp's label on wine/ink fills: cream, not Glisse's forced #fff.
+   Cream fills opt out with an inline color (inline beats this rule). */
+.pp-glisse[data-variant="filled"] {
+  color: #e8dcc0;
+}
+.pp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 3px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+.pp-link:hover {
+  color: #5a1a2b;
+}
+.pp-wine .pp-link:hover {
+  color: #ffd9a8;
+}
+
+/* stamp badge with rotation, for section corners */
+.pp-corner {
+  position: absolute;
+  top: -13px;
+  right: -11px;
+  width: 44px;
+  height: 44px;
+  border: 2.5px double #2f5d8c;
+  border-radius: 50%;
+  color: #2f5d8c;
+  font-size: 8.5px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+  rotate: 12deg;
+  background: rgba(232, 220, 192, 0.9);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+/* MRZ strip — the comp's machine-readable footer line */
+.pp-mrz {
+  border-top: 2px solid currentColor;
+  padding-top: 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: clamp(11px, 1.4vw, 14.5px);
+  letter-spacing: 0.16em;
+  word-break: break-all;
+  opacity: 0.9;
+}
+
+/* section rhythm */
+.pp-sec {
+  padding: clamp(56px, 8vw, 88px) 0 clamp(60px, 8vw, 94px);
+}
+.pp-sec-sm {
+  padding: clamp(40px, 6vw, 64px) 0;
+}

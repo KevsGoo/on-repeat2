@@ -1,0 +1,2132 @@
+{
+  "tool": "comp-diff",
+  "version": 1,
+  "createdAt": "2026-12-28T12:51:16.467Z",
+  "label": "hero",
+  "comp": ".impeccable/mocks/decision/challenger-passport.webp",
+  "build": ".impeccable/review/hero-repro.png",
+  "spec": ".impeccable/build/spec.json",
+  "compSize": "1440x5050",
+  "buildSize": "1440x5050",
+  "align": "top",
+  "overall": 0.9818,
+  "verdict": "match",
+  "scores": {
+    "overall": 0.9818,
+    "structure": 0.9982,
+    "color": 0.9408,
+    "colorIntersection": 0.9191,
+    "paletteMatch": 0.9525,
+    "detail": 0.989,
+    "detailRaw": 0.989,
+    "detailAdded": 0,
+    "bands": 1
+  },
+  "palette": {
+    "comp": [
+      {
+        "hex": "#e7d8c1",
+        "coverage": 0.3917
+      },
+      {
+        "hex": "#581828",
+        "coverage": 0.1913
+      },
+      {
+        "hex": "#f8f8f8",
+        "coverage": 0.1827
+      },
+      {
+        "hex": "#0b0a0d",
+        "coverage": 0.102
+      },
+      {
+        "hex": "#242818",
+        "coverage": 0.084
+      },
+      {
+        "hex": "#180f2b",
+        "coverage": 0.0482
+      }
+    ],
+    "build": [
+      {
+        "hex": "#e7d8c4",
+        "coverage": 0.3893
+      },
+      {
+        "hex": "#581828",
+        "coverage": 0.189
+      },
+      {
+        "hex": "#f8f8f8",
+        "coverage": 0.181
+      },
+      {
+        "hex": "#0e0d12",
+        "coverage": 0.1161
+      },
+      {
+        "hex": "#252718",
+        "coverage": 0.0875
+      },
+      {
+        "hex": "#170e30",
+        "coverage": 0.0371
+      }
+    ]
+  },
+  "regions": [
+    {
+      "id": "hero",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 0.1782,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.9644,
+        "structure": 0.9998,
+        "color": 0.8875,
+        "colorIntersection": 0.8576,
+        "paletteMatch": 0.9035,
+        "detail": 0.9703,
+        "detailRaw": 0.9703,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 892
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 893
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "spread-paper",
+      "x": 0.0174,
+      "y": 0.3248,
+      "w": 0.059,
+      "h": 0.0168,
+      "kind": "texture",
+      "score": {
+        "overall": 0.7113,
+        "structure": 0.9238,
+        "color": 0.8188,
+        "colorIntersection": 0.642,
+        "paletteMatch": 0.914,
+        "detail": 0.5724,
+        "detailRaw": 0.5724,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": null,
+        "build": null
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "drift"
+    },
+    {
+      "id": "spread-book",
+      "x": 0.0972,
+      "y": 0.1964,
+      "w": 0.8056,
+      "h": 0.1109,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.9717,
+        "structure": 0.9986,
+        "color": 0.9017,
+        "colorIntersection": 0.8557,
+        "paletteMatch": 0.9265,
+        "detail": 0.9871,
+        "detailRaw": 0.9871,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 1160,
+          "h": 560
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 1160,
+          "h": 560
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "doc-head",
+      "x": 0.1292,
+      "y": 0.2051,
+      "w": 0.3375,
+      "h": 0.0057,
+      "kind": "text",
+      "score": {
+        "overall": 0.9652,
+        "structure": 0.999,
+        "color": 0.8755,
+        "colorIntersection": 0.8398,
+        "paletteMatch": 0.8947,
+        "detail": 0.9788,
+        "detailRaw": 0.9788,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 2,
+          "w": 486,
+          "h": 27
+        },
+        "build": {
+          "x": 0,
+          "y": 2,
+          "w": 486,
+          "h": 27
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "holder-name",
+      "x": 0.1292,
+      "y": 0.2202,
+      "w": 0.3375,
+      "h": 0.0125,
+      "kind": "text",
+      "score": {
+        "overall": 0.968,
+        "structure": 0.9992,
+        "color": 0.8872,
+        "colorIntersection": 0.8675,
+        "paletteMatch": 0.8978,
+        "detail": 0.9775,
+        "detailRaw": 0.9775,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 3,
+          "y": 7,
+          "w": 405,
+          "h": 47
+        },
+        "build": {
+          "x": 3,
+          "y": 7,
+          "w": 405,
+          "h": 47
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "data-fields",
+      "x": 0.1292,
+      "y": 0.2378,
+      "w": 0.2083,
+      "h": 0.039,
+      "kind": "text",
+      "score": {
+        "overall": 0.921,
+        "structure": 0.9971,
+        "color": 0.711,
+        "colorIntersection": 0.3933,
+        "paletteMatch": 0.882,
+        "detail": 0.9647,
+        "detailRaw": 0.9647,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 3,
+          "w": 287,
+          "h": 194
+        },
+        "build": {
+          "x": 0,
+          "y": 3,
+          "w": 287,
+          "h": 194
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "holder-photo",
+      "x": 0.3625,
+      "y": 0.2495,
+      "w": 0.1042,
+      "h": 0.0388,
+      "kind": "plate",
+      "score": {
+        "overall": 0.8891,
+        "structure": 0.9723,
+        "color": 0.8878,
+        "colorIntersection": 0.8388,
+        "paletteMatch": 0.9142,
+        "detail": 0.8444,
+        "detailRaw": 0.8444,
+        "detailAdded": 0,
+        "bands": 0.925
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 2,
+          "w": 145,
+          "h": 185
+        },
+        "build": {
+          "x": 2,
+          "y": 2,
+          "w": 146,
+          "h": 185
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "mrz",
+      "x": 0.1292,
+      "y": 0.2915,
+      "w": 0.3375,
+      "h": 0.0107,
+      "kind": "text",
+      "score": {
+        "overall": 0.9226,
+        "structure": 0.9514,
+        "color": 0.8776,
+        "colorIntersection": 0.8453,
+        "paletteMatch": 0.895,
+        "detail": 0.9261,
+        "detailRaw": 0.9417,
+        "detailAdded": 0.0313,
+        "bands": 0.8857
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 486,
+          "h": 49
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 486,
+          "h": 49
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "entries-head",
+      "x": 0.5319,
+      "y": 0.2051,
+      "w": 0.3389,
+      "h": 0.0053,
+      "kind": "text",
+      "score": {
+        "overall": 0.9564,
+        "structure": 0.9998,
+        "color": 0.8345,
+        "colorIntersection": 0.7037,
+        "paletteMatch": 0.9049,
+        "detail": 0.986,
+        "detailRaw": 0.986,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 488,
+          "h": 27
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 488,
+          "h": 27
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "stamp-bogota",
+      "x": 0.5333,
+      "y": 0.2065,
+      "w": 0.241,
+      "h": 0.025,
+      "kind": "text",
+      "score": {
+        "overall": 0.9564,
+        "structure": 0.9993,
+        "color": 0.8401,
+        "colorIntersection": 0.6962,
+        "paletteMatch": 0.9176,
+        "detail": 0.9782,
+        "detailRaw": 0.9782,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 347,
+          "h": 126
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 347,
+          "h": 126
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "stamp-medellin",
+      "x": 0.7153,
+      "y": 0.2178,
+      "w": 0.1625,
+      "h": 0.0463,
+      "kind": "text",
+      "score": {
+        "overall": 0.9561,
+        "structure": 0.9989,
+        "color": 0.8757,
+        "colorIntersection": 0.7731,
+        "paletteMatch": 0.931,
+        "detail": 0.9852,
+        "detailRaw": 0.9852,
+        "detailAdded": 0,
+        "bands": 0.9
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 222,
+          "h": 234
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 222,
+          "h": 234
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "stamp-choliseo",
+      "x": 0.5472,
+      "y": 0.2414,
+      "w": 0.2049,
+      "h": 0.0196,
+      "kind": "text",
+      "score": {
+        "overall": 0.9507,
+        "structure": 0.9991,
+        "color": 0.8194,
+        "colorIntersection": 0.6646,
+        "paletteMatch": 0.9028,
+        "detail": 0.9751,
+        "detailRaw": 0.9751,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 295,
+          "h": 98
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 295,
+          "h": 98
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "stamp-donkbrn",
+      "x": 0.684,
+      "y": 0.2733,
+      "w": 0.1778,
+      "h": 0.0232,
+      "kind": "text",
+      "score": {
+        "overall": 0.9664,
+        "structure": 0.9988,
+        "color": 0.8855,
+        "colorIntersection": 0.8053,
+        "paletteMatch": 0.9286,
+        "detail": 0.9708,
+        "detailRaw": 0.9708,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 254,
+          "h": 115
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 254,
+          "h": 115
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "visa-cta",
+      "x": 0.6056,
+      "y": 0.2604,
+      "w": 0.1917,
+      "h": 0.021,
+      "kind": "control",
+      "score": {
+        "overall": 0.968,
+        "structure": 0.9993,
+        "color": 0.9234,
+        "colorIntersection": 0.861,
+        "paletteMatch": 0.9571,
+        "detail": 0.9755,
+        "detailRaw": 0.9755,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 276,
+          "h": 106
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 276,
+          "h": 106
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "proof-cell-1",
+      "x": 0.0972,
+      "y": 0.316,
+      "w": 0.2014,
+      "h": 0.0216,
+      "kind": "text",
+      "score": {
+        "overall": 0.9742,
+        "structure": 0.9985,
+        "color": 0.9178,
+        "colorIntersection": 0.8983,
+        "paletteMatch": 0.9282,
+        "detail": 0.9702,
+        "detailRaw": 0.9702,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 290,
+          "h": 109
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 290,
+          "h": 109
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "proof-cell-2",
+      "x": 0.2986,
+      "y": 0.316,
+      "w": 0.2014,
+      "h": 0.0216,
+      "kind": "text",
+      "score": {
+        "overall": 0.9711,
+        "structure": 0.9987,
+        "color": 0.906,
+        "colorIntersection": 0.8796,
+        "paletteMatch": 0.9203,
+        "detail": 0.9683,
+        "detailRaw": 0.9683,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 290,
+          "h": 109
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 290,
+          "h": 109
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "proof-cell-3",
+      "x": 0.5,
+      "y": 0.316,
+      "w": 0.2014,
+      "h": 0.0216,
+      "kind": "text",
+      "score": {
+        "overall": 0.9706,
+        "structure": 0.9985,
+        "color": 0.9021,
+        "colorIntersection": 0.8813,
+        "paletteMatch": 0.9133,
+        "detail": 0.972,
+        "detailRaw": 0.972,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 290,
+          "h": 109
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 290,
+          "h": 109
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "proof-cell-4",
+      "x": 0.7014,
+      "y": 0.316,
+      "w": 0.2014,
+      "h": 0.0216,
+      "kind": "text",
+      "score": {
+        "overall": 0.9608,
+        "structure": 0.9985,
+        "color": 0.9141,
+        "colorIntersection": 0.874,
+        "paletteMatch": 0.9357,
+        "detail": 0.9668,
+        "detailRaw": 0.9668,
+        "detailAdded": 0,
+        "bands": 0.88
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 290,
+          "h": 109
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 290,
+          "h": 109
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "records-band",
+      "x": 0,
+      "y": 0.3543,
+      "w": 1,
+      "h": 0.1772,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.9904,
+        "structure": 0.9998,
+        "color": 0.9745,
+        "colorIntersection": 0.9522,
+        "paletteMatch": 0.9865,
+        "detail": 0.9874,
+        "detailRaw": 0.9874,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 806
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 806
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "rec-kicker",
+      "x": 0.0972,
+      "y": 0.3729,
+      "w": 0.0688,
+      "h": 0.0057,
+      "kind": "text",
+      "score": {
+        "overall": 0.9539,
+        "structure": 0.998,
+        "color": 0.8331,
+        "colorIntersection": 0.7213,
+        "paletteMatch": 0.8933,
+        "detail": 0.9774,
+        "detailRaw": 0.9774,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 99,
+          "h": 29
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 99,
+          "h": 29
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "rec-title",
+      "x": 0.0972,
+      "y": 0.3826,
+      "w": 0.8056,
+      "h": 0.0166,
+      "kind": "text",
+      "score": {
+        "overall": 0.9859,
+        "structure": 0.9999,
+        "color": 0.9489,
+        "colorIntersection": 0.9009,
+        "paletteMatch": 0.9748,
+        "detail": 0.9915,
+        "detailRaw": 0.9915,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 6,
+          "y": 13,
+          "w": 934,
+          "h": 56
+        },
+        "build": {
+          "x": 6,
+          "y": 13,
+          "w": 934,
+          "h": 56
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "rec-dek",
+      "x": 0.0972,
+      "y": 0.4008,
+      "w": 0.4444,
+      "h": 0.0111,
+      "kind": "text",
+      "score": {
+        "overall": 0.9769,
+        "structure": 0.9998,
+        "color": 0.916,
+        "colorIntersection": 0.8746,
+        "paletteMatch": 0.9383,
+        "detail": 0.9865,
+        "detailRaw": 0.9865,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 1,
+          "y": 6,
+          "w": 597,
+          "h": 45
+        },
+        "build": {
+          "x": 1,
+          "y": 6,
+          "w": 597,
+          "h": 45
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "rec-table",
+      "x": 0.0972,
+      "y": 0.4198,
+      "w": 0.8056,
+      "h": 0.0747,
+      "kind": "text",
+      "score": {
+        "overall": 0.9883,
+        "structure": 0.9998,
+        "color": 0.9611,
+        "colorIntersection": 0.9434,
+        "paletteMatch": 0.9705,
+        "detail": 0.9875,
+        "detailRaw": 0.9875,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 1160,
+          "h": 376
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 1160,
+          "h": 376
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "rec-cta",
+      "x": 0.0972,
+      "y": 0.5014,
+      "w": 0.2021,
+      "h": 0.0115,
+      "kind": "control",
+      "score": {
+        "overall": 0.9312,
+        "structure": 0.9997,
+        "color": 0.8145,
+        "colorIntersection": 0.6604,
+        "paletteMatch": 0.8975,
+        "detail": 0.9816,
+        "detailRaw": 0.9816,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 291,
+          "h": 58
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 291,
+          "h": 58
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "eds-title",
+      "x": 0.0972,
+      "y": 0.5489,
+      "w": 0.8056,
+      "h": 0.0166,
+      "kind": "text",
+      "score": {
+        "overall": 0.9745,
+        "structure": 0.9999,
+        "color": 0.9022,
+        "colorIntersection": 0.8857,
+        "paletteMatch": 0.9111,
+        "detail": 0.9932,
+        "detailRaw": 0.9932,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 2,
+          "y": 13,
+          "w": 965,
+          "h": 56
+        },
+        "build": {
+          "x": 2,
+          "y": 13,
+          "w": 965,
+          "h": 56
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "eds-dek",
+      "x": 0.0972,
+      "y": 0.5671,
+      "w": 0.4306,
+      "h": 0.0051,
+      "kind": "text",
+      "score": {
+        "overall": 0.9704,
+        "structure": 0.9998,
+        "color": 0.8929,
+        "colorIntersection": 0.8677,
+        "paletteMatch": 0.9064,
+        "detail": 0.9822,
+        "detailRaw": 0.9822,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 1,
+          "y": 4,
+          "w": 614,
+          "h": 17
+        },
+        "build": {
+          "x": 1,
+          "y": 4,
+          "w": 614,
+          "h": 17
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-card-1",
+      "x": 0.0972,
+      "y": 0.5782,
+      "w": 0.1563,
+      "h": 0.0659,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.9643,
+        "structure": 0.9989,
+        "color": 0.8674,
+        "colorIntersection": 0.8664,
+        "paletteMatch": 0.868,
+        "detail": 0.9911,
+        "detailRaw": 0.9911,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 225,
+          "h": 333
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 225,
+          "h": 333
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-card-2",
+      "x": 0.2611,
+      "y": 0.5782,
+      "w": 0.1563,
+      "h": 0.0659,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.955,
+        "structure": 0.9989,
+        "color": 0.8318,
+        "colorIntersection": 0.7862,
+        "paletteMatch": 0.8564,
+        "detail": 0.9896,
+        "detailRaw": 0.9896,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 225,
+          "h": 333
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 225,
+          "h": 333
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-card-3",
+      "x": 0.4257,
+      "y": 0.5782,
+      "w": 0.1563,
+      "h": 0.0659,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.9799,
+        "structure": 0.9988,
+        "color": 0.9301,
+        "colorIntersection": 0.8572,
+        "paletteMatch": 0.9693,
+        "detail": 0.9913,
+        "detailRaw": 0.9913,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 225,
+          "h": 332
+        },
+        "build": {
+          "x": 0,
+          "y": 1,
+          "w": 225,
+          "h": 331
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-card-4",
+      "x": 0.5896,
+      "y": 0.5782,
+      "w": 0.1563,
+      "h": 0.0659,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.9681,
+        "structure": 0.9976,
+        "color": 0.8946,
+        "colorIntersection": 0.8174,
+        "paletteMatch": 0.9362,
+        "detail": 0.9812,
+        "detailRaw": 0.9812,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 225,
+          "h": 333
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 225,
+          "h": 333
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-card-5",
+      "x": 0.7542,
+      "y": 0.5782,
+      "w": 0.1563,
+      "h": 0.0659,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.9638,
+        "structure": 0.9979,
+        "color": 0.8888,
+        "colorIntersection": 0.8653,
+        "paletteMatch": 0.9015,
+        "detail": 0.9863,
+        "detailRaw": 0.9863,
+        "detailAdded": 0,
+        "bands": 0.9714
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 225,
+          "h": 333
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 225,
+          "h": 333
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-plate-1",
+      "x": 0.1056,
+      "y": 0.5832,
+      "w": 0.1319,
+      "h": 0.0503,
+      "kind": "plate",
+      "score": {
+        "overall": 0.9705,
+        "structure": 0.9986,
+        "color": 0.879,
+        "colorIntersection": 0.8369,
+        "paletteMatch": 0.9017,
+        "detail": 0.9901,
+        "detailRaw": 0.9901,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 254
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 254
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-plate-2",
+      "x": 0.2694,
+      "y": 0.5832,
+      "w": 0.1319,
+      "h": 0.0503,
+      "kind": "plate",
+      "score": {
+        "overall": 0.9494,
+        "structure": 0.9987,
+        "color": 0.7816,
+        "colorIntersection": 0.7044,
+        "paletteMatch": 0.8231,
+        "detail": 0.9868,
+        "detailRaw": 0.9868,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 254
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 254
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-plate-3",
+      "x": 0.434,
+      "y": 0.5832,
+      "w": 0.1319,
+      "h": 0.0503,
+      "kind": "plate",
+      "score": {
+        "overall": 0.9731,
+        "structure": 0.9983,
+        "color": 0.8916,
+        "colorIntersection": 0.8505,
+        "paletteMatch": 0.9137,
+        "detail": 0.9903,
+        "detailRaw": 0.9903,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 254
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 254
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-plate-4",
+      "x": 0.5979,
+      "y": 0.5832,
+      "w": 0.1319,
+      "h": 0.0503,
+      "kind": "plate",
+      "score": {
+        "overall": 0.9597,
+        "structure": 0.996,
+        "color": 0.8832,
+        "colorIntersection": 0.7827,
+        "paletteMatch": 0.9373,
+        "detail": 0.9681,
+        "detailRaw": 0.9733,
+        "detailAdded": 0.0104,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 254
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 254
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-plate-5",
+      "x": 0.7625,
+      "y": 0.5832,
+      "w": 0.1319,
+      "h": 0.0503,
+      "kind": "plate",
+      "score": {
+        "overall": 0.9683,
+        "structure": 0.9963,
+        "color": 0.8952,
+        "colorIntersection": 0.8433,
+        "paletteMatch": 0.9231,
+        "detail": 0.9803,
+        "detailRaw": 0.9803,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 254
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 190,
+          "h": 254
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-cap-1",
+      "x": 0.1056,
+      "y": 0.6352,
+      "w": 0.1319,
+      "h": 0.0057,
+      "kind": "text",
+      "score": {
+        "overall": 0.9822,
+        "structure": 0.9995,
+        "color": 0.9689,
+        "colorIntersection": 0.9467,
+        "paletteMatch": 0.9809,
+        "detail": 0.9879,
+        "detailRaw": 0.9879,
+        "detailAdded": 0,
+        "bands": 0.92
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 2,
+          "w": 168,
+          "h": 22
+        },
+        "build": {
+          "x": 0,
+          "y": 2,
+          "w": 168,
+          "h": 22
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-cap-2",
+      "x": 0.2694,
+      "y": 0.6352,
+      "w": 0.1319,
+      "h": 0.0057,
+      "kind": "text",
+      "score": {
+        "overall": 0.9783,
+        "structure": 0.9993,
+        "color": 0.9627,
+        "colorIntersection": 0.9481,
+        "paletteMatch": 0.9706,
+        "detail": 0.9864,
+        "detailRaw": 0.9864,
+        "detailAdded": 0,
+        "bands": 0.9
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 1,
+          "y": 2,
+          "w": 167,
+          "h": 22
+        },
+        "build": {
+          "x": 1,
+          "y": 2,
+          "w": 167,
+          "h": 22
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-cap-3",
+      "x": 0.434,
+      "y": 0.6352,
+      "w": 0.1319,
+      "h": 0.0057,
+      "kind": "text",
+      "score": {
+        "overall": 0.9821,
+        "structure": 0.9994,
+        "color": 0.9682,
+        "colorIntersection": 0.9453,
+        "paletteMatch": 0.9806,
+        "detail": 0.9891,
+        "detailRaw": 0.9891,
+        "detailAdded": 0,
+        "bands": 0.92
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 2,
+          "w": 140,
+          "h": 22
+        },
+        "build": {
+          "x": 0,
+          "y": 2,
+          "w": 140,
+          "h": 22
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-cap-4",
+      "x": 0.5979,
+      "y": 0.6352,
+      "w": 0.1319,
+      "h": 0.0057,
+      "kind": "text",
+      "score": {
+        "overall": 0.9854,
+        "structure": 0.9975,
+        "color": 0.9536,
+        "colorIntersection": 0.9298,
+        "paletteMatch": 0.9664,
+        "detail": 0.9882,
+        "detailRaw": 0.9882,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 2,
+          "w": 160,
+          "h": 22
+        },
+        "build": {
+          "x": 0,
+          "y": 2,
+          "w": 160,
+          "h": 22
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "cover-cap-5",
+      "x": 0.7625,
+      "y": 0.6352,
+      "w": 0.1319,
+      "h": 0.003,
+      "kind": "text",
+      "score": {
+        "overall": 0.9826,
+        "structure": 0.9996,
+        "color": 0.9399,
+        "colorIntersection": 0.9224,
+        "paletteMatch": 0.9493,
+        "detail": 0.9857,
+        "detailRaw": 0.9857,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 2,
+          "w": 157,
+          "h": 8
+        },
+        "build": {
+          "x": 0,
+          "y": 2,
+          "w": 157,
+          "h": 8
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "eds-cta",
+      "x": 0.3903,
+      "y": 0.6517,
+      "w": 0.2201,
+      "h": 0.0103,
+      "kind": "control",
+      "score": {
+        "overall": 0.9631,
+        "structure": 0.9991,
+        "color": 0.9043,
+        "colorIntersection": 0.8488,
+        "paletteMatch": 0.9343,
+        "detail": 0.9851,
+        "detailRaw": 0.9851,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 317,
+          "h": 52
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 317,
+          "h": 52
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "prod-rule",
+      "x": 0,
+      "y": 0.6806,
+      "w": 1,
+      "h": 0.0012,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.7491,
+        "structure": 0.9956,
+        "color": 0.6698,
+        "colorIntersection": 0.5333,
+        "paletteMatch": 0.7433,
+        "detail": 0.3328,
+        "detailRaw": 0.5411,
+        "detailAdded": 0.4167,
+        "bands": 1
+      },
+      "verdict": "drift",
+      "inkBox": {
+        "comp": null,
+        "build": null
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "drift"
+    },
+    {
+      "id": "prod-title",
+      "x": 0.0972,
+      "y": 0.6988,
+      "w": 0.4104,
+      "h": 0.0154,
+      "kind": "text",
+      "score": {
+        "overall": 0.9647,
+        "structure": 0.9999,
+        "color": 0.8766,
+        "colorIntersection": 0.7692,
+        "paletteMatch": 0.9344,
+        "detail": 0.9707,
+        "detailRaw": 0.9707,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 5,
+          "y": 0,
+          "w": 532,
+          "h": 64
+        },
+        "build": {
+          "x": 5,
+          "y": 0,
+          "w": 532,
+          "h": 64
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "prod-lead",
+      "x": 0.0972,
+      "y": 0.7178,
+      "w": 0.4104,
+      "h": 0.0184,
+      "kind": "text",
+      "score": {
+        "overall": 0.9654,
+        "structure": 0.9998,
+        "color": 0.8705,
+        "colorIntersection": 0.7834,
+        "paletteMatch": 0.9175,
+        "detail": 0.9859,
+        "detailRaw": 0.9859,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 1,
+          "y": 8,
+          "w": 588,
+          "h": 80
+        },
+        "build": {
+          "x": 1,
+          "y": 8,
+          "w": 588,
+          "h": 80
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "prod-quote",
+      "x": 0.0972,
+      "y": 0.741,
+      "w": 0.4104,
+      "h": 0.0192,
+      "kind": "text",
+      "score": {
+        "overall": 0.9586,
+        "structure": 0.9999,
+        "color": 0.8442,
+        "colorIntersection": 0.7277,
+        "paletteMatch": 0.9069,
+        "detail": 0.9843,
+        "detailRaw": 0.9843,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 584,
+          "h": 97
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 584,
+          "h": 97
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "authority-card",
+      "x": 0.5465,
+      "y": 0.6988,
+      "w": 0.3563,
+      "h": 0.0614,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.99,
+        "structure": 0.9999,
+        "color": 0.9782,
+        "colorIntersection": 0.9652,
+        "paletteMatch": 0.9853,
+        "detail": 0.982,
+        "detailRaw": 0.982,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 513,
+          "h": 310
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 513,
+          "h": 310
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "auth-lbl",
+      "x": 0.5715,
+      "y": 0.7055,
+      "w": 0.3063,
+      "h": 0.003,
+      "kind": "text",
+      "score": {
+        "overall": 0.9894,
+        "structure": 0.9999,
+        "color": 0.9721,
+        "colorIntersection": 0.9553,
+        "paletteMatch": 0.9811,
+        "detail": 0.9761,
+        "detailRaw": 0.9761,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 3,
+          "w": 165,
+          "h": 8
+        },
+        "build": {
+          "x": 0,
+          "y": 3,
+          "w": 165,
+          "h": 8
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "auth-mail",
+      "x": 0.5715,
+      "y": 0.7105,
+      "w": 0.3063,
+      "h": 0.0053,
+      "kind": "text",
+      "score": {
+        "overall": 0.9837,
+        "structure": 0.9999,
+        "color": 0.9393,
+        "colorIntersection": 0.9072,
+        "paletteMatch": 0.9565,
+        "detail": 0.9926,
+        "detailRaw": 0.9926,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 4,
+          "w": 331,
+          "h": 23
+        },
+        "build": {
+          "x": 0,
+          "y": 4,
+          "w": 331,
+          "h": 23
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "auth-cta",
+      "x": 0.5715,
+      "y": 0.7202,
+      "w": 0.1396,
+      "h": 0.0107,
+      "kind": "control",
+      "score": {
+        "overall": 0.9506,
+        "structure": 0.9992,
+        "color": 0.8773,
+        "colorIntersection": 0.8126,
+        "paletteMatch": 0.9121,
+        "detail": 0.9693,
+        "detailRaw": 0.9693,
+        "detailAdded": 0,
+        "bands": 0.9333
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 0,
+          "y": 0,
+          "w": 201,
+          "h": 54
+        },
+        "build": {
+          "x": 0,
+          "y": 0,
+          "w": 201,
+          "h": 54
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "prior-band",
+      "x": 0,
+      "y": 0.7784,
+      "w": 1,
+      "h": 0.0602,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.9322,
+        "structure": 0.8964,
+        "color": 0.9603,
+        "colorIntersection": 0.9364,
+        "paletteMatch": 0.9732,
+        "detail": 0.9354,
+        "detailRaw": 0.9979,
+        "detailAdded": 0.125,
+        "bands": 0.9636
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 63,
+          "y": 57,
+          "w": 1312,
+          "h": 178
+        },
+        "build": {
+          "x": 0,
+          "y": 57,
+          "w": 1440,
+          "h": 247
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "prior-lbl",
+      "x": 0,
+      "y": 0.7891,
+      "w": 1,
+      "h": 0.003,
+      "kind": "text",
+      "score": {
+        "overall": 0.9788,
+        "structure": 0.9999,
+        "color": 0.9286,
+        "colorIntersection": 0.8946,
+        "paletteMatch": 0.9469,
+        "detail": 0.9784,
+        "detailRaw": 0.9784,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 514,
+          "y": 3,
+          "w": 409,
+          "h": 10
+        },
+        "build": {
+          "x": 514,
+          "y": 3,
+          "w": 409,
+          "h": 10
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "prior-names",
+      "x": 0,
+      "y": 0.796,
+      "w": 1,
+      "h": 0.0311,
+      "kind": "text",
+      "score": {
+        "overall": 0.9837,
+        "structure": 0.9999,
+        "color": 0.9364,
+        "colorIntersection": 0.8964,
+        "paletteMatch": 0.9579,
+        "detail": 0.9975,
+        "detailRaw": 0.9975,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 63,
+          "y": 9,
+          "w": 1312,
+          "h": 137
+        },
+        "build": {
+          "x": 63,
+          "y": 9,
+          "w": 1312,
+          "h": 137
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    },
+    {
+      "id": "footer",
+      "x": 0,
+      "y": 0.8386,
+      "w": 1,
+      "h": 0.1614,
+      "kind": "chrome",
+      "score": {
+        "overall": 0.9957,
+        "structure": 0.9984,
+        "color": 0.995,
+        "colorIntersection": 0.9926,
+        "paletteMatch": 0.9963,
+        "detail": 0.99,
+        "detailRaw": 0.99,
+        "detailAdded": 0,
+        "bands": 1
+      },
+      "verdict": "match",
+      "inkBox": {
+        "comp": {
+          "x": 30,
+          "y": 63,
+          "w": 1384,
+          "h": 708
+        },
+        "build": {
+          "x": 30,
+          "y": 64,
+          "w": 1384,
+          "h": 707
+        }
+      },
+      "blocking": false,
+      "blockingReasons": [],
+      "rawVerdict": "match"
+    }
+  ],
+  "files": {
+    "sideBySide": "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/side-by-side.png",
+    "heatmap": "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/heatmap.png",
+    "regionFiles": [
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/hero.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/spread-paper.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/spread-book.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/doc-head.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/holder-name.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/data-fields.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/holder-photo.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/mrz.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/entries-head.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/stamp-bogota.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/stamp-medellin.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/stamp-choliseo.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/stamp-donkbrn.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/visa-cta.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/proof-cell-1.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/proof-cell-2.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/proof-cell-3.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/proof-cell-4.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/records-band.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/rec-kicker.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/rec-title.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/rec-dek.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/rec-table.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/rec-cta.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/eds-title.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/eds-dek.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-card-1.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-card-2.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-card-3.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-card-4.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-card-5.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-plate-1.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-plate-2.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-plate-3.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-plate-4.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-plate-5.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-cap-1.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-cap-2.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-cap-3.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-cap-4.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/cover-cap-5.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/eds-cta.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/prod-rule.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/prod-title.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/prod-lead.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/prod-quote.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/authority-card.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/auth-lbl.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/auth-mail.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/auth-cta.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/prior-band.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/prior-lbl.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/prior-names.png",
+      "/Users/kevsgoo/on-repeat2/.impeccable/review/diff/hero/regions/footer.png"
+    ]
+  },
+  "interpretation": "hero-gate",
+  "measurementsAvailable": true,
+  "gate": {
+    "ok": true,
+    "reasons": [],
+    "advisories": [
+      "(advisory, above the 72% bar; fix in the polish pass before responsive) 2 readings:",
+      "  text stamp-medellin: ink is #6c3a48 in the build, #8f725f in the comp; use the comp's colour",
+      "  chrome prior-band: its ink is 247px tall in the build and 178px in the comp (+69px); match the height, not only the position"
+    ],
+    "unscopedReasons": []
+  },
+  "rawReport": ".impeccable/review/diff/hero/raw-report.json"
+}

@@ -1,10 +1,64 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+  /* ============================================================
+     AZIONE — REDESIGN TOKENS
+     Source of truth: DESIGN.md (Azione style reference).
+     Colors, type scale and radii follow the reference exactly.
+     Spacing tokens live on `.onrepeat` (see below) so they never
+     shadow Tailwind's own spacing scale.
+     ============================================================ */
+
+  /* Colors */
+  --color-gallery-black: #000000;
+  --color-paper-cream: #fbfaf6;
+  --color-ink-charcoal: #222222;
+  --color-mist-gray: #e3e3e9;
+  --color-input-ash: #dadbdd;
+  --color-card-white: #ffffff;
+  --color-azione-rust: #813413;
+
+  /* Typography — families.
+     next/font provides the real files and exposes the same variable
+     names on <body>; these values are the fallback stack. */
+  --font-pp-editorial-old: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+  --font-saans-trial: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-favorit-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-system-ui: system-ui, ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+
+  /* Typography — scale */
+  --text-mono-label: 14px;
+  --text-mono-label--line-height: 1.2;
+  --text-mono-label--letter-spacing: 0.42px;
+  --text-nav: 14px;
+  --text-nav--line-height: 1.5;
+  --text-nav--letter-spacing: 0.42px;
+  --text-footer-meta: 16px;
+  --text-footer-meta--line-height: 1.5;
+  --text-input: 20px;
+  --text-input--line-height: 1.2;
+  --text-hero-positioning: 28px;
+  --text-hero-positioning--line-height: 1.1;
+  --text-display: 72px;
+  --text-display--line-height: 1;
+  --text-marquee-display: 78px;
+  --text-marquee-display--line-height: 1.5;
+  --text-navigation-display: 100px;
+  --text-navigation-display--line-height: 1.11;
+
+  /* Named radii */
+  --radius-cards: 16px;
+  --radius-links: 6px;
+  --radius-pills: 9999px;
+  --radius-badges: 16px;
+  --radius-images: 24px;
+  --radius-inputs: 0px;
+  --radius-buttons: 9999px;
+  --radius-utilitybuttons: 50%;
+
   /* Restrained OKLCH palette */
   /* Base neutral tinted toward brand hue (h≈260°, c≈0.01) */
   --color-background: oklch(15% 0.01 260);
@@ -58,8 +112,8 @@
   --color-sidebar-border: var(--color-border);
   --color-sidebar-ring: var(--color-primary);
 
-  --font-display: "Inter", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   --radius-lg: 1.5rem;
   --radius-md: 1rem;
@@ -68,14 +122,21 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  /* On Repeat motion language — Cassette (plano) + Savee (galería silenciosa) */
-  --motion-fade: 0.6s;
-  --motion-rise: 0.8s;
-  --motion-page: 0.35s;
-  --motion-hero: 1.2s;
-  --motion-micro: 0.2s;
+  /* On Repeat motion language — printed registration, not decoration.
+     JS mirror: src/lib/motion.ts. Keep both in sync. */
+  --motion-fade: 0.52s;
+  --motion-rise: 0.6s;
+  --motion-page: 0.22s;
+  --motion-hero: 0.7s;
+  --motion-micro: 0.16s;
+  --motion-fast: 0.2s;
+  --motion-base: 0.28s;
+  --motion-modal: 0.3s;
+  --motion-reveal: 0.52s;
   --motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --motion-rise-distance: 24px;
+  --motion-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --motion-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-rise-distance: 18px;
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -159,11 +220,11 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: var(--font-body);
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
     font-weight: 900;
     letter-spacing: -0.02em;
   }
@@ -213,18 +274,54 @@
 }
 
 @layer utilities {
-/* Cassette + Savee: movimiento plano, sin rebotes ni glows.
-   Si el usuario prefiere movimiento reducido, todo queda en corte duro. */
+/* Reduced motion: keep colour/opacity feedback, remove position changes. */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  .transition-colors, .transition-transform, .transition-width, .transition-background-color {
+  /* The admin keeps its own reduced-motion behaviour (no transform, no loop). */
+  /* Colour and opacity feedback stay legible — it just does not move. */
+  .transition-colors,
+  .transition-opacity,
+  .transition-shadow {
+    transition-duration: 120ms !important;
+  }
+  .onrepeat [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
     transition: none !important;
   }
-  .animate-none {
+  /* Kept in its own rule: folding these into the `transform: none` rule
+     above would produce an identity `transform` (never `none`) and change
+     the paint order. Only matches if a reveal is caught mid-hidden. */
+  .onrepeat [data-reveal][data-reveal-state="hidden"] {
+    translate: none !important;
+    scale: none !important;
+  }
+  .onrepeat .or-registro,
+  .onrepeat .or-rise,
+  .onrepeat .or-toast,
+  .onrepeat .or-contact-progress,
+  .onrepeat .or-skeleton::after {
     animation: none !important;
+  }
+  .onrepeat .or-press {
+    transition-property: background-color, color, border-color, opacity !important;
+    transition-duration: 120ms !important;
+    transition-timing-function: ease !important;
+  }
+  .onrepeat .or-press:active,
+  .hover-scale:hover {
+    transform: none !important;
+  }
+  .onrepeat .or-misreg:hover {
+    text-shadow: none !important;
   }
 }
 
@@ -256,5 +353,745 @@
 
   .rounded-pill {
     border-radius: 6.25rem;
+  }
+}
+/* ============================================================
+   ON REPEAT — public brand layer ("pliego cereza")
+   Scoped to .onrepeat so /admin keeps its shadcn system untouched.
+   ============================================================ */
+
+.onrepeat {
+  /* Azione palette — single accent (Rust) over Paper Cream / Gallery Black. */
+  --or-rust: #813413;
+  --or-paper-cream: #fbfaf6;
+  --or-gallery-black: #000000;
+  --or-ink-charcoal: #222222;
+  --or-mist-gray: #e3e3e9;
+  --or-input-ash: #dadbdd;
+  --or-card-white: #ffffff;
+  /* Live sezionepr.com panel cycle (home diptychs + work cards). */
+  --or-pine: #223d2c;
+  --or-deep: #073b4d;
+  --or-blush: #e48c97;
+  /* SoundCloud middle-of-home system (hero + footer keep the Azione layer). */
+  --or-obsidian: #121212;
+  --or-graphite: #303030;
+  --or-fog: #999999;
+  --or-silver: #cccccc;
+  --or-signal: #699fff;
+  /* Rainbow middle-of-home system. */
+  --rb-ink: #0f101a;
+  --rb-cloud: #f1f3f6;
+  --rb-stone: #777885;
+  --rb-mist: #c7c7c7;
+  --rb-pebble: #b8b8b8;
+  --rb-tangerine: #ff8a00;
+  --rb-pink: #ff54bb;
+  --rb-sky: #99eeff;
+
+  /* Legacy aliases kept so untouched pages inherit the new palette
+     without changing any markup ahead of its phase. */
+  --or-cherry: var(--or-rust);
+  --or-cherry-deep: var(--or-ink-charcoal);
+  --or-bone: var(--or-paper-cream);
+  --or-stone: var(--or-mist-gray);
+  --or-ink: var(--or-gallery-black);
+  --or-dusty: var(--or-rust);
+  --or-butter: var(--or-paper-cream);
+
+  /* Azione spacing scale (plain tokens: no Tailwind collisions). */
+  --spacing-5: 5px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-11: 11px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-30: 30px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-50: 50px;
+  --spacing-60: 60px;
+  --section-gap: 24px;
+  --card-padding: 16px;
+  --element-gap: 10px;
+
+  --or-line: color-mix(in srgb, var(--or-bone) 26%, transparent);
+  --or-line-ink: color-mix(in srgb, var(--or-ink) 20%, transparent);
+  --or-focus: var(--or-cherry-deep);
+  --or-gutter: clamp(1rem, 3vw, 2.5rem);
+  --or-max: 1440px;
+  --or-display: var(--font-pp-editorial-old), "Cormorant Garamond", Georgia, serif;
+  --or-serif: var(--font-pp-editorial-old), "Cormorant Garamond", Georgia, serif;
+  --or-sans: var(--font-saans-trial), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  font-family: var(--or-sans);
+  caret-color: var(--or-cherry);
+  scrollbar-color: var(--or-cherry) var(--or-stone);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.onrepeat .or-dark {
+  --or-focus: var(--or-butter);
+}
+
+.onrepeat .or-light {
+  --or-focus: var(--or-cherry-deep);
+}
+
+/* Large Cherry fields: Bone is the only reliable focus colour. */
+.onrepeat .or-cherry-field {
+  --or-focus: var(--or-bone);
+}
+
+/* Dusty Rose and Butter fields are light; Ink keeps focus visible. */
+.onrepeat .or-accent-field {
+  --or-focus: var(--or-ink);
+}
+
+.onrepeat ::selection {
+  background: var(--or-cherry);
+  color: var(--or-bone);
+}
+
+.onrepeat section[id],
+.onrepeat [id="intro-headline"],
+.onrepeat [id="do-more-heading"] {
+  scroll-margin-top: 5rem;
+}
+
+.onrepeat :focus-visible {
+  outline: 2px solid var(--or-focus);
+  outline-offset: 3px;
+}
+
+.onrepeat h1,
+.onrepeat h2,
+.onrepeat h3,
+.onrepeat h4,
+.onrepeat h5,
+.onrepeat h6 {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.onrepeat .or-display {
+  font-family: var(--font-pp-editorial-old), "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
+.onrepeat .or-serif {
+  font-family: var(--font-pp-editorial-old), "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.onrepeat .or-sans {
+  font-family: var(--font-saans-trial), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+.onrepeat .or-italic {
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------
+   Azione type utilities (Phase 1: navigation + hero).
+   PP Editorial Old never goes above weight 400.
+   --------------------------------------------------------------- */
+.onrepeat .or-editorial {
+  font-family: var(--font-pp-editorial-old), "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.onrepeat .or-saans {
+  font-family: var(--font-saans-trial), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.onrepeat .or-mono {
+  font-family: var(--font-favorit-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 400;
+  letter-spacing: 0.42px;
+  text-transform: uppercase;
+}
+
+/* Outlined reversed pill — 1px Paper Cream border, 1000px radius. */
+.onrepeat .or-pill {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--element-gap);
+  border: 1px solid currentColor;
+  border-radius: 1000px;
+  padding: 16px 40px;
+  font-family: var(--font-favorit-mono), ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.42px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition:
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
+}
+
+/* Shared Azione surfaces and controls. */
+.onrepeat .or-card {
+  background: var(--or-card-white);
+  border: 1px solid color-mix(in srgb, var(--or-gallery-black) 12%, transparent);
+  border-radius: var(--radius-cards);
+  box-shadow: none;
+}
+
+.onrepeat .or-rust-panel {
+  background: var(--or-rust);
+  color: var(--or-paper-cream);
+  border-radius: var(--radius-cards);
+}
+
+.onrepeat .or-meta {
+  font-family: var(--font-favorit-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.36px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.onrepeat .or-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--element-gap);
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  padding: 12px 24px;
+  font-family: var(--font-favorit-mono), ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.42px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition:
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
+}
+
+.onrepeat .or-button--solid {
+  background: var(--or-rust);
+  border-color: var(--or-rust);
+  color: var(--or-paper-cream);
+}
+
+.onrepeat .or-button--solid:hover {
+  background: var(--or-gallery-black);
+  border-color: var(--or-gallery-black);
+}
+
+/* Glisse controls keep the brand label — IBM Plex Mono 14px uppercase 0.42px,
+   cream on filled like .or-button--solid, without its hand-built chrome.
+   Unscoped so it also applies inside Glisse's modal portal. */
+.or-glisse {
+  font-family: var(--font-favorit-mono), ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.42px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.or-glisse[data-variant="filled"] {
+  color: var(--or-paper-cream);
+}
+
+.onrepeat .or-button--ink {
+  background: var(--or-gallery-black);
+  border-color: var(--or-gallery-black);
+  color: var(--or-paper-cream);
+}
+
+.onrepeat .or-button--ink:hover {
+  background: var(--or-rust);
+  border-color: var(--or-rust);
+}
+
+.onrepeat .or-button--cream {
+  background: var(--or-paper-cream);
+  border-color: var(--or-paper-cream);
+  color: var(--or-gallery-black);
+}
+
+.onrepeat .or-button--cream:hover {
+  background: transparent;
+  color: var(--or-paper-cream);
+}
+
+.onrepeat .or-link-arrow {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--element-gap);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+  font-family: var(--font-favorit-mono), ui-monospace, monospace;
+  font-size: 14px;
+  letter-spacing: 0.42px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  transition: color var(--motion-fast) ease;
+}
+
+/* Hero client marquee — 20s linear, reduced motion stops it. */
+@keyframes or-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.onrepeat .or-marquee {
+  display: flex;
+  width: max-content;
+  animation: or-marquee 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onrepeat .or-marquee {
+    animation: none;
+  }
+}
+
+
+.onrepeat .or-wrap {
+  width: 100%;
+  max-width: var(--or-max);
+  margin-inline: auto;
+  padding-inline: var(--or-gutter);
+}
+
+.onrepeat .or-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.onrepeat .or-rule {
+  border: 0;
+  border-top: 1px solid var(--or-line);
+}
+
+.onrepeat .or-rule-ink {
+  border: 0;
+  border-top: 1px solid var(--or-line-ink);
+}
+
+.onrepeat .or-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-badges);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-favorit-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.36px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.onrepeat .or-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-images);
+  background: var(--or-ink);
+}
+
+.onrepeat .or-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.onrepeat .or-halftone {
+  background-image: radial-gradient(currentColor 1px, transparent 1.15px);
+  background-size: 6px 6px;
+}
+
+.onrepeat .or-misreg {
+  transition: color var(--motion-fast) ease;
+}
+
+.onrepeat .or-misreg:hover {
+  text-shadow: none;
+}
+
+.onrepeat .or-press {
+  transition:
+    transform var(--motion-micro) var(--motion-ease),
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
+}
+
+.onrepeat .or-press:active {
+  transform: translateY(1px);
+}
+
+.onrepeat .or-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.onrepeat .or-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes or-registro {
+  0% {
+    text-shadow: 7px 0 var(--or-dusty), -7px 0 var(--or-butter);
+  }
+  68% {
+    text-shadow: 0 0 transparent, 0 0 transparent;
+  }
+  100% {
+    text-shadow: 0 0 transparent, 0 0 transparent;
+  }
+}
+
+.onrepeat .or-registro {
+  animation: or-registro 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes or-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.onrepeat .or-rise {
+  animation: or-rise var(--motion-rise) var(--motion-ease) both;
+}
+
+/* Scroll reveal — idle is visible so SSR and no-JS never lose content. */
+.onrepeat [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.onrepeat [data-reveal][data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, var(--motion-rise-distance), 0);
+  will-change: opacity, transform;
+}
+
+.onrepeat [data-reveal][data-reveal-state="hidden"][data-reveal-direction="left"] {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.onrepeat [data-reveal][data-reveal-state="hidden"][data-reveal-direction="right"] {
+  transform: translate3d(24px, 0, 0);
+}
+
+.onrepeat [data-reveal][data-reveal-state="visible"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--motion-reveal) var(--motion-ease),
+    transform var(--motion-reveal) var(--motion-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Stamp press — the Pasaporte vocabulary: the element lands from just above
+   scale and settles, like a rubber stamp meeting paper. It rides the
+   individual `translate`/`scale` properties so the entrance never overwrites
+   an element's own `transform` (a rotated stamp keeps its angle). */
+.onrepeat [data-reveal][data-reveal-press][data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: none;
+  translate: 0 var(--motion-rise-distance);
+  scale: 1.05;
+  will-change: opacity, translate, scale;
+}
+
+/* No `translate`/`scale` declarations here: the bundler folds
+   `transform: none + translate + scale` into one identity `transform`, which
+   is not `none` — it creates a stacking context, lifts in-flow cells out of
+   the section's paint order and drops them on top of the book's shadow.
+   The transition ends at the initial value (`none`) instead. */
+.onrepeat [data-reveal][data-reveal-press][data-reveal-state="visible"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--motion-reveal) var(--motion-ease),
+    translate var(--motion-reveal) cubic-bezier(0.2, 0.9, 0.25, 1.06),
+    scale var(--motion-reveal) cubic-bezier(0.2, 0.9, 0.25, 1.06);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Loading skeletons: a quiet printed sweep instead of a generic pulse. */
+@keyframes or-skeleton-sweep {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.onrepeat .or-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--or-stone);
+}
+
+.onrepeat .or-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--or-bone) 62%, transparent),
+    transparent
+  );
+  transform: translate3d(-100%, 0, 0);
+  animation: or-skeleton-sweep 1.6s var(--motion-ease-in-out) infinite;
+}
+
+/* Contact sheet advance: a printed timing bar, linear and pausable. */
+@keyframes or-contact-progress {
+  from {
+    transform: scale3d(0, 1, 1);
+  }
+  to {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.onrepeat .or-contact-progress {
+  transform-origin: left center;
+  animation: or-contact-progress 5.5s linear forwards;
+}
+
+.onrepeat .or-contact-progress[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Small overlays that enter from the edge of the viewport. */
+@keyframes or-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.onrepeat .or-toast {
+  animation: or-toast-in var(--motion-base) var(--motion-ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onrepeat .or-registro,
+  .onrepeat .or-rise {
+    animation: none;
+    text-shadow: none;
+  }
+  .onrepeat .or-press {
+    transition:
+      background-color var(--motion-fast) ease,
+      color var(--motion-fast) ease;
+  }
+}
+
+/* --- Azione live-site clone layer -------------------------------------
+   Grain overlay, wordmark face and thin black scrollbar, measured on
+   azionepr.com (additional.css): 6px bar, animated noise at 15% opacity. */
+html:has(.onrepeat)::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+html:has(.onrepeat)::-webkit-scrollbar-thumb {
+  border-radius: 30px;
+  background: #000;
+}
+html:has(.onrepeat)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.onrepeat .az-wordmark {
+  font-family: var(--font-anton), "Archivo", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.onrepeat .az-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  pointer-events: none;
+}
+.onrepeat .az-grain::before {
+  content: "";
+  position: absolute;
+  top: -10rem;
+  left: -10rem;
+  width: calc(100% + 20rem);
+  height: calc(100% + 20rem);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.13;
+  animation: az-noise 1s steps(2) infinite;
+}
+@keyframes az-noise {
+  0% { transform: translate3d(0, 9rem, 0); }
+  10% { transform: translate3d(-1rem, -4rem, 0); }
+  20% { transform: translate3d(-8rem, 2rem, 0); }
+  30% { transform: translate3d(9rem, -9rem, 0); }
+  40% { transform: translate3d(-2rem, 7rem, 0); }
+  50% { transform: translate3d(-7rem, 4rem, 0); }
+  60% { transform: translate3d(8rem, 0, 0); }
+  70% { transform: translate3d(0, 7rem, 0); }
+  80% { transform: translate3d(-9rem, 0, 0); }
+  90% { transform: translate3d(6rem, 2rem, 0); }
+  100% { transform: translate3d(-7rem, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onrepeat .az-grain::before {
+    animation: none;
+  }
+}
+
+/* --- Rainbow middle-of-home layer ---------------------------------------
+   Candy system from theme.css: Nunito rounded type, 32px radii, 40px pill
+   buttons in tangerine/hot pink, full-bleed pastel gradient bands, inset
+   highlight depth instead of drop shadows. */
+.onrepeat .rb-sans {
+  font-family: var(--font-nunito-rb), ui-rounded, system-ui, sans-serif;
+}
+.onrepeat .rb-btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 40px;
+  padding: 16px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+.onrepeat .rb-btn:hover {
+  transform: translateY(-2px);
+}
+.onrepeat .rb-btn:active {
+  transform: translateY(0);
+}
+.onrepeat .rb-btn:focus-visible {
+  outline: 3px solid var(--rb-ink);
+  outline-offset: 3px;
+}
+.onrepeat .rb-btn-tangerine {
+  background: var(--rb-tangerine);
+  color: #ffffff;
+}
+.onrepeat .rb-btn-tangerine:hover {
+  background: #f07d00;
+}
+.onrepeat .rb-btn-pink {
+  background: var(--rb-pink);
+  color: #ffffff;
+}
+.onrepeat .rb-btn-pink:hover {
+  background: #f03da8;
+}
+.onrepeat .rb-btn-white {
+  background: #ffffff;
+  color: var(--rb-ink);
+  box-shadow: rgba(255, 255, 255, 0.32) 0px 5px 32px 12px inset, rgba(2, 2, 20, 0.06) 0px 1px 4px 0px inset;
+}
+.onrepeat .rb-btn-white:hover {
+  background: var(--rb-cloud);
+}
+.onrepeat .rb-input {
+  width: 100%;
+  border-radius: 50px;
+  border: 0;
+  background: #e9ecf1;
+  color: var(--rb-ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 16px 64px 16px 24px;
+  box-shadow: rgba(255, 255, 255, 0.32) 0px 5px 32px 12px inset, rgba(2, 2, 20, 0.05) 0px 1px 4px 0px inset;
+}
+.onrepeat .rb-input::placeholder {
+  color: var(--rb-stone);
+}
+.onrepeat .rb-input:focus-visible {
+  outline: 3px solid var(--rb-tangerine);
+  outline-offset: 2px;
+}
+.onrepeat .rb-prism {
+  background: linear-gradient(180deg, #45d4ff 0%, #a5e9ff 12%, #ffd2e6 28%, #ecdcff 42%, #ffffff 58%, #eaf3ff 78%, #ffffff 100%);
+}
+.onrepeat .rb-cotton {
+  background: radial-gradient(94.9% 94.9% at 50% 100%, #3fe9c8 0%, #c9bcf4 35%, #f1f3f6 100%);
+}
+.onrepeat .rb-lavender {
+  background: radial-gradient(100% 100% at 50% 100%, #5f9dff 0%, #cdd9ff 33%, #f1f3f6 100%);
+}
+.onrepeat .rb-coral {
+  background: linear-gradient(270deg, #ff5a2e 0%, #ff2e9a 100%);
+}
+.onrepeat .rb-frame {
+  box-shadow: rgba(255, 255, 255, 0.32) 0px 5px 32px 12px inset, rgba(255, 255, 255, 0.44) 0px 1px 4px 0px inset;
+}
+.onrepeat .rb-spring {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.onrepeat ::selection {
+  background: var(--rb-tangerine);
+  color: var(--rb-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .onrepeat .rb-btn:hover,
+  .onrepeat .rb-spring:hover {
+    transform: none;
+  }
+  .onrepeat .group:hover [class*="group-hover:scale"],
+  .onrepeat .group:hover [class*="group-hover:-translate"] {
+    transform: none !important;
   }
 }

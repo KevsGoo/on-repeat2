@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Glass, Button } from 'glisse';
 
 export default function PWAUpdater() {
   const [updateAvailable, setUpdateAvailable] = useState(false);
@@ -61,42 +62,28 @@ export default function PWAUpdater() {
   if (!updateAvailable) return null;
 
   return (
-    <div
+    <Glass
+      data-theme="light"
       style={{
         position: 'fixed',
         bottom: '20px',
         left: '50%',
         transform: 'translateX(-50%)',
         zIndex: 99999,
-        backgroundColor: 'rgba(130, 177, 255, 0.95)',
-        backdropFilter: 'blur(10px)',
-        borderRadius: '16px',
+        borderRadius: 16,
         padding: '16px 24px',
         display: 'flex',
         alignItems: 'center',
         gap: '16px',
-        boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
         animation: 'slideUp 0.4s ease-out',
       }}
     >
       <div style={{ color: '#000', fontWeight: 600, fontSize: '14px' }}>
         Nueva versión disponible
       </div>
-      <button
-        onClick={handleUpdate}
-        style={{
-          backgroundColor: '#000',
-          color: '#fff',
-          border: 'none',
-          borderRadius: '8px',
-          padding: '8px 16px',
-          fontSize: '14px',
-          fontWeight: 600,
-          cursor: 'pointer',
-        }}
-      >
+      <Button variant="filled" tint="#000000" onClick={handleUpdate}>
         Actualizar
-      </button>
-    </div>
+      </Button>
+    </Glass>
   );
 }

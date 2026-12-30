@@ -1,0 +1,9 @@
+{
+  "slot": "canon",
+  "optionId": "canon",
+  "label": "El estándar de la categoría",
+  "model": "html+playwright (local render, no image API — credentials unavailable)",
+  "refs": [],
+  "prompt": "Desktop web landing page for On Repeat, a Colombian music media and audiovisual production studio in Bogotá, rendered edge to edge as a finished screen with crisp readable text, no browser window or device around it. The visitor is a fan arriving from TikTok who must understand what On Repeat publishes and take the action \"Ver videos\". This is the category-standard music media landing executed at full craft.\n\nWhat leads: a dark hero with the headline \"Medio musical y productora audiovisual\" and the subline \"Contenido de conciertos, magazines y cultura urbana desde Bogotá.\", a filled primary button \"Ver videos\", and a row of four metric cards beneath it: 1.4M views, 14.3% engagement, 95 videos, 14,700 views/video.\n\nReading order below: a grid of six video thumbnail cards with play icons and titles, an \"En vivo\" band, a magazine editions row with cover thumbnails, a Spotify playlist embed block, a production services band with a contact button, an artist logo strip (Bad Bunny · J Balvin · Feid · Mora · Jay Wheeler), footer.\n\nVisual law: near-black background (#0d0d0f) with white type, one green accent (#1db954) on the primary action and active states, dark elevated cards (#16161a) with 16px radius and thin borders, rounded thumbnails with play overlays, generous even spacing. Type voices: a bold geometric sans for headlines, regular sans for copy, mono for small labels. Signature: the thumbnail grid with green play affordances. Frame: logo top-left, navigation VIDEOS COVER MAGAZINES PRODUCCIÓN SOCIAL MEDIA CONTACTO across the top, search and menu icons right, full footer at the bottom.",
+  "method": "html-comp"
+}

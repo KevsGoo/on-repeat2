@@ -4,8 +4,8 @@
   "description": "Official website of On Repeat - Musical Content Creator on TikTok",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#fbfaf6",
+  "theme_color": "#813413",
   "orientation": "portrait",
   "icons": [
     {

@@ -262,7 +262,7 @@ export default function SplashScreen() {
             translateZ(${phase >= 2 ? 100 : 0}px)
           `,
           opacity: phase >= 2 ? 0 : 1,
-          transition: 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)',
+          transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
           transformStyle: 'preserve-3d',
           filter: glitch ? 'none' : 'none',
         }}
@@ -330,7 +330,7 @@ export default function SplashScreen() {
         <p
           style={{
             color: '#ffffff',
-            fontFamily: 'Inter, sans-serif',
+            fontFamily: 'var(--font-archivo), sans-serif',
             fontSize: '22px',
             fontWeight: 800,
             letterSpacing: '0.12em',
@@ -367,7 +367,7 @@ export default function SplashScreen() {
             width 0.5s cubic-bezier(0.7, 0, 0.84, 0),
             height 0.6s cubic-bezier(0.7, 0, 0.84, 0) 0.05s,
             border-radius 0.08s ease,
-            transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)
+            transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)
           `,
           zIndex: 3,
           transformStyle: 'preserve-3d',

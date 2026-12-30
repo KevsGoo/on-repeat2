@@ -1,13 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { SERVICE_PACKAGES } from '@/lib/stripe'
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2025-05-28.basil' as Stripe.LatestApiVersion
-})
+import { PAYMENTS_ENABLED } from '@/lib/payments'
 
 export async function POST(req: NextRequest) {
+  // Public payments are intentionally paused. The Stripe integration is kept
+  // intact below so it can be re-enabled when the commercial offer is ready.
+  if (!PAYMENTS_ENABLED) {
+    return NextResponse.json(
+      { error: 'Public payments are currently disabled' },
+      { status: 403 }
+    )
+  }
+
   try {
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+      apiVersion: '2025-05-28.basil' as Stripe.LatestApiVersion
+    })
+
     const { packageId, email } = await req.json()
 
     if (!packageId) {
@@ -18,7 +28,7 @@ export async function POST(req: NextRequest) {
     }
 
     const selectedPackage = SERVICE_PACKAGES.find(p => p.id === packageId)
-    
+
     if (!selectedPackage) {
       return NextResponse.json(
         { error: 'Invalid package selected' },

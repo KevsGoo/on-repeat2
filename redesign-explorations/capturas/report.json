@@ -1,0 +1,369 @@
+{
+  "report": [
+    {
+      "file": "index.html",
+      "name": "hub",
+      "metrics": {
+        "title": "On Repeat — Exploración de rediseño · Etapa 5",
+        "h1": "Tres direcciones.La misma marca.",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 3282,
+        "broken": [],
+        "issues": 0,
+        "videos": 0,
+        "covers": 0
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ]
+    },
+    {
+      "file": "propuesta-a/index.html",
+      "name": "a-home",
+      "metrics": {
+        "title": "On Repeat — Propuesta A · Edición N.º",
+        "h1": "Somos más que fans",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 7223,
+        "broken": [],
+        "issues": 0,
+        "videos": 0,
+        "covers": 0
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-b/index.html",
+      "name": "b-home",
+      "metrics": {
+        "title": "Registro — On Repeat · Propuesta B",
+        "h1": "Sin fórmulas,sin atajos",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 5502,
+        "broken": [
+          "../assets/img/magazine-09.jpg",
+          "../assets/img/magazine-10.jpg",
+          "../assets/img/magazine-11.jpg",
+          "../assets/img/cover-01.jpg",
+          "../assets/img/cover-02.jpg",
+          "../assets/img/cover-03.jpg",
+          "../assets/img/cover-04.jpg",
+          "../assets/img/cover-05.jpg",
+          "../assets/img/cover-06.jpg",
+          "../assets/concert-fans-poster.jpg",
+          null
+        ],
+        "issues": 0,
+        "videos": 0,
+        "covers": 6
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-c/index.html",
+      "name": "c-home",
+      "metrics": {
+        "title": "Sala — On Repeat · Propuesta C",
+        "h1": "Lo vivimos, lo sentimos y lo celebramos.",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 6681,
+        "broken": [
+          "../assets/img/magazine-01.jpg",
+          "../assets/img/magazine-02.jpg",
+          "../assets/img/magazine-03.jpg",
+          "../assets/img/magazine-04.jpg",
+          "../assets/img/magazine-05.jpg",
+          "../assets/img/magazine-06.jpg",
+          "../assets/img/magazine-07.jpg",
+          "../assets/img/magazine-08.jpg",
+          "../assets/img/cover-01.jpg",
+          "../assets/img/cover-02.jpg",
+          "../assets/img/cover-03.jpg",
+          "../assets/img/cover-04.jpg",
+          "../assets/img/cover-05.jpg",
+          "../assets/img/cover-06.jpg",
+          "../assets/concert-fans-poster.jpg",
+          null
+        ],
+        "issues": 0,
+        "videos": 0,
+        "covers": 6
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-a/videos.html",
+      "name": "a-videos",
+      "metrics": {
+        "title": "Videos — On Repeat · Propuesta A",
+        "h1": "Videos",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 2441,
+        "broken": [],
+        "issues": 0,
+        "videos": 30,
+        "covers": 0
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-b/videos.html",
+      "name": "b-videos",
+      "metrics": {
+        "title": "Videos — On Repeat · Propuesta B",
+        "h1": "Videos",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 2442,
+        "broken": [],
+        "issues": 0,
+        "videos": 30,
+        "covers": 0
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-c/videos.html",
+      "name": "c-videos",
+      "metrics": {
+        "title": "Videos — On Repeat · Propuesta C",
+        "h1": "Videos",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 2443,
+        "broken": [],
+        "issues": 0,
+        "videos": 30,
+        "covers": 0
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-a/magazines.html",
+      "name": "a-magazines",
+      "metrics": {
+        "title": "Magazines — On Repeat · Propuesta A",
+        "h1": "Magazines",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 3188,
+        "broken": [
+          null
+        ],
+        "issues": 11,
+        "videos": 0,
+        "covers": 6
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-b/magazines.html",
+      "name": "b-magazines",
+      "metrics": {
+        "title": "Magazines — On Repeat · Propuesta B",
+        "h1": "Magazines",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 3207,
+        "broken": [
+          null
+        ],
+        "issues": 11,
+        "videos": 0,
+        "covers": 6
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-c/magazines.html",
+      "name": "c-magazines",
+      "metrics": {
+        "title": "Magazines — On Repeat · Propuesta C",
+        "h1": "Magazines",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 3213,
+        "broken": [
+          null
+        ],
+        "issues": 11,
+        "videos": 0,
+        "covers": 6
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-a/produccion.html",
+      "name": "a-produccion",
+      "metrics": {
+        "title": "Producción — On Repeat · Propuesta A",
+        "h1": "Producción",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 2446,
+        "broken": [],
+        "issues": 0,
+        "videos": 0,
+        "covers": 0
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-b/produccion.html",
+      "name": "b-produccion",
+      "metrics": {
+        "title": "Producción — On Repeat · Propuesta B",
+        "h1": "Producción",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 2602,
+        "broken": [],
+        "issues": 0,
+        "videos": 0,
+        "covers": 0
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    },
+    {
+      "file": "propuesta-c/produccion.html",
+      "name": "c-produccion",
+      "metrics": {
+        "title": "Producción — On Repeat · Propuesta C",
+        "h1": "Producción",
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "height": 2602,
+        "broken": [],
+        "issues": 0,
+        "videos": 0,
+        "covers": 0
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "clientWidth": 390
+      },
+      "errors": []
+    }
+  ],
+  "interactions": [
+    {
+      "id": "a",
+      "menuOpen": {
+        "visible": true,
+        "expanded": "true",
+        "overflow": "hidden"
+      },
+      "menuClosed": {
+        "expanded": "false",
+        "overflow": ""
+      },
+      "modal": {
+        "open": true,
+        "title": "Clarent - NO PASA NADA HOMBRE, nuevo álbum",
+        "focused": true,
+        "overflow": "hidden"
+      },
+      "modalClosed": {
+        "open": false,
+        "overflow": ""
+      }
+    },
+    {
+      "id": "b",
+      "menuOpen": {
+        "visible": true,
+        "expanded": "true",
+        "overflow": "hidden"
+      },
+      "menuClosed": {
+        "expanded": "false",
+        "overflow": ""
+      },
+      "modal": {
+        "open": true,
+        "title": "Clarent - NO PASA NADA HOMBRE, nuevo álbum",
+        "focused": true,
+        "overflow": "hidden"
+      },
+      "modalClosed": {
+        "open": false,
+        "overflow": ""
+      }
+    },
+    {
+      "id": "c",
+      "menuOpen": {
+        "visible": true,
+        "expanded": "true",
+        "overflow": "hidden"
+      },
+      "menuClosed": {
+        "expanded": "false",
+        "overflow": ""
+      },
+      "modal": {
+        "open": true,
+        "title": "Clarent - NO PASA NADA HOMBRE, nuevo álbum",
+        "focused": true,
+        "overflow": "hidden"
+      },
+      "modalClosed": {
+        "open": false,
+        "overflow": ""
+      }
+    }
+  ]
+}

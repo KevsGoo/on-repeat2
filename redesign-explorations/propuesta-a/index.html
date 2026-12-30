@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>On Repeat — Propuesta A · Edición N.º</title>
+    <meta name="description" content="Prototipo de exploración: On Repeat como edición impresa viva." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-proto="a">
+    <a class="skip" href="#main">Saltar al contenido</a>
+
+    <header class="masthead" data-nav>
+      <div class="wrap">
+        <div class="masthead__bar">
+          <a class="brand" href="index.html" aria-label="On Repeat — inicio">
+            <img src="../assets/on-repeat-logo.png" alt="" width="40" height="40" />
+            <span>On Repeat</span>
+          </a>
+          <nav class="nav" aria-label="Navegación principal">
+            <a href="index.html" aria-current="page">Inicio</a>
+            <a href="videos.html">Videos</a>
+            <a href="magazines.html">Magazines</a>
+            <a href="index.html#archivo">Cover</a>
+            <a href="produccion.html">Producción</a>
+          </nav>
+          <div class="masthead__tools">
+            <a class="masthead__talk" href="mailto:onrepeattco@gmail.com">Hablemos</a>
+            <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">
+              <span aria-hidden="true"></span>
+              <span class="sr-only">Abrir menú</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="masthead__edition">
+          <p><b>Edición N.º 01</b> · Registro 2026</p>
+          <p>Bogotá, Colombia · Medio musical y productora audiovisual</p>
+          <p>Contenido de conciertos, magazines y cultura urbana</p>
+        </div>
+
+        <p class="masthead__wordmark" aria-label="On Repeat">ON <span>REPEAT</span></p>
+
+        <div class="masthead__sub">
+          <p>
+            Una edición viva de la escena: lo que cubrimos, lo que publicamos y lo que estamos
+            escuchando.
+          </p>
+          <p class="meta">Actualizado con la escena · @onrepeat.col</p>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobile-nav" data-nav-panel>
+        <nav aria-label="Navegación móvil">
+          <a href="index.html" aria-current="page">Inicio <span aria-hidden="true">■</span></a>
+          <a href="videos.html">Videos <span aria-hidden="true">→</span></a>
+          <a href="magazines.html">Magazines <span aria-hidden="true">→</span></a>
+          <a href="index.html#archivo">Cover <span aria-hidden="true">→</span></a>
+          <a href="produccion.html">Producción <span aria-hidden="true">→</span></a>
+        </nav>
+        <div class="mobile-nav__foot">
+          <a class="btn btn--cherry" href="produccion.html">Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
+          <a class="btn" href="mailto:onrepeattco@gmail.com">onrepeattco@gmail.com</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Lead story -->
+      <section class="lead">
+        <div class="wrap">
+          <div class="lead__grid">
+            <div>
+              <figure class="lead__image">
+                <img id="lead-image" src="../assets/img/hero-01.jpg" alt="On Repeat en vivo — fotografía de concierto" />
+                <figcaption class="lead__caption">
+                  <span>En vivo · Cobertura On Repeat</span>
+                  <span class="num" id="lead-counter">01 / 05</span>
+                </figcaption>
+              </figure>
+              <div class="lead__thumbs" role="group" aria-label="Elegir imagen de portada">
+                <button type="button" aria-pressed="true" data-lead="0" aria-label="Imagen 1"><img src="../assets/img/hero-01.jpg" alt="" /></button>
+                <button type="button" aria-pressed="false" data-lead="1" aria-label="Imagen 2"><img src="../assets/img/hero-02.jpg" alt="" /></button>
+                <button type="button" aria-pressed="false" data-lead="2" aria-label="Imagen 3"><img src="../assets/img/hero-03.jpg" alt="" /></button>
+                <button type="button" aria-pressed="false" data-lead="3" aria-label="Imagen 4"><img src="../assets/img/hero-04.jpg" alt="" /></button>
+                <button type="button" aria-pressed="false" data-lead="4" aria-label="Imagen 5"><img src="../assets/img/hero-05.jpg" alt="" /></button>
+              </div>
+            </div>
+
+            <div class="lead__story">
+              <p class="eyebrow">Portada · Nuestra voz</p>
+              <h1>Somos más que fans</h1>
+              <p class="lead__lede">Lo vivimos, lo sentimos y lo celebramos.</p>
+              <p class="lead__body">
+                Creemos en el arte detrás de cada track, en el proceso creativo de cada artista y en
+                la cultura que construye la música urbana día a día. No solo consumimos contenido:
+                lo vivimos.
+              </p>
+              <div class="lead__actions">
+                <a class="btn" href="#envivo">Leer la edición <span aria-hidden="true">→</span></a>
+                <a class="link" href="produccion.html">Producción</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Index -->
+      <nav class="index" aria-label="Índice de la edición">
+        <div class="wrap">
+          <ol class="index__list">
+            <li><a href="#envivo"><span class="n">01</span> En vivo</a></li>
+            <li><a href="#impresa"><span class="n">02</span> Edición impresa</a></li>
+            <li><a href="#banda"><span class="n">03</span> La banda sonora</a></li>
+            <li><a href="#constancia"><span class="n">04</span> La constancia</a></li>
+            <li><a href="#archivo"><span class="n">05</span> Archivo visual</a></li>
+            <li><a href="#produccion"><span class="n">06</span> Producción</a></li>
+          </ol>
+        </div>
+      </nav>
+
+      <!-- En vivo -->
+      <section class="section" id="envivo" aria-labelledby="envivo-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Capítulo 01 · Cobertura</p>
+              <h2 class="section-head__title" id="envivo-title">En vivo</h2>
+            </div>
+            <div class="section-head__side">
+              <p>Lo que vivimos, lo que sentimos. Cobertura propia de conciertos y momentos que la escena recuerda.</p>
+              <a class="link" href="videos.html">Ver todos los videos <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="live" data-reveal>
+            <a class="live__feature" href="https://www.tiktok.com/@onrepeat.col/video/7599722224655912199" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/img/hero-02.jpg" alt="On Repeat en vivo — fotografía de concierto" />
+              <div class="live__top">
+                <span class="stamp">Publicación destacada</span>
+                <span class="stamp">TikTok</span>
+              </div>
+              <div>
+                <p class="live__quote">“Canción exclusiva de Bad Bunny en su último show en Medellín — DTMF World Tour”</p>
+                <div class="live__foot">
+                  <span>@onrepeat.col · Cobertura On Repeat</span>
+                  <span>Ver publicación ↗</span>
+                </div>
+              </div>
+            </a>
+
+            <div>
+              <p class="kicker" style="margin: 0 0 0.6rem">Más de la escena</p>
+              <ul class="live__list">
+                <li><a href="https://www.tiktok.com/@onrepeat.col/video/7656889494745943303" target="_blank" rel="noopener noreferrer"><span class="n">01</span><span>Se cumplieron 3 años del lanzamiento de DATA de Tainy</span><span class="tag">Ver ↗</span></a></li>
+                <li><a href="https://www.tiktok.com/@onrepeat.col/video/7636989123223473415" target="_blank" rel="noopener noreferrer"><span class="n">02</span><span>Álvarito Díaz llegando al Listening Party de Omakase en Bogotá</span><span class="tag">Ver ↗</span></a></li>
+                <li><a href="https://www.tiktok.com/@onrepeat.col/video/7599768470141685010" target="_blank" rel="noopener noreferrer"><span class="n">03</span><span>Bad Bunny cantando 'No Me Conoce' en su concierto en Medellín</span><span class="tag">Ver ↗</span></a></li>
+                <li><a href="https://www.tiktok.com/@onrepeat.col/video/7613189102548094226" target="_blank" rel="noopener noreferrer"><span class="n">04</span><span>Jowell &amp; Randy en Bogotá con un show en 3D que lo tuvo todo</span><span class="tag">Ver ↗</span></a></li>
+                <li><a href="https://www.tiktok.com/@onrepeat.col/video/7586421545917041938" target="_blank" rel="noopener noreferrer"><span class="n">05</span><span>Mora cierra su tour 'Lo Mismo De La Otra Vez' en el Choliseo de Puerto Rico</span><span class="tag">Ver ↗</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Edición impresa -->
+      <section class="section section--stone" id="impresa" aria-labelledby="impresa-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Capítulo 02 · Magazine</p>
+              <h2 class="section-head__title" id="impresa-title">Edición impresa</h2>
+            </div>
+            <div class="section-head__side">
+              <p>Magazines diseñados como objetos editoriales: portada, artista y una historia que se hojea, no un feed de noticias.</p>
+              <a class="link" href="magazines.html">Ver todas las ediciones <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+
+              <div class="rack">
+                <p class="rack__head"><span>Más ediciones</span><span>Archivo 11</span></p>
+                <a href="magazines.html"><img src="../assets/img/magazine-02.jpg" alt="Feid — EL GREEN PRINT" /><span class="cap"><span>Feid</span><span>Ed. 02</span></span></a>
+                <a href="magazines.html"><img src="../assets/img/magazine-03.jpg" alt="STILLZ — Barrio Triste" /><span class="cap"><span>STILLZ</span><span>Ed. 03</span></span></a>
+                <a href="magazines.html"><img src="../assets/img/magazine-04.jpg" alt="Feid — El Moco Verde" /><span class="cap"><span>Feid</span><span>Ed. 04</span></span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Banda sonora -->
+      <section class="section" id="banda" aria-labelledby="banda-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Capítulo 03 · Playlist</p>
+              <h2 class="section-head__title" id="banda-title">La banda sonora</h2>
+            </div>
+            <div class="section-head__side">
+              <p>Las canciones que suenan todos nuestros días, en los conciertos y en el feed.</p>
+              <a class="link" href="https://open.spotify.com/playlist/0NTACLAKc1JkVPfMBEty9L" target="_blank" rel="noopener noreferrer">Abrir playlist ↗</a>
+            </div>
+          </div>
+
+          <div class="sound" data-reveal>
+            <div>
+              <p class="sound__quote">“La música que tenemos On Repeat.”</p>
+              <p class="sound__body">
+                Una selección viva de lo que está sonando en la escena: lanzamientos, clásicos
+                recientes y canciones que se quedan. Curada por On Repeat, no por un algoritmo.
+              </p>
+              <a class="btn btn--cherry" href="https://open.spotify.com/playlist/0NTACLAKc1JkVPfMBEty9L" target="_blank" rel="noopener noreferrer">Abrir en Spotify <span aria-hidden="true">↗</span></a>
+            </div>
+            <div>
+              <div class="sound__embed">
+                <iframe
+                  title="Playlist de On Repeat en Spotify"
+                  src="https://open.spotify.com/embed/playlist/0NTACLAKc1JkVPfMBEty9L?utm_source=generator&theme=0"
+                  height="352"
+                  loading="lazy"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                ></iframe>
+              </div>
+              <div class="sound__note"><span>Playlist semanal</span><span>Spotify · On Repeat</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Constancia -->
+      <section class="section section--stone" id="constancia" aria-labelledby="constancia-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Capítulo 04 · Registro</p>
+              <h2 class="section-head__title" id="constancia-title">La constancia</h2>
+            </div>
+            <div class="section-head__side">
+              <p>Presencia sin pausas en la escena, medida con números reales. Sin virales comprados, sin trucos.</p>
+              <a class="link" href="videos.html">Ver los videos <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="stats" data-reveal>
+            <div class="stat">
+              <p class="stat__value">1.4M</p>
+              <p class="stat__label">de views y contando</p>
+              <p class="stat__text">95 videos en menos de 180 días. Un promedio de 7,800 views por día durante seis meses seguidos.</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">14.3%</p>
+              <p class="stat__label">de engagement rate</p>
+              <p class="stat__text">El promedio en TikTok es 2–5%. Más de 200K likes y +612 comentarios de una comunidad presente.</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">14,700</p>
+              <p class="stat__label">views por video</p>
+              <p class="stat__text">Cada pieza promedia 14,700 views. Conciertos, reviews, playlists y tendencias en tiempo real.</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">95</p>
+              <p class="stat__label">videos. Un solo objetivo.</p>
+              <p class="stat__text">En menos de seis meses cubrimos géneros, épocas y artistas de todo el espectro musical.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Archivo visual -->
+      <section class="section" id="archivo" aria-labelledby="archivo-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Capítulo 05 · Cover</p>
+              <h2 class="section-head__title" id="archivo-title">Archivo visual</h2>
+            </div>
+            <div class="section-head__side">
+              <p>Portafolio de fotografía, artistas y momentos capturados por On Repeat.</p>
+              <p class="kicker" style="opacity: 0.6">17 piezas · archivo abierto</p>
+            </div>
+          </div>
+
+          <div class="archive-strip" data-reveal>
+            <figure><img src="../assets/img/cover-01.jpg" alt="me jodi... — Tainy, Arcángel" /><figcaption>Tainy, Arcángel · me jodi...</figcaption></figure>
+            <figure><img src="../assets/img/cover-03.jpg" alt="PolvosQueNoSeOlvidan — Omar Courtz" /><figcaption>Omar Courtz · PolvosQueNoSeOlvidan</figcaption></figure>
+            <figure><img src="../assets/img/cover-04.jpg" alt="VUELVE CANDY B — Bad Bunny" /><figcaption>Bad Bunny · VUELVE CANDY B</figcaption></figure>
+            <figure><img src="../assets/img/cover-06.jpg" alt="ORO ROSADO — Mora" /><figcaption>Mora · ORO ROSADO</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Producción / contratapa -->
+      <section class="section section--ink" id="produccion" aria-labelledby="produccion-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Capítulo 06 · Contratapa</p>
+              <h2 class="section-head__title" id="produccion-title">Producción</h2>
+            </div>
+            <div class="section-head__side">
+              <p>Contenido audiovisual para artistas, sellos, promotoras y marcas. El mismo criterio, aplicado a tu proyecto.</p>
+              <a class="link" href="produccion.html" style="border-color: var(--bone)">Ver dossier <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="production" data-reveal>
+            <figure class="production__still">
+              <img src="../assets/concert-fans-poster.jpg" alt="Público en un concierto cubierto por On Repeat" />
+              <figcaption>Concierto · Bogotá · Producción On Repeat</figcaption>
+            </figure>
+
+            <div>
+              <p class="production__quote">“Si eres una empresa, promotora, sello, artista o marca que quiere conectar con la escena urbana de verdad, hablemos.”</p>
+              <div class="steps">
+                <div class="step"><span class="n">01</span><div><h4>Conversamos</h4><p>Nos cuentas la idea, el artista o la marca.</p></div></div>
+                <div class="step"><span class="n">02</span><div><h4>Definimos</h4><p>Alcance, entregables y tiempos según el proyecto.</p></div></div>
+                <div class="step"><span class="n">03</span><div><h4>Producimos</h4><p>Cobertura, edición y entrega con nuestro criterio.</p></div></div>
+              </div>
+            </div>
+
+            <div class="production__card">
+              <span class="stamp">On Repeat · Producción</span>
+              <p>Cada proyecto se piensa desde cero: alcance, entregables y tiempos se definen contigo.</p>
+              <a class="btn btn--butter" href="mailto:onrepeattco@gmail.com" style="margin-top: 1.2rem; width: 100%">Contáctanos <span aria-hidden="true">→</span></a>
+              <a href="mailto:onrepeattco@gmail.com" style="display:inline-flex; margin-top: 0.9rem; font-size: 0.72rem; border-bottom: 1px solid var(--bone); padding-bottom: 2px">onrepeattco@gmail.com</a>
+              <ul class="production__channels">
+                <li><a href="https://www.tiktok.com/@onrepeat.col" target="_blank" rel="noopener noreferrer"><span>TikTok</span><span>@onrepeat.col ↗</span></a></li>
+                <li><a href="https://www.instagram.com/onrepeat.col/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>@onrepeat.col ↗</span></a></li>
+                <li><a href="https://open.spotify.com/user/31h3wf3qxpang7mencnlcpr7j6jy" target="_blank" rel="noopener noreferrer"><span>Spotify</span><span>Playlist oficial ↗</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__top">
+          <div>
+            <p class="footer__wordmark">ON<br />REPEAT</p>
+            <p class="footer__desc">Medio musical y productora audiovisual. Contenido de conciertos, magazines y cultura urbana desde Bogotá.</p>
+          </div>
+          <div class="footer__cols">
+            <div>
+              <h3>Explora</h3>
+              <a href="index.html">Inicio</a>
+              <a href="videos.html">Videos</a>
+              <a href="magazines.html">Magazines</a>
+              <a href="index.html#archivo">Cover</a>
+            </div>
+            <div>
+              <h3>Producción</h3>
+              <a href="produccion.html">Producción</a>
+              <a href="mailto:onrepeattco@gmail.com">Hablemos</a>
+              <a href="https://www.tiktok.com/@onrepeat.col" target="_blank" rel="noopener noreferrer">Videos en vivo</a>
+            </div>
+            <div>
+              <h3>Sigue</h3>
+              <a href="https://www.tiktok.com/@onrepeat.col" target="_blank" rel="noopener noreferrer">TikTok</a>
+              <a href="https://www.instagram.com/onrepeat.col/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://open.spotify.com/user/31h3wf3qxpang7mencnlcpr7j6jy" target="_blank" rel="noopener noreferrer">Spotify</a>
+            </div>
+            <div>
+              <h3>Contacto</h3>
+              <a href="mailto:onrepeattco@gmail.com">onrepeattco@gmail.com</a>
+              <a href="mailto:onrepeattco@gmail.com">@kevsgoo · @juliaanasep</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <span>© <span data-year></span> On Repeat · Prototipo de exploración</span>
+          <span>Bogotá · Colombia</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../data/content.js"></script>
+    <script src="../assets/base.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

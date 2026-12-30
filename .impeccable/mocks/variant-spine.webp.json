@@ -1,0 +1,12 @@
+{
+  "slot": "variant-spine",
+  "optionId": "variant-spine",
+  "label": "Lomo de Cuero",
+  "model": "html+playwright (local render, no image API — credentials unavailable)",
+  "method": "html-comp",
+  "refs": [
+    ".impeccable/mocks/decision/challenger-passport.webp"
+  ],
+  "prompt": "Desktop web landing page for On Repeat, a Colombian music media and audiovisual production studio in Bogotá, rendered edge to edge as a finished screen with crisp readable text, no browser or device around it. A fan arriving from TikTok must grasp in seconds that On Repeat is present at every concert and take the action \"Ver videos\".\n\nWhat leads: the entire page body is bound by a full-height burgundy leather spine on the left — embossed grain, a gold globe emblem, engraved navigation (Inicio, Videos, Cover, Magazines, Producción, Social) and a stamped status plate reading \"95 videos · 180 días — sin pausas\" — while every content block lives on cream security paper printed with guilloché line-work. Reading order right of the spine: the tagline \"Medio musical y productora audiovisual. Contenido de conciertos, magazines y cultura urbana desde Bogotá.\" over a ledger of the real metrics (1.4M views, 14.3% engagement, 95 videos en 180 días, 14,700 promedio) and the primary action; proof cells 180 días / 7,800 views por día / 3× engagement / 11 ediciones; an entries band of real shows with circular ink seals (Medellín DTMF, Bogotá Cosa Nuestra, DONKBRN, Choliseo); the magazine editions grid; side-by-side playlist and production cards; the creators line Kevsgoo y Juliaanasep and @onrepeat.col; footer edge.\n\nVisual law: passport burgundy #6B1F2D leather as the binding, pressed gold #C7A24D for emblem and type on leather, security-paper cream ground with rose guilloché, stamp navy #1E2A56 seals, stamped red #B03A48 accents. Type voices: engraved serif display capitals for headings, plain grotesk for reading copy, OCR-B monospace for data fields and stamps. Signature: the leather spine carrying the whole page plus dotted-leader ledger rows. Frame: On Repeat wordmark and marquee hero at top, footer edge at the bottom.",
+  "size": "1440x4260"
+}
